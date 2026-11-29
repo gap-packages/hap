@@ -1087,7 +1087,7 @@
   are  removed  from  degree  [22X0[122X  upwards.  In  order  to swap the direction of
   generator  elimination (top/bottom first) the function [10XDualComplex(C)[110X can be
   used.  This  command  creates  the  cochain  complex  [22XHom_  Z(C,  Z)[122X  and by
-  re-indeing returns it as a chain complex.[133X
+  re-indexing returns it as a chain complex.[133X
   
   [4X[32X  Example  [32X[104X
     [4X[28X        [128X[104X
@@ -1103,10 +1103,10 @@
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XC2:=C;;[127X[104X
     [4X[25Xgap>[125X [27Xfor r in [2,4,8,16,32,64] do[127X[104X
-    [4X[25X>[125X [27XC2:=ContractedComplex(C2);;[127X[104X
+    [4X[25X>[125X [27XC2:=ContractedComplex(C2,r);;[127X[104X
     [4X[25X>[125X [27Xod;[127X[104X
     [4X[25Xgap>[125X [27XList([0..15],C2!.dimension);[127X[104X
-    [4X[28X[ 1, 0, 1, 9, 46, 100, 98, 99, 140, 107, 44, 23, 13, 7, 2, 0 ][128X[104X
+    [4X[28X[ 1, 0, 0, 1, 3, 27, 72, 113, 130, 78, 16, 6, 8, 7, 2, 0 ][128X[104X
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XC3:=ContractedComplex(C,infinity);;[127X[104X
     [4X[25Xgap>[125X [27XList([0..15],C3!.dimension);[127X[104X
@@ -1120,11 +1120,11 @@
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XD2:=DualComplex(C);;[127X[104X
     [4X[25Xgap>[125X [27Xfor r in [2,4,8,16,32,64] do[127X[104X
-    [4X[25X>[125X [27XD2:=ContractedComplex(D2);[127X[104X
+    [4X[25X>[125X [27XD2:=ContractedComplex(D2,r);[127X[104X
     [4X[25X>[125X [27Xod;;[127X[104X
     [4X[25Xgap>[125X [27XD2:=DualComplex(D2);;[127X[104X
     [4X[25Xgap>[125X [27XList([0..15],D2!.dimension);[127X[104X
-    [4X[28X[ 1, 0, 0, 1, 4, 39, 45, 38, 64, 57, 30, 13, 9, 7, 2, 0 ][128X[104X
+    [4X[28X[ 1, 0, 0, 3, 71, 207, 227, 156, 91, 31, 10, 6, 8, 7, 2, 0 ][128X[104X
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XD3:=DualComplex(C);;[127X[104X
     [4X[25Xgap>[125X [27XD3:=ContractedComplex(D3,infinity);;[127X[104X
@@ -1140,7 +1140,11 @@
   in the degree [22X8[122X boundary matrix for the above chain complexes. Though if one
   is  interested in homology with coefficients in [22XZ/ Zp[122X the size of the matrix
   entries  is  less  important.  The  following snippet also contains relative
-  timings (ms) for computing the degree [22X8[122X homology modulo [22Xp=2011[122X.[133X
+  timings  (ms) for computing the degree [22X8[122X homology modulo [22Xp=2011[122X. Differences
+  of  a  few  ms are not meaningful. For integral homology the entry sizes are
+  likely  more  of an issue. However, if one knows prior to a computation some
+  common  multiple  [22Xm[122X  of the exponent of the finite part of the homology then
+  reduction mod [22Xm[122X might help.[133X
   
   [4X[32X  Example  [32X[104X
     [4X[28X        [128X[104X
@@ -1151,8 +1155,8 @@
     [4X[28X6707[128X[104X
     [4X[28X-6754[128X[104X
     [4X[25Xgap>[125X [27XB:=BoundaryMatrix(C2,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
-    [4X[28X650815[128X[104X
-    [4X[28X-705545[128X[104X
+    [4X[28X15336864[128X[104X
+    [4X[28X-16792704[128X[104X
     [4X[25Xgap>[125X [27XB:=BoundaryMatrix(C3,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
     [4X[28X7378235136[128X[104X
     [4X[28X-7064631648[128X[104X
@@ -1160,8 +1164,8 @@
     [4X[28X118080[128X[104X
     [4X[28X-84240[128X[104X
     [4X[25Xgap>[125X [27XB:=BoundaryMatrix(D2,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
-    [4X[28X5860440[128X[104X
-    [4X[28X-2340720[128X[104X
+    [4X[28X414888192[128X[104X
+    [4X[28X-487900080[128X[104X
     [4X[25Xgap>[125X [27XB:=BoundaryMatrix(D3,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
     [4X[28X36832132669421[128X[104X
     [4X[28X-31693729150426[128X[104X
@@ -1186,10 +1190,24 @@
     [4X[28X22[128X[104X
     [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(D2,p), 8); time;[127X[104X
     [4X[28X1[128X[104X
-    [4X[28X7[128X[104X
+    [4X[28X24[128X[104X
     [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(D3,p), 8); time;[127X[104X
     [4X[28X1[128X[104X
     [4X[28X41[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  chain  complex reduction strategies can be blended, as in the following
+  example.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X        [128X[104X
+    [4X[25Xgap>[125X [27XC1:=ContractedComplex(C);;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],C1!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 2, 12, 57, 114, 118, 137, 173, 118, 45, 23, 13, 7, 2, 0 ][128X[104X
+    [4X[25Xgap>[125X [27XC4:=C1;; for r in [2,4,8,16,32,64] do C4:=ContractedComplex(C4,r);;od;;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],C4!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 1, 4, 27, 82, 96, 75, 88, 65, 16, 6, 8, 7, 2, 0 ][128X[104X
     [4X[28X[128X[104X
   [4X[32X[104X
   
