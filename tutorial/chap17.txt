@@ -1,0 +1,343 @@
+  
+  [1X17 [33X[0;0YParallel computation[133X[101X
+  
+  
+  [1X17.1 [33X[0;0YAn embarassingly parallel computation[133X[101X
+  
+  [33X[0;0YThe  following  example  creates  fifteen  child  processes  and  uses  them
+  simultaneously  to  compute the second integral homology of each of the [22X2328[122X
+  groups of order [22X128[122X. The final command shows that[133X
+  
+  [33X[0;0Y[22XH_2(G, Z)= Z_2^21[122X[133X
+  
+  [33X[0;0Yfor  the  [22X2328[122X-th  group  [22XG[122X in [12XGAP[112X's library of small groups. The penulimate
+  command shows that the parallel computation achieves a speedup of 10.4 .[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XProcesses:=List([1..15],i->ChildProcess());;[127X[104X
+    [4X[25Xgap>[125X [27Xfn:=function(i);return GroupHomology(SmallGroup(128,i),2);end;;[127X[104X
+    [4X[25Xgap>[125X [27Xfor p in Processes do[127X[104X
+    [4X[25X>[125X [27XChildPut(fn,"fn",p);[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");L:=ParallelList([1..2328],"fn",Processes);;Exec("date +%s");[127X[104X
+    [4X[28X1716105545[128X[104X
+    [4X[28X1716105554[128X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");L1:=List([1..2328],fn);;Exec("date +%s");[127X[104X
+    [4X[28X1716105586[128X[104X
+    [4X[28X1716105680[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27Xspeedup:=1.0*(680-586)/(554-545);[127X[104X
+    [4X[28X10.4444[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XL[2328];[127X[104X
+    [4X[28X[ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 ][128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  function  [10XParallelList()[110X  is  built  from  [12XHAP[112X's six core functions for
+  parallel computation.[133X
+  
+  
+  [1X17.2 [33X[0;0YA non-embarassingly parallel computation[133X[101X
+  
+  [33X[0;0YThe  following  commands use core functions to compute the product [22XA=M× N[122X of
+  two random matrices by distributing the work over two processors.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XM:=RandomMat(10000,10000);;[127X[104X
+    [4X[25Xgap>[125X [27XN:=RandomMat(10000,10000);;[127X[104X
+    [4X[25Xgap>[125X [27X[127X[104X
+    [4X[25Xgap>[125X [27Xs:=ChildProcess();;[127X[104X
+    [4X[25Xgap>[125X [27X[127X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");[127X[104X
+    [4X[28X1716109418[128X[104X
+    [4X[25Xgap>[125X [27XMtop:=M{[1..5000]};;[127X[104X
+    [4X[25Xgap>[125X [27XMbottom:=M{[5001..10000]};;[127X[104X
+    [4X[25Xgap>[125X [27XChildPut(Mtop,"Mtop",s);[127X[104X
+    [4X[25Xgap>[125X [27XChildPut(N,"N",s);[127X[104X
+    [4X[25Xgap>[125X [27XNextAvailableChild([s]);;[127X[104X
+    [4X[25Xgap>[125X [27XChildCommand("Atop:=Mtop*N;;",s);;[127X[104X
+    [4X[25Xgap>[125X [27XAbottom:=Mbottom*N;;[127X[104X
+    [4X[25Xgap>[125X [27XA:=ChildGet("Atop",s);;[127X[104X
+    [4X[25Xgap>[125X [27XAppend(A,Abottom);;[127X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");[127X[104X
+    [4X[28X1716110143[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XAA:=M*N;;Exec("date +%s");[127X[104X
+    [4X[28X1716111389[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27Xspeedup:=1.0*(111389-110143)/(110143-109418);[127X[104X
+    [4X[28X1.71862[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  next  commands  compute  the  product  [22XA=M× N[122X of two random matrices by
+  distributing  the  work over fifteen processors. The parallelization is very
+  naive  (the  entire  matrices [22XM[122X and [22XN[122X are communicated to all processes) and
+  the computation achieves a speedup of 7.6.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XM:=RandomMat(15000,15000);;[127X[104X
+    [4X[25Xgap>[125X [27XN:=RandomMat(15000,15000);;[127X[104X
+    [4X[25Xgap>[125X [27XS:=List([1..15],i->ChildCreate());;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");[127X[104X
+    [4X[28X1716156583[128X[104X
+    [4X[25Xgap>[125X [27XChildPutObj(M,"M",S);[127X[104X
+    [4X[25Xgap>[125X [27XChildPutObj(N,"N",S);[127X[104X
+    [4X[25Xgap>[125X [27Xfor i in [1..15] do[127X[104X
+    [4X[25X>[125X [27Xcmd:=Concatenation("A:=M{[1..1000]+(",String(i),"-1)*1000}*N;");[127X[104X
+    [4X[25X>[125X [27XChildCommand(cmd,S[i]);[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XA:=[];;[127X[104X
+    [4X[25Xgap>[125X [27Xfor i in [1..15] do[127X[104X
+    [4X[25X>[125X [27X C:=ChildGet("A",S[i]);[127X[104X
+    [4X[25X>[125X [27X Append(A,C);[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");[127X[104X
+    [4X[28X1716157489[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XAA:=M*N;;Exec("date +%s");[127X[104X
+    [4X[28X1716164405[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27Xspeedup:=1.0*(64405-57489)/(57489-56583);[127X[104X
+    [4X[28X7.63355[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X17.3 [33X[0;0YParallel persistent homology[133X[101X
+  
+  [33X[0;0YSection  [14X5.8[114X  illustrates  an  alternative method of computing the persitent
+  Betti numbers of a filtered pure cubical complex. The method lends itself to
+  parallelisation.  However,  the following parallel computation of persistent
+  Betti numbers achieves only a speedup of [22X1.5[122X due to a significant time spent
+  transferring  data  structures  between  processes.  On  the other hand, the
+  persistent  Betti  function  could  be  used to distribute computations over
+  several computers. This might be useful for larger computations that require
+  significant memory resources.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xfile:=HapFile("data247.txt");;[127X[104X
+    [4X[25Xgap>[125X [27XRead(file);;[127X[104X
+    [4X[25Xgap>[125X [27XF:=ThickeningFiltration(T,25);;[127X[104X
+    [4X[25Xgap>[125X [27XS:=List([1..15],i->ChildCreate());;[127X[104X
+    [4X[25Xgap>[125X [27XN:=[0,1,2];;[127X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");P:=ParallelPersistentBettiNumbers(F,N,S);;Exec("date +%s");[127X[104X
+    [4X[28X1717160785[128X[104X
+    [4X[28X1717161285[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XExec("date +%s");Q:=PersistentBettiNumbersAlt(F,N);;Exec("date +%s");[127X[104X
+    [4X[28X1717161528[128X[104X
+    [4X[28X1717162276[128X[104X
+    [4X[25Xgap>[125X [27Xspeedup:=1.0*(1717162276-1717161528)/(1717161285-1717160785);[127X[104X
+    [4X[28X1.496[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X17.4 [33X[0;0YParallelism not a substitute for careful serial implementation[133X[101X
+  
+  [33X[0;0YHere  is  a story of implementation design causing a serial algorithm to run
+  much slower than it could![133X
+  
+  [33X[0;0YIn HAP the command [10XXX=ContractedComplex(X) [110X inputs an object [22XX[122X and outputs a
+  potentially  smaller  object  [22XXX[122X of the same datatype and same homotopy type
+  (in the appropriate category). Here [22XX[122X can be a regular CW complex or a chain
+  complex  of  free  abelian groups or a chain complex of free [22XZG[122X-modules. The
+  object  [22XXX[122X  is  obtained  from  [22XX[122X  by finding a cell/basis element [22Xe^n[122X whose
+  boundary [22Xd(e^n)[122X is a combination of cells/basis elements[133X
+  
+  [33X[0;0Y[22Xd(e^n) = a_1e^n-1_1 + a_2e^n-1_2 + ... + a_te^n-1_t[122X[133X
+  
+  [33X[0;0Ywhere   some   coefficient,  let's  say  [22Xa_1[122X,  is  a  unit.  Then  the  pair
+  [22X(e^n,e^n-1_1)[122X  is  deemed  redundant:  the cell/basis element [22Xe^n[122X is dropped
+  from [22XXX[122X and the cell/basis element [22Xe^n-1_1[122X is rewritten as[133X
+  
+  [33X[0;0Y[22Xe^n-1_1 = -a_1^-1( a_2e^n-1_2 + ... + a_te^n-1_t ) .[122X[133X
+  
+  [33X[0;0YThe  pair  [22X(e^n,e^n-1_1)[122X  can  be  viewed as a [13Xsimple homotopy collapse[113X [22Xe^n↘
+  e^n-1_1[122X  [Whi50], or a [13Xmarked face[113X [22Xe^n-1_1[122X of an [22Xn[122X-cell [22Xe^n[122X in the theory of
+  Poly  T-complexes  [Jon84][Jon88],  or  part  of  a [13Xcollapsing scheme[113X in the
+  geometry  of rewriting systems [BG84], [Bro92], or a [13Xdiscrete vector[113X [22Xe^n-1 →
+  e^n[122X  in  discrete Morse theory [For02], or an [13Xacyclic matching[113X [22X(e^n,e^n-1_1)[122X
+  in  algebraic Morse theory [Koz05][JW05][Sko06], or an [13Xhomology reduction[113X in
+  effective homology [RS10], or as a quotient map of free chain complexes [22Xf_∗:
+  C^X_∗ ↠ C^XX_∗ = C^X_∗/⟨ e^n, d(e^n)⟩[122X with [22Xf_∗[122X a quasi-isomorphism since its
+  kernel  is an acyclic summand thanks to [22Xa_1[122X being a unit. The elimination of
+  pairs  can be repeated until no pair with [22Xa_1[122X a unit exists. The contracting
+  homotopies   on  resolutions  constructed  using  [10XResolutionFiniteGroup(G,n)[110X
+  [Ell04]  arise  from such a procedure with [22XX[122X the cellular chain complex of a
+  (non-regular) CW complex and [22XXX[122X the chain complex of a point.[133X
+  
+  [33X[0;0YThe  following  snippet  (using  version  [22X≤[122X  1.79  of  HAP)  begins with the
+  construction of a regular CW-complex [22XY[122X with 157539 cells. It then constructs
+  the  cellular chain complex [22XC_∗=C_∗(Y)[122X. Computing the homology of [22XY[122X directly
+  from  [22XC_∗[122X would be time consuming due to the large number of cells in [22XY[122X. So,
+  a  version  of the above elementary procedure is used to eliminate redundant
+  generators  from  [22XY[122X  in  order  to  obtain  a smaller quasi-isomorphic chain
+  complex [22XD_∗[122X and this smaller complex is used to quickly obtain the homology.
+  However, the construction of [22XD_∗[122X takes over 170 seconds.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27X#Using HAP version 1.79 or earlier[127X[104X
+    [4X[25Xgap>[125X [27XK:=ContractibleGcomplex("SL(3,Z)s");;[127X[104X
+    [4X[25Xgap>[125X [27XG:=HAPCongruenceSubgroupGamma0(3,101);;[127X[104X
+    [4X[25Xgap>[125X [27XY:=GComplexToRegularCWComplex(K,G);;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XC:=SparseChainComplexOfRegularCWComplex(Y);[127X[104X
+    [4X[28XChain complex of length 3 in characteristic 0 . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],C!.dimension);[127X[104X
+    [4X[28X[ 3679, 37565, 75083, 41212 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XD:=ContractedComplex(C);time;[127X[104X
+    [4X[28XChain complex of length 3 in characteristic 0 . [128X[104X
+    [4X[28X[128X[104X
+    [4X[28X170547[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],D!.dimension);[127X[104X
+    [4X[28X[ 1, 27, 78, 67 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],n->Homology(D,n));time;[127X[104X
+    [4X[28X[ [ 0 ], [ 25 ], [ 2, 2, 2, 2, 2 ], [128X[104X
+    [4X[28X  [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ] ][128X[104X
+    [4X[28X26[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  function  [10XContractedComplex(C)[110X in this example uses the same elementary
+  cell/basis  element  removal  technique  described  above as a slightly more
+  elaborate   implementation   programmed  some  years  earlier.  The  earlier
+  implementation  is  (unnecessarily) restricted to chain complexes arising as
+  cellular   chain   complexes   of   regular  CW-complexes  while  the  later
+  implementation is aimed at arbitrary chain complexes of free abelian groups.
+  The  earlier  implementation returns chain homotopy equivalences between the
+  original  and  the  simplified  complexes.  To  ease the coding of the later
+  implementation  it  was  decided to output just the simplified chain complex
+  and forget about the chain maps yielding the chain equivalence.[133X
+  
+  [33X[0;0YThe  following  snippet  illustrates  the  earlier  implementation. It again
+  begins  with the construction of the regular CW-complex [22XY[122X with 157539 cells.
+  It  then  takes just over a second to construct a pair of chain equivalences
+  [22Xf_1:  C_∗(Y)  →  C_∗(Y')[122X  and  [22Xf_2:  C_∗(Y')  →  C_∗(Y)[122X  with  [22XY'[122X a homotopy
+  equivalent  non-regular  CW-complex with fewer cells. It uses [22XD_∗=C_∗(Y')[122X to
+  quickly compute the homology of [22XY[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XK:=ContractibleGcomplex("SL(3,Z)s");;[127X[104X
+    [4X[25Xgap>[125X [27XG:=HAPCongruenceSubgroupGamma0(3,101);;[127X[104X
+    [4X[25Xgap>[125X [27XY:=GComplexToRegularCWComplex(K,G);;[127X[104X
+    [4X[25Xgap>[125X [27Xf:=ChainComplexEquivalenceOfRegularCWComplex(Y);time;[127X[104X
+    [4X[28X[ Chain Map between complexes of length 3 . [128X[104X
+    [4X[28X    , Chain Map between complexes of length 3 . [128X[104X
+    [4X[28X     ][128X[104X
+    [4X[28X1192[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XC:=Source(f[1]);[127X[104X
+    [4X[28XChain complex of length 3 in characteristic 0 . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],C!.dimension);[127X[104X
+    [4X[28X[ 3679, 37565, 75083, 41212 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XD:=Target(f[1]);[127X[104X
+    [4X[28XChain complex of length 3 in characteristic 0 . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],D!.dimension);[127X[104X
+    [4X[28X[ 4, 15, 29, 33 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],n->Homology(D,n));time;[127X[104X
+    [4X[28X[ [ 0 ], [ 25 ], [ 2, 2, 2, 2, 2 ], [128X[104X
+    [4X[28X  [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ] ][128X[104X
+    [4X[28X211[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  takeaway  from this story is that design of datatypes to be used in the
+  implementation  of  an  algorithm  can significantly impact the speed of the
+  implementation! This is a well established principle, illustrated forcefully
+  by the story.[133X
+  
+  [33X[0;0YThe decision to output chain maps [22XC_∗ ↔ D_∗[122X leads to an implementation where
+  all  redundant  generators  in  [22XC_∗[122X  first have to be identified, and enough
+  information  has  to  be  retained  to produce the chain maps. By using some
+  computer  representation  of a discrete vector field, [12Xlazy evaluation[112X can be
+  used  to  evaluate  the  chain  maps,  and  to  evaluate  them  only  on the
+  non-redundant  generators. The later decision to output just the complex [22XD_∗[122X
+  leads  to  an  easier  to  implement  process  of eliminating each redundant
+  generator  in  a  boundary  matrix  as  soon  as  it is found. This is [12Xeager
+  evaluation[112X  and  somewhat  analogous to a gaussian elimination procedure for
+  producing  echelon  form that updates a boundary matrix each time a suitable
+  pivot  is  found; it is a bit easier to code but significantly slower on the
+  given example than the earlier implementation.[133X
+  
+  [33X[0;0YA  new implementation of [10XContractedComplex(C)[110X [13Xwas[113X on the [12XHAP[112X to-do list (see
+  [14X17.4-1[114X).[133X
+  
+  
+  [1X17.4-1 [33X[0;0YSuccessful postscript to the story of implementation design (November[101X
+  [1X2026)[133X[101X
+  
+  [33X[0;0YGiven  recent  advances  in  AI capability I decided to ask Claude to remove
+  this  item from the [12XHAP[112X to-do list. More precisely, I asked Claude to extend
+  the  implementation  of  [10XChainComplexEquivalenceOfRegularCWComplex(Y)[110X  to  a
+  function   [10XChainComplexEquivalenceOfChainComplex(C)[110X   that   applies  to  an
+  arbitrary  chain  complex  [22XC[122X of f.g. free abelian groups. (The difference is
+  that  coefficients in a boundary map can now be any integer rather than just
+  [22X-1,  0, 1[122X. So when choosing a pair [22X(e^n,e^n-1)[122X to eliminate we need to check
+  additionally  that  [22Xe^n-1[122X  occurs with coefficient [22X-1[122X or [22X+1[122X and not [22X-k[122X or [22X+k[122X
+  with  [22Xk>1[122X.)  Claude  wrote  a totally new implementation for arbitrary chain
+  complexes  of  free  abelian  groups,  following  the discrete vector field,
+  free-face and lazy-evaluation design of the regular CW code.[133X
+  
+  [33X[0;0YThe following illustrates its impressive performance! See also example [14X7.4-8[114X
+  which  illustrates that the number of reduced generators need not be minimal
+  and the size of boundary coefficients can become large.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XK:=ContractibleGcomplex("SL(3,Z)s");;[127X[104X
+    [4X[25Xgap>[125X [27XG:=HAPCongruenceSubgroupGamma0(3,101);;[127X[104X
+    [4X[25Xgap>[125X [27XY:=GComplexToRegularCWComplex(K,G);;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XC:=SparseChainComplexOfRegularCWComplex(Y);;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27Xf:=ChainComplexEquivalenceOfChainComplex(C);time;[127X[104X
+    [4X[28X[ Chain Map between complexes of length 3 . [128X[104X
+    [4X[28X    , Chain Map between complexes of length 3 . [128X[104X
+    [4X[28X     ][128X[104X
+    [4X[28X431[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XC:=Source(f[1]);[127X[104X
+    [4X[28XSparse chain complex of length 3 in characteristic 0 . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],C!.dimension);[127X[104X
+    [4X[28X[ 3679, 37565, 75083, 41212 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XD:=Target(f[1]);[127X[104X
+    [4X[28XSparse chain complex of length 3 in characteristic 0 . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],D!.dimension);[127X[104X
+    [4X[28X[ 3, 11, 26, 33 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..3],n->Homology(D,n));time;[127X[104X
+    [4X[28X[ [ 0 ], [ 25 ], [ 2, 2, 2, 2, 2 ], [128X[104X
+    [4X[28X  [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ] ][128X[104X
+    [4X[28X118[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X17.4-2 [33X[0;0YResulting modification to HAP[133X[101X
+  
+  [33X[0;0YIn version 1.80 of HAP the default functionality of [10XContractedComplex(X)[110X has
+  changed  slightly.  The  functionality  is  unchanged  if  [22XX[122X  is  a  regular
+  CW-complex  or  a  free  [22XZG[122X-resolution.  The  [10Xread.g[110X file in HAP now has two
+  master  copies: [10XreadOriginal.g[110X and [10XreadAIE.g[110X. The functionality is unchanged
+  if  [10Xread.g[110X  equals  the  first  of these. But if [22XX[122X is a chain complex and if
+  [10Xread.g[110X  equals the second master copy, and this is the default setting, then
+  the  Claude  AI  generated  lazy code discussed in the preceeding section is
+  used  to  reduce  the  chain complex. However, for [22XX[122X a chain complex and [22Xr[122X a
+  positive  integer  or  [22Xr=∞[122X,  the  command  [10XContractedComplex(X,r)[110X  runs  the
+  original  eager code and only eliminates a pair [22X(e^n,e^n-1)[122X if the number of
+  cells in the boundary [22Xd(e^n)[122X counted with multiplicity is no greater than [22Xr[122X.[133X
+  
