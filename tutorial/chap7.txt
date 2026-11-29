@@ -21,8 +21,8 @@
   [33X[0;0Yof  the quaternion group [22XG=Q_4[122X of order [22X8[122X. The chain complex [22XB_∗[122X obtained by
   tensoring  the bar resolution with [22XZ[122X (i.e. killing the action) is calculated
   first.   Then   this   chain   complex   is   reduced   using  the  function
-  [10XContractedComplex(B)[110X  (see Section [14X17.4[114X for how it works) before homology is
-  computed.[133X
+  [10XContractedComplex(B)[110X  (see  Section  [14X17.4[114X  for  how it works and [14X7.4-8[114X for a
+  detailed example) before homology is computed.[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XQ:=QuaternionGroup(8);;[127X[104X
@@ -177,7 +177,11 @@
   
   [1X7.1-3 [33X[0;0YHomology computation via Sylow subgroups[133X[101X
   
-  [33X[0;0YThe following example computes the seventh integral homology[133X
+  [33X[0;0YThe following example only uses resolutions of Sylow subgroups together with
+  the Cartan-Eilenberg stable elements formula. (Brief details can be found in
+  these                                                                  notes
+  ([7Xhttps://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf[107X).)   It
+  computes the seventh integral homology[133X
   
   [33X[0;0Y[22XH_7(M_23, Z) = Z_16⊕ Z_15[122X[133X
   
@@ -204,9 +208,6 @@
     [4X[28X[ 2, 7 ][128X[104X
     [4X[28X[128X[104X
   [4X[32X[104X
-  
-  [33X[0;0YOnly  resolutions  of  Sylow  subgroups  are  computed  and  used  with  the
-  Cartan-Eilenberg stable elements formula.[133X
   
   
   [1X7.1-4 [33X[0;0YComputation of an induced homology homomorphism[133X[101X
@@ -374,6 +375,8 @@
     [4X[28X[128X[104X
   [4X[32X[104X
   
+  [33X[0;0YThis uses [10XResolutionNormalSeries[110X [14X11.8[114X.[133X
+  
   
   [1X7.3 [33X[0;0YCrystallographic and Almost Crystallographic groups[133X[101X
   
@@ -402,6 +405,8 @@
     [4X[28X[ 0 ][128X[104X
     [4X[28X[128X[104X
   [4X[32X[104X
+  
+  [33X[0;0YThis uses one of the various resolutions for crystallographic groups [14X11.9[114X.[133X
   
   
   [1X7.4 [33X[0;0YArithmetic groups[133X[101X
@@ -1062,6 +1067,85 @@
   
   [33X[0;0YSince  [22XY_hG[122X has trivial cohomology in degrees [22X>k+1[122X we obtain the periodicity
   of period [22X2[122X.[133X
+  
+  
+  [1X7.4-8 [33X[0;0YReducing the size of chain complexes[133X[101X
+  
+  [33X[0;0YChain complexes arising from arithmetic groups can be large but can often be
+  reduced  in  size  using the function [10XContractedComplex[110X described in Section
+  [14X17.4[114X.  The  function inputs a chain complex [22XC[122X and an optional second integer
+  argument  [22Xr≥  0[122X  or  [22Xr=∞[122X.  The  following  illustrates  the  function on the
+  well-rounded  retract [22XK[122X for [22XSL_6( Z)[122X. A chain complex [22XC[122X is constructed whose
+  homology  is  equal  to  that  of  [22XK/G[122X  modulo  any  [22X2[122X-torsion. The function
+  [10XContractedComplex[110X  is  applied to [22XC[122X with various choices of input argument [22Xr[122X
+  and  the number of generators in the resulting chain complex of free abelian
+  groups is listed.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X        [128X[104X
+    [4X[25Xgap>[125X [27XK:=ContractibleGcomplex("SL(6,Z)");;[127X[104X
+    [4X[25Xgap>[125X [27XC:=TensorWithIntegers(K);;[127X[104X
+    [4X[28XWarning: returned chain complex omits 2-torsion summands.[128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],C!.dimension);[127X[104X
+    [4X[28X[ 7, 14, 27, 114, 434, 970, 1270, 1132, 815, 460, 169, 43, 18, 10, 3, 0 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XC1:=ContractedComplex(C);;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],C1!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 2, 12, 57, 114, 118, 137, 173, 118, 45, 23, 13, 7, 2, 0 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XC2:=C;;[127X[104X
+    [4X[25Xgap>[125X [27Xfor r in [2,4,8,16,32,64] do[127X[104X
+    [4X[25X>[125X [27XC2:=ContractedComplex(C2);;[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],C2!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 1, 9, 46, 100, 98, 99, 140, 107, 44, 23, 13, 7, 2, 0 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XC3:=ContractedComplex(C,infinity);;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],C3!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 0, 1, 23, 61, 109, 134, 125, 71, 12, 6, 8, 7, 2, 0 ][128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe number of free generators in a chain complex of free abelian groupsi can
+  certainly impact on homology computations. So too can the size of entries in
+  its  boundary  matrices. The following lists the maximum and minimum entries
+  in the degree [22X8[122X boundary matrix for the above chain complexes. Though if one
+  is  interested in homology with coefficients in [22XZ/ Zp[122X the size of the matrix
+  entries  is  less  important.  The  following snippet also contains relative
+  timings (ms) for computing the degree [22X8[122X homology modulo [22Xp=2011[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X        [128X[104X
+    [4X[25Xgap>[125X [27XB:=BoundaryMatrix(C,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
+    [4X[28X60[128X[104X
+    [4X[28X-72[128X[104X
+    [4X[25Xgap>[125X [27XB:=BoundaryMatrix(C1,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
+    [4X[28X6707[128X[104X
+    [4X[28X-6754[128X[104X
+    [4X[25Xgap>[125X [27XB:=BoundaryMatrix(C2,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
+    [4X[28X650815[128X[104X
+    [4X[28X-705545[128X[104X
+    [4X[25Xgap>[125X [27XB:=BoundaryMatrix(C3,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
+    [4X[28X7378235136[128X[104X
+    [4X[28X-7064631648[128X[104X
+    [4X[28X[128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27Xp:=2011;;IsPrime(p);[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(C,p), 8); time;[127X[104X
+    [4X[28X1[128X[104X
+    [4X[28X265[128X[104X
+    [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(C1,p), 8); time;[127X[104X
+    [4X[28X1[128X[104X
+    [4X[28X96[128X[104X
+    [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(C2,p), 8); time;[127X[104X
+    [4X[28X1[128X[104X
+    [4X[28X69[128X[104X
+    [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(C3,p), 8); time;[127X[104X
+    [4X[28X1[128X[104X
+    [4X[28X41[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
   
   
   [1X7.5 [33X[0;0YArtin groups[133X[101X

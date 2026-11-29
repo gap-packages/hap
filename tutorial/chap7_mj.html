@@ -62,6 +62,8 @@
 </span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7C2A5C5F80A956C6">7.4-7 <span class="Heading"><span class="SimpleMath">\(S\)</span>-arithmetic groups</span></a>
 </span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X80BDB09386A9583B">7.4-8 <span class="Heading">Reducing the size of chain complexes</span></a>
+</span>
 </div></div>
 <div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X800CB6257DC8FB3A">7.5 <span class="Heading">Artin groups</span></a>
 </span>
@@ -124,7 +126,7 @@
 
 <p><span class="SimpleMath">\(H_5(Q_4,\mathbb Z) = \mathbb Z_2\oplus\mathbb Z_2\)</span></p>
 
-<p>of the quaternion group <span class="SimpleMath">\(G=Q_4\)</span> of order <span class="SimpleMath">\(8\)</span>. The chain complex <span class="SimpleMath">\(B_\ast\)</span> obtained by tensoring the bar resolution with <span class="SimpleMath">\(\mathbb Z\)</span> (i.e. killing the action) is calculated first. Then this chain complex is reduced using the function <code class="code">ContractedComplex(B)</code> (see Section <a href="chap17_mj.html#X865ABE6581DDF36A"><span class="RefLink">17.4</span></a> for how it works) before homology is computed.</p>
+<p>of the quaternion group <span class="SimpleMath">\(G=Q_4\)</span> of order <span class="SimpleMath">\(8\)</span>. The chain complex <span class="SimpleMath">\(B_\ast\)</span> obtained by tensoring the bar resolution with <span class="SimpleMath">\(\mathbb Z\)</span> (i.e. killing the action) is calculated first. Then this chain complex is reduced using the function <code class="code">ContractedComplex(B)</code> (see Section <a href="chap17_mj.html#X865ABE6581DDF36A"><span class="RefLink">17.4</span></a> for how it works and <a href="chap7_mj.html#X80BDB09386A9583B"><span class="RefLink">7.4-8</span></a> for a detailed example) before homology is computed.</p>
 
 
 <div class="example"><pre>
@@ -262,7 +264,7 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 
 <h5>7.1-3 <span class="Heading">Homology computation via Sylow subgroups</span></h5>
 
-<p>The following example computes the seventh integral homology</p>
+<p>The following example only uses resolutions of Sylow subgroups together with the Cartan-Eilenberg stable elements formula. (Brief details can be found in these <span class="URL"><a href="https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf">notes</a></span>.) It computes the seventh integral homology</p>
 
 <p><span class="SimpleMath">\(H_7(M_{23},\mathbb Z) = \mathbb Z_{16}\oplus\mathbb Z_{15}\)</span></p>
 
@@ -288,8 +290,6 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 [ 2, 7 ]
 
 </pre></div>
-
-<p>Only resolutions of Sylow subgroups are computed and used with the Cartan-Eilenberg stable elements formula.</p>
 
 <p><a id="X842E93467AD09EC1" name="X842E93467AD09EC1"></a></p>
 
@@ -456,6 +456,8 @@ Chain complex of length 5 in characteristic 0 .
 
 </pre></div>
 
+<p>This uses <code class="code">ResolutionNormalSeries</code> <a href="chap11_mj.html#X814FFCE080B3A826"><span class="RefLink">11.8</span></a>.</p>
+
 <p><a id="X82E8FAC67BC16C01" name="X82E8FAC67BC16C01"></a></p>
 
 <h4>7.3 <span class="Heading">Crystallographic and Almost Crystallographic groups</span></h4>
@@ -486,6 +488,8 @@ Chain complex of length 5 in characteristic 0 .
 [ 0 ]
 
 </pre></div>
+
+<p>This uses one of the various resolutions for crystallographic groups <a href="chap11_mj.html#X81227BF185C417AF"><span class="RefLink">11.9</span></a>.</p>
 
 <p><a id="X7AFFB32587D047FE" name="X7AFFB32587D047FE"></a></p>
 
@@ -1052,6 +1056,74 @@ H_7= [ 3, 3, 6, 24 ]
 <p><span class="SimpleMath">\( \cdots \rightarrow H^i(BG,\mathbb Z) \stackrel{\cup e}{\longrightarrow} H^{i+2}(BG,\mathbb Z) \rightarrow H^{i+2}(Y_{hG},\mathbb Z) \rightarrow H^{i+1}(BG,\mathbb Z) \rightarrow \cdots\)</span> .</p>
 
 <p>Since <span class="SimpleMath">\(Y_{hG}\)</span> has trivial cohomology in degrees <span class="SimpleMath">\(&gt;k+1\)</span> we obtain the periodicity of period <span class="SimpleMath">\(2\)</span>.</p>
+
+<p><a id="X80BDB09386A9583B" name="X80BDB09386A9583B"></a></p>
+
+<h5>7.4-8 <span class="Heading">Reducing the size of chain complexes</span></h5>
+
+<p>Chain complexes arising from arithmetic groups can be large but can often be reduced in size using the function <code class="code">ContractedComplex</code> described in Section <a href="chap17_mj.html#X865ABE6581DDF36A"><span class="RefLink">17.4</span></a>. The function inputs a chain complex <span class="SimpleMath">\(C\)</span> and an optional second integer argument <span class="SimpleMath">\(r\ge 0\)</span> or <span class="SimpleMath">\(r=\infty\)</span>. The following illustrates the function on the well-rounded retract <span class="SimpleMath">\(K\)</span> for <span class="SimpleMath">\(SL_6(\mathbb Z)\)</span>. A chain complex <span class="SimpleMath">\(C\)</span> is constructed whose homology is equal to that of <span class="SimpleMath">\(K/G\)</span> modulo any <span class="SimpleMath">\(2\)</span>-torsion. The function <code class="code">ContractedComplex</code> is applied to <span class="SimpleMath">\(C\)</span> with various choices of input argument <span class="SimpleMath">\(r\)</span> and the number of generators in the resulting chain complex of free abelian groups is listed.</p>
+
+
+<div class="example"><pre>
+        
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K:=ContractibleGcomplex("SL(6,Z)");;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C:=TensorWithIntegers(K);;</span>
+Warning: returned chain complex omits 2-torsion summands.
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],C!.dimension);</span>
+[ 7, 14, 27, 114, 434, 970, 1270, 1132, 815, 460, 169, 43, 18, 10, 3, 0 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C1:=ContractedComplex(C);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],C1!.dimension);</span>
+[ 1, 0, 2, 12, 57, 114, 118, 137, 173, 118, 45, 23, 13, 7, 2, 0 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C2:=C;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for r in [2,4,8,16,32,64] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">C2:=ContractedComplex(C2);;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],C2!.dimension);</span>
+[ 1, 0, 1, 9, 46, 100, 98, 99, 140, 107, 44, 23, 13, 7, 2, 0 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C3:=ContractedComplex(C,infinity);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],C3!.dimension);</span>
+[ 1, 0, 0, 1, 23, 61, 109, 134, 125, 71, 12, 6, 8, 7, 2, 0 ]
+
+</pre></div>
+
+<p>The number of free generators in a chain complex of free abelian groupsi can certainly impact on homology computations. So too can the size of entries in its boundary matrices. The following lists the maximum and minimum entries in the degree <span class="SimpleMath">\(8\)</span> boundary matrix for the above chain complexes. Though if one is interested in homology with coefficients in <span class="SimpleMath">\(\mathbb Z/\mathbb Zp\)</span> the size of the matrix entries is less important. The following snippet also contains relative timings (ms) for computing the degree <span class="SimpleMath">\(8\)</span> homology modulo <span class="SimpleMath">\(p=2011\)</span>.</p>
+
+
+<div class="example"><pre>
+        
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(C,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
+60
+-72
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(C1,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
+6707
+-6754
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(C2,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
+650815
+-705545
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(C3,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
+7378235136
+-7064631648
+
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p:=2011;;IsPrime(p);</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(C,p), 8); time;</span>
+1
+265
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(C1,p), 8); time;</span>
+1
+96
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(C2,p), 8); time;</span>
+1
+69
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(C3,p), 8); time;</span>
+1
+41
+
+</pre></div>
 
 <p><a id="X800CB6257DC8FB3A" name="X800CB6257DC8FB3A"></a></p>
 
