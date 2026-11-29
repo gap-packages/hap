@@ -1081,6 +1081,14 @@
   and  the number of generators in the resulting chain complex of free abelian
   groups is listed.[133X
   
+  [33X[0;0YIf  no  optional  argument  [22Xr[122X  is  provided then [10XContractedComplex[110X uses lazy
+  evaluation  and  removes  generators  from  the  top degree downwards. If an
+  optional argument [22Xr[122X is provided then eager evaluation is used and generators
+  are  removed  from  degree  [22X0[122X  upwards.  In  order  to swap the direction of
+  generator  elimination (top/bottom first) the function [10XDualComplex(C)[110X can be
+  used.  This  command  creates  the  cochain  complex  [22XHom_  Z(C,  Z)[122X  and by
+  re-indeing returns it as a chain complex.[133X
+  
   [4X[32X  Example  [32X[104X
     [4X[28X        [128X[104X
     [4X[25Xgap>[125X [27XK:=ContractibleGcomplex("SL(6,Z)");;[127X[104X
@@ -1104,9 +1112,29 @@
     [4X[25Xgap>[125X [27XList([0..15],C3!.dimension);[127X[104X
     [4X[28X[ 1, 0, 0, 1, 23, 61, 109, 134, 125, 71, 12, 6, 8, 7, 2, 0 ][128X[104X
     [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XD1:=DualComplex(C);;[127X[104X
+    [4X[25Xgap>[125X [27XD1:=ContractedComplex(D1);;[127X[104X
+    [4X[25Xgap>[125X [27XD1:=DualComplex(D1);;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],D1!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 0, 1, 12, 61, 70, 58, 87, 79, 39, 14, 9, 7, 2, 0 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XD2:=DualComplex(C);;[127X[104X
+    [4X[25Xgap>[125X [27Xfor r in [2,4,8,16,32,64] do[127X[104X
+    [4X[25X>[125X [27XD2:=ContractedComplex(D2);[127X[104X
+    [4X[25X>[125X [27Xod;;[127X[104X
+    [4X[25Xgap>[125X [27XD2:=DualComplex(D2);;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],D2!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 0, 1, 4, 39, 45, 38, 64, 57, 30, 13, 9, 7, 2, 0 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XD3:=DualComplex(C);;[127X[104X
+    [4X[25Xgap>[125X [27XD3:=ContractedComplex(D3,infinity);;[127X[104X
+    [4X[25Xgap>[125X [27XD3:=DualComplex(D3);;[127X[104X
+    [4X[25Xgap>[125X [27XList([0..15],D3!.dimension);[127X[104X
+    [4X[28X[ 1, 0, 0, 3, 24, 78, 133, 128, 114, 76, 16, 6, 8, 7, 2, 0 ][128X[104X
+    [4X[28X[128X[104X
   [4X[32X[104X
   
-  [33X[0;0YThe number of free generators in a chain complex of free abelian groupsi can
+  [33X[0;0YThe  number of free generators in a chain complex of free abelian groups can
   certainly impact on homology computations. So too can the size of entries in
   its  boundary  matrices. The following lists the maximum and minimum entries
   in the degree [22X8[122X boundary matrix for the above chain complexes. Though if one
@@ -1128,6 +1156,15 @@
     [4X[25Xgap>[125X [27XB:=BoundaryMatrix(C3,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
     [4X[28X7378235136[128X[104X
     [4X[28X-7064631648[128X[104X
+    [4X[25Xgap>[125X [27XB:=BoundaryMatrix(D1,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
+    [4X[28X118080[128X[104X
+    [4X[28X-84240[128X[104X
+    [4X[25Xgap>[125X [27XB:=BoundaryMatrix(D2,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
+    [4X[28X5860440[128X[104X
+    [4X[28X-2340720[128X[104X
+    [4X[25Xgap>[125X [27XB:=BoundaryMatrix(D3,8);;Maximum(Flat(B));Minimum(Flat(B));[127X[104X
+    [4X[28X36832132669421[128X[104X
+    [4X[28X-31693729150426[128X[104X
     [4X[28X[128X[104X
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27Xp:=2011;;IsPrime(p);[127X[104X
@@ -1142,6 +1179,15 @@
     [4X[28X1[128X[104X
     [4X[28X69[128X[104X
     [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(C3,p), 8); time;[127X[104X
+    [4X[28X1[128X[104X
+    [4X[28X41[128X[104X
+    [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(D1,p), 8); time;[127X[104X
+    [4X[28X1[128X[104X
+    [4X[28X22[128X[104X
+    [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(D2,p), 8); time;[127X[104X
+    [4X[28X1[128X[104X
+    [4X[28X7[128X[104X
+    [4X[25Xgap>[125X [27XHomology(TensorWithIntegersModP(D3,p), 8); time;[127X[104X
     [4X[28X1[128X[104X
     [4X[28X41[128X[104X
     [4X[28X[128X[104X

@@ -1060,6 +1060,8 @@ H_7= [ 3, 3, 6, 24 ]
 
 <p>Chain complexes arising from arithmetic groups can be large but can often be reduced in size using the function <code class="code">ContractedComplex</code> described in Section <a href="chap17.html#X865ABE6581DDF36A"><span class="RefLink">17.4</span></a>. The function inputs a chain complex <span class="SimpleMath">C</span> and an optional second integer argument <span class="SimpleMath">r≥ 0</span> or <span class="SimpleMath">r=∞</span>. The following illustrates the function on the well-rounded retract <span class="SimpleMath">K</span> for <span class="SimpleMath">SL_6( Z)</span>. A chain complex <span class="SimpleMath">C</span> is constructed whose homology is equal to that of <span class="SimpleMath">K/G</span> modulo any <span class="SimpleMath">2</span>-torsion. The function <code class="code">ContractedComplex</code> is applied to <span class="SimpleMath">C</span> with various choices of input argument <span class="SimpleMath">r</span> and the number of generators in the resulting chain complex of free abelian groups is listed.</p>
 
+<p>If no optional argument <span class="SimpleMath">r</span> is provided then <code class="code">ContractedComplex</code> uses lazy evaluation and removes generators from the top degree downwards. If an optional argument <span class="SimpleMath">r</span> is provided then eager evaluation is used and generators are removed from degree <span class="SimpleMath">0</span> upwards. In order to swap the direction of generator elimination (top/bottom first) the function <code class="code">DualComplex(C)</code> can be used. This command creates the cochain complex <span class="SimpleMath">Hom_ Z(C, Z)</span> and by re-indeing returns it as a chain complex.</p>
+
 
 <div class="example"><pre>
         
@@ -1084,9 +1086,29 @@ Warning: returned chain complex omits 2-torsion summands.
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],C3!.dimension);</span>
 [ 1, 0, 0, 1, 23, 61, 109, 134, 125, 71, 12, 6, 8, 7, 2, 0 ]
 
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D1:=DualComplex(C);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D1:=ContractedComplex(D1);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D1:=DualComplex(D1);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],D1!.dimension);</span>
+[ 1, 0, 0, 1, 12, 61, 70, 58, 87, 79, 39, 14, 9, 7, 2, 0 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D2:=DualComplex(C);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for r in [2,4,8,16,32,64] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">D2:=ContractedComplex(D2);</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D2:=DualComplex(D2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],D2!.dimension);</span>
+[ 1, 0, 0, 1, 4, 39, 45, 38, 64, 57, 30, 13, 9, 7, 2, 0 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D3:=DualComplex(C);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D3:=ContractedComplex(D3,infinity);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D3:=DualComplex(D3);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],D3!.dimension);</span>
+[ 1, 0, 0, 3, 24, 78, 133, 128, 114, 76, 16, 6, 8, 7, 2, 0 ]
+
 </pre></div>
 
-<p>The number of free generators in a chain complex of free abelian groupsi can certainly impact on homology computations. So too can the size of entries in its boundary matrices. The following lists the maximum and minimum entries in the degree <span class="SimpleMath">8</span> boundary matrix for the above chain complexes. Though if one is interested in homology with coefficients in <span class="SimpleMath">Z/ Zp</span> the size of the matrix entries is less important. The following snippet also contains relative timings (ms) for computing the degree <span class="SimpleMath">8</span> homology modulo <span class="SimpleMath">p=2011</span>.</p>
+<p>The number of free generators in a chain complex of free abelian groups can certainly impact on homology computations. So too can the size of entries in its boundary matrices. The following lists the maximum and minimum entries in the degree <span class="SimpleMath">8</span> boundary matrix for the above chain complexes. Though if one is interested in homology with coefficients in <span class="SimpleMath">Z/ Zp</span> the size of the matrix entries is less important. The following snippet also contains relative timings (ms) for computing the degree <span class="SimpleMath">8</span> homology modulo <span class="SimpleMath">p=2011</span>.</p>
 
 
 <div class="example"><pre>
@@ -1103,6 +1125,15 @@ Warning: returned chain complex omits 2-torsion summands.
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(C3,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
 7378235136
 -7064631648
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(D1,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
+118080
+-84240
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(D2,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
+5860440
+-2340720
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BoundaryMatrix(D3,8);;Maximum(Flat(B));Minimum(Flat(B));</span>
+36832132669421
+-31693729150426
 
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p:=2011;;IsPrime(p);</span>
@@ -1117,6 +1148,15 @@ true
 1
 69
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(C3,p), 8); time;</span>
+1
+41
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(D1,p), 8); time;</span>
+1
+22
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(D2,p), 8); time;</span>
+1
+7
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegersModP(D3,p), 8); time;</span>
 1
 41
 
