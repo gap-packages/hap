@@ -132,7 +132,7 @@
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Q:=QuaternionGroup(8);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B:=BarComplexOfMonoid(Q,6);;                 </span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C:=ContractedComplex(B);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C:=ContractedComplex(B,infinity);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(C,5);</span>
 [ 2, 2 ]
 
@@ -238,7 +238,7 @@
 
 </pre></div>
 
-<p>A quicker way to produce the first few terms of a reasonable small resolution for <span class="SimpleMath">\(A_5\)</span> (without the need for a complete rewrite system) is the following (based on a resolution construction in <a href="chapBib_mj.html#biBEll2004">[Ell04]</a>).</p>
+<p>A quicker way to produce the first few terms of a resolution for <span class="SimpleMath">\(A_5\)</span> with reasonably few generators (without the need for a complete rewrite system) is the following (based on a resolution construction in <a href="chapBib_mj.html#biBEll2004">[Ell04]</a>). A free resolution with even fewer generators can be constructed by an alternative but slower method (based on a resolution algorithm in <a href="chapBib_mj.html#biBkholodna">[Kho01]</a>).</p>
 
 
 <div class="example"><pre>
@@ -256,9 +256,37 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegers(T),8);</span>
 [ 2, 2 ]
 
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S:=ResolutionSmallGroup(AlternatingGroup,7);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..7],S!.dimension);</span>
+[ 1, 2, 3, 4, 6, 7, 5, 4 ]
+
 </pre></div>
 
 <p>It is worth noting that for an infinite group such as <span class="SimpleMath">\(SL_3(\mathbb Z)\)</span> no finite complete rewrite system seems to be known (or maybe even if one exists). So methods complementary to Anick's resolution are needed. A range of methods for constructing resolutions of finite groups, and infinite groups, can be found in Section <a href="chap11_mj.html#X7C0B125E7D5415B4"><span class="RefLink">11</span></a>.</p>
+
+<p>The above resolution <span class="SimpleMath">\(S\)</span> for <span class="SimpleMath">\(G=A_5\)</span> suggests that there should be a full resolution whose number of generators grows linearly with degree. To construct such a resolution one can note that <span class="SimpleMath">\(A_5\)</span> acts on the regular icosohedron by permuting cells in a way that all cell stabilizers are cyclic. Using a perturbation technique of C.T.C. Wall outlined in Section 2.2 of these <span class="URL"><a href="https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf">notes</a></span>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <span class="SimpleMath">\(G=A_5\)</span> on an <span class="SimpleMath">\(11\)</span>-dimensional simplex, is performed by the following commands-</p>
+
+
+<div class="example"><pre>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a:=(2,7,3,9,5)(4,10,6,11,8);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b:=(1,2,3)(4,7,10)(5,9,11)(6,8,12);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=Group(a,b);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">StructureDescription(G);</span>
+"A5"
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K:=PolytopalComplex(G,[1,0,0,0,0,0,0,0,0,0,0,0]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=FreeGResolution(K,10);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..10],R!.dimension);</span>
+[ 1, 4, 10, 21, 33, 46, 54, 57, 62, 67, 74 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=FreeGResolution(K,10);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegers(R),8);</span>
+[ 2, 2 ]
+
+</pre></div>
+
+<p>This variation does not actually have linear growth because some stabilizers are dihedral of order <span class="SimpleMath">\(10\)</span> and the default <code class="code">ResolutionGenericGroup</code> does not achieve a periodic resolution even though this dihedral group admits a periodic resolution.</p>
 
 <p><a id="X7C3D2D3C7A754F76" name="X7C3D2D3C7A754F76"></a></p>
 
