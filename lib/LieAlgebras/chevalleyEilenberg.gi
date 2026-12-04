@@ -149,6 +149,14 @@ for b in [a+1..n] do
 od;
 od;
 
+a:=List(bound,x->x[1]);
+b:=List(a,x->[x,0]);
+for m in bound do
+p:=Position(a,m[1]);
+b[p][2]:=b[p][2]+m[2];
+od;
+b:=Filtered(b,x->x[2]<>0);
+bound:=SortedList(b);
 return bound; 
 
 end;

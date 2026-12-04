@@ -48,12 +48,31 @@ The method lends itself to parallelisation.
 	
 <Section Label="secStory"><Heading>Parallelism not a substitute for careful serial implementation</Heading> 
 
-	<P/> Here is a story of naive implementation design causing a serial algorithm to run much slower than it should! 
+	<P/> Here is a story of  implementation design causing a serial algorithm to run much slower than it could! 
 
-		<P/>
-                The following snippet begins with the construction of a regular
-			CW-complex <M>Y</M> with 157539 cells. It then constructs the cellular chain complex <M>C_\ast=C_\ast(Y)</M>. Computing the homology of <M>Y</M> directly from <M>C_\ast</M> would be time consuming due to the large number
-				of cells in <M>Y</M>. So, an elementary procedure is used to eliminate redundant generators from <M>Y</M> in order to obtain a smaller quasi-isomorphic chain complex <M>D_\ast</M> and this smaller complex is used to quickly obtain the homology.
+	<P/>In HAP the command 
+
+	<Code>XX=ContractedComplex(X) </Code>
+
+		inputs an object <M>X</M> and outputs a potentially 
+			smaller object <M>XX</M> of the same datatype and same 
+				homotopy type (in the appropriate category).  Here <M>X</M> can be a regular CW complex or a chain complex of free abelian groups or a chain complex of free <M>\mathbb ZG</M>-modules. The object 
+				<M>XX</M> is obtained from <M>X</M>
+					by finding a cell/basis element <M>e^n</M> whose boundary <M>d(e^n)</M> is a combination of cells/basis elements 
+
+					<P/><M>d(e^n) = a_1e^{n-1}_1 + a_2e^{n-1}_2 + ... + a_te^{n-1}_t</M>
+
+					<P/>						where some coefficient, let's say <M>a_1</M>, is a unit. Then the pair <M>(e^n,e^{n-1}_1)</M> is deemed redundant: the cell/basis element <M>e^n</M> is dropped from <M>XX</M>
+							and the cell/basis element <M>e^{n-1}_1</M> is rewritten as
+
+							<P/><M>	e^{n-1}_1 = -a_1^{-1}(  a_2e^{n-1}_2 + ... + a_te^{n-1}_t )  .</M>
+							<P/> The pair <M>(e^n,e^{n-1}_1)</M> can be viewed as a <E>simple homotopy collapse</E> <M>e^n\searrow e^{n-1}_1</M> <Cite Key="WSHT"/>, or a <E>marked face</E> <M>e^{n-1}_1</M> of an <M>n</M>-cell <M>e^n</M> in the theory of Poly T-complexes <Cite Key="POLYT"/><Cite Key="POLYTP"/>, or part of a <E>collapsing scheme</E> in the geometry of rewriting systems <Cite Key="Brown1DVF"/>, <Cite Key="Brown2DVF"/>, or a <E>discrete vector</E> <M>e^{n-1} \rightarrow e^n</M> in discrete Morse theory <Cite Key="DMTF"/>, or an <E>acyclic matching</E> <M>(e^n,e^{n-1}_1)</M> in algebraic Morse theory <Cite Key="kozlov"/><Cite Key="Welk"/><Cite Key="emil"/>, or an <E>homology reduction</E> in effective homology <Cite Key="kenzo"/>, or as a quotient map of free chain complexes <M>f_\ast\colon C^X_\ast \twoheadrightarrow C^{XX}_\ast = C^X_\ast/\langle e^n, d(e^n)\rangle</M> with <M>f_\ast</M>  a quasi-isomorphism since its kernel is an acyclic summand thanks to <M>a_1</M> being a unit. The elimination of pairs can be repeated until no pair with <M>a_1</M> a unit exists. The contracting homotopies on resolutions constructed using <Code>ResolutionFiniteGroup(G,n)</Code> <Cite Key="Ell2004"/> 
+								arise from such a procedure with <M>X</M> the cellular chain complex of a (non-regular) CW complex and <M>XX</M>  the chain complex of a point. 
+
+	<P/>
+		The following snippet (using version <M>\le </M> 1.79 of HAP) begins with the construction of a regular
+		CW-complex <M>Y</M> with 157539 cells. It then constructs the cellular chain complex <M>C_\ast=C_\ast(Y)</M>. Computing the homology of <M>Y</M> directly from <M>C_\ast</M> would be time consuming due to the large number
+			of cells in <M>Y</M>. So, a version of the above elementary  procedure is used to eliminate redundant generators from <M>Y</M> in order to obtain a smaller quasi-isomorphic chain complex <M>D_\ast</M> and this smaller complex is used to quickly obtain the homology.
 However, the construction of <M>D_\ast</M> takes over 170 seconds.
 
 					<Example>
@@ -61,9 +80,10 @@ However, the construction of <M>D_\ast</M> takes over 170 seconds.
 </Example>
 
 	<P/>
-		The above procedure for reducing the number of generators in a chain complex of free abelian groups uses the same elementary technique for "generator removal"  as a slightly more elaborate implementation programmed some years earlier. The earlier implementation is (unnecessarily) restricted to
+		The  function <Code>ContractedComplex(C)</Code> in this example  uses the same elementary cell/basis element removal technique  described above
+	 as a slightly more elaborate implementation programmed some years earlier. The earlier implementation is (unnecessarily) restricted to
 		chain complexes arising as  
-		cellular chain complexes of regular CW-complexes while the later implemetation is aimed at arbitrary chain complexes of free abelian groups. The earlier implementation returns chain homotopy equivalences between the original and the simplified complexes.  To ease  the coding of the later implementation it was decided to output just the simplified chain complex and forget about the chain maps yielding the chain equivalence.
+		cellular chain complexes of regular CW-complexes while the later implementation is aimed at arbitrary chain complexes of free abelian groups. The earlier implementation returns chain homotopy equivalences between the original and the simplified complexes.  To ease  the coding of the later implementation it was decided to output just the simplified chain complex and forget about the chain maps yielding the chain equivalence.
 	<P/>
 		The following snippet illustrates the earlier implementation. It again begins with the construction of the regular 
 		CW-complex <M>Y</M> with 157539 cells. It then takes just over a second to construct a pair of chain equivalences <M>f_1\colon C_\ast(Y) \rightarrow C_\ast(Y')</M> and <M>f_2\colon C_\ast(Y') \rightarrow C_\ast(Y)</M> with
@@ -72,24 +92,34 @@ However, the construction of <M>D_\ast</M> takes over 170 seconds.
 <#Include SYSTEM "tutex/10.5.txt">
 </Example>
 
-<P/> The takeaway from this story is that careful design of the datatypes to be used in the implementation of an algorithm can significantly impact the speed of the implementation! This is  a well established principle,   illustrated forcefully by the story. The decision to output chain maps <M>C_\ast \leftrightarrow D_\ast</M> leads to an implementation where all redundant generators in <M>C_\ast</M> first have to be identified, and     enough information has to be retained to produce the chain maps. The later decision to  output just
+<P/> The takeaway from this story is that design of  datatypes to be used in the implementation of an algorithm can significantly impact the speed of the implementation! This is  a well established principle,   illustrated forcefully by the story. 
+<P/>The decision to output chain maps <M>C_\ast \leftrightarrow D_\ast</M> leads to an implementation where all redundant generators in <M>C_\ast</M> first have to be identified, and     enough information has to be retained
+	to produce the chain maps. By using some computer representation of a discrete vector field, <B>lazy evaluation</B> can be used to evaluate the chain maps, and to evaluate them only on the non-redundant generators.   The later decision to  output just
 	the complex <M>D_\ast</M> leads to an easier to implement 
-		 process of eliminating each redundant generator in a boundary matrix as soon at it is found. This is analogous to a gaussian elimination procedure for producing echelon form that updates a boundary matrix each time a suitable pivot is found; it is easy to code but less efficient than the earlier implementation.
+		process of eliminating each redundant generator in a boundary matrix as soon as it is found. This is <B>eager evaluation</B> and somewhat
+			analogous to a gaussian elimination procedure for producing echelon form that updates a boundary matrix each time a suitable pivot is found; it is a bit easier to code but significantly slower on the given example
+			than the earlier implementation.
 <P/>
-<P/> A new implementation of <Code>ContractedComplex(C)</Code> is on the <B>HAP</B> to-do list.
+<P/> A new implementation of <Code>ContractedComplex(C)</Code> <E>was</E> on the <B>HAP</B> to-do list (see <Ref Sect="subsecClaude"/>).
 
-<Subsection Label="subsecClaude"><Heading>Successful postscript to the story of naive implementation</Heading>
+<Subsection Label="subsecClaude"><Heading>Successful postscript to the story of  implementation design (November 2026)</Heading>
 	Given recent advances in AI capability I decided to ask Claude to remove this item from the <B>HAP</B> to-do list. More precisely, I asked Claude to extend the 
-	implementation of <Code>ChainHomotopyEquivalenceOfRegularCWComplex(Y)</Code> to a function <Code>ChainHomotopyEquivalenceOfChainComplex(C)</Code>
+	implementation of <Code>ChainComplexEquivalenceOfRegularCWComplex(Y)</Code> to a function <Code>ChainComplexEquivalenceOfChainComplex(C)</Code>
 		that applies to an arbitrary chain complex <M>C</M>
-			of f.g. free abelian groups. (The dfference is that  coefficients
- in a boundary map can now be any integer rather than just -1, 0, 1. So when choosing 
- a pair (e^n,e^{n-1}) to eliminate we need to check additionally that e^{n-1} occurs
- with coefficient -1 or +1 and not -n or +n with n>1.) The following illustrates its impressive performance on the above example! 
+			of f.g. free abelian groups. (The difference is that  coefficients
+			in a boundary map can now be any integer rather than just <M>-1, 0, 1</M>. So when choosing 
+				a pair <M>(e^n,e^{n-1})</M> to eliminate we need to check additionally that <M>e^{n-1}</M> occurs
+					with coefficient <M>-1</M> or <M>+1</M> and not <M>-k</M> or <M>+k</M> with <M>k>1</M>.) 
+Claude wrote a totally new implementation for arbitrary chain complexes of free abelian groups, following the discrete vector field, free-face and lazy-evaluation design of the regular CW code.
+					<P/>The following illustrates its impressive performance! See also example <Ref Sect="secRedChn"/> which illustrates that the number of reduced generators need not be minimal and the size of boundary coefficients can become large. 
 			 <Example>
 <#Include SYSTEM "tutex/10.7.txt">
 </Example>
-
+</Subsection>
+<Subsection><Heading>Resulting modification to HAP</Heading>
+	In version 1.80 of HAP the default functionality of <Code>ContractedComplex(X)</Code> has changed slightly. The functionality is unchanged if <M>X</M> is a regular CW-complex or a free <M>\mathbb ZG</M>-resolution. The <Code>read.g</Code> file in HAP now has two master copies: <Code>readOriginal.g</Code>
+		and <Code>readAIE.g</Code>.
+			The functionality is unchanged if <Code>read.g</Code> equals the first of these. But if <M>X</M> is a chain complex and if <Code>read.g</Code> equals the second master copy, and this is the default setting, then the Claude AI generated lazy code discussed in the preceeding section is used to reduce the chain complex.  However, for <M>X</M> a chain complex and <M>r</M> a positive integer or <M>r=\infty</M>,  the command <Code>ContractedComplex(X,r)</Code> runs the original eager code and only eliminates a pair <M>(e^n,e^{n-1})</M> if the number of cells in the boundary <M>d(e^n)</M> counted with multiplicity is no greater than <M>r</M>.   
 </Subsection>
 
 </Section>

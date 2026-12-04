@@ -2,7 +2,7 @@
 
 
 #####################################################################
-InstallGlobalFunction(ResolutionFiniteGroup,
+InstallGlobalFunction(ResolutionFiniteGroup_alt,
 function(arg)
 
 local

@@ -1,5 +1,5 @@
 #(C) Graham Ellis, 2005-2006
-#RT:=0;
+
 #####################################################################
 InstallGlobalFunction(IntegralHomology,
 function(X,n)
@@ -99,7 +99,7 @@ local
 	Rels, Fgens, FhomFH, FHhomH, FhomH, 
         FH, Frels, Hgens, FHgens, IHC, HhomC, ChomH, 
 	Vector2Word, BasisKerd1, rel, i, j, Htmp,HtmphomH,
-        sem, z1,sol1,lngm , epim;
+        sem, z1,sol1,lngm , epim, HhomCrec;
 
 if not "fpIntHom" in NamesOfComponents(C) then
 C!.fpIntHom:=[1..1000];       #SLOPPPY! Some one might ask for 
@@ -108,9 +108,10 @@ fi;
 
 if n=0 then nn:=1000; else nn:=n; fi;
 
-if IsInt(C!.fpIntHom[nn]) then
+if IsInt(C!.fpIntHom[nn]) then   
 
 IHC:=Homology_Obj(C,n);
+
 BasisKerd1:=IHC.basisKerd1;
 Rels:=IHC.rels;
 if Length(IHC.torsionCoefficients)>0 then  #changed August 2017
@@ -162,9 +163,12 @@ Hgens:=GeneratorsOfGroup(H);
 
 epim:=EpimorphismFromFreeGroup(FH);
 
+HhomCrec:=[];
 #####################################################################
 HhomC:=function(w)
 local ww,v,i,s;
+
+if not IsBound(HhomCrec[w]) then
 ww:=PreImagesRepresentative(FHhomH,Hgens[w]);
 ww:=PreImagesRepresentative(epim,ww);
 v:=BasisKerd1[1]*0;
@@ -172,7 +176,10 @@ for i in [1..Length(BasisKerd1)] do
 s:=ExponentSumWord(ww,PreImagesRepresentative(epim,FHgens[i]));
 v:=v+s*BasisKerd1[i];
 od;
-return v ;
+HhomCrec[w]:=v;
+fi;
+
+return HhomCrec[w] ;
 end;
 #####################################################################
 
@@ -219,6 +226,7 @@ xx:=xx*Image(FHhomH,FHgens[i])^sol[i];
 od;
 
 
+
 return xx;
 end;
 #####################################################################
@@ -245,7 +253,7 @@ local
 		HC, HChomC, ChomHC, IHC,	
 		HD, HDhomD, DhomHD, IHD,	
 		HChomHD, gensHC, imageGensHC,
-		x;
+		x,a;
 
 C:=f!.source;
 D:=f!.target;
@@ -270,21 +278,30 @@ fi;
 
 ChomD:=f!.mapping;
 
+
 IHC:=HomologyAsFpGroup(C,n);
+
 HC:=IHC.fpgroup;
 
 gensHC:=GeneratorsOfGroup(HC);
 HChomC:=IHC.h2c;
 ChomHC:=IHC.c2h;
 
+
 IHD:=HomologyAsFpGroup(D,n);
+
 HD:=IHD.fpgroup;
 HDhomD:=IHD.h2c;
 DhomHD:=IHD.c2h;
 imageGensHC:=[];
 for x in [1..Length(gensHC)] do
-Append(imageGensHC,[  DhomHD(ChomD(HChomC(x),n))  ]  );
+#Append(imageGensHC,[  DhomHD(ChomD(HChomC(x),n))  ]  );
+a:=HChomC(x);  #costly
+a:=ChomD(a,n); #costly
+a:=DhomHD(a);  #not so costly
+Append(imageGensHC,[a]);
 od;
+
 HChomHD:=GroupHomomorphismByImagesNC(HC,HD,gensHC,imageGensHC);
 
 return HChomHD;

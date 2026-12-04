@@ -20,6 +20,7 @@ TensorWithZ_Obj:=function(R)
 local  
 	BoundaryC,
 	LengthC,
+        tensorWithIntRec,
 	M;
 
 if "tensorWithIntRec" in NamesOfComponents(R) then
@@ -43,6 +44,13 @@ returnvec:=0*[1..R!.dimension(n-1)];
 # in (seemingly) any case.
 # For large n, NullMat(1,n)[1] is faster than 0*[1..n].
 
+if IsBound(R!.boundarySorted) then        # optional component: triples [i,g,c]
+for x in R!.boundarySorted(n,k) do
+returnvec[x[1]]:=returnvec[x[1]]+x[3];
+od;
+return returnvec;
+fi;
+
 bound:=R!.boundary(n,k);
 for x in [1..Size(bound)]
 do
@@ -54,7 +62,7 @@ return returnvec;
 end;
 #####################################################################
 
-R!.tensorWithIntRec:= Objectify(HapChainComplex,
+tensorWithIntRec:= Objectify(HapChainComplex,
 		rec(
 		dimension:=R!.dimension,
 		boundary:=BoundaryC,
@@ -64,7 +72,11 @@ R!.tensorWithIntRec:= Objectify(HapChainComplex,
 		["type", "chainComplex"],
 		["characteristic", 
 		EvaluateProperty(R,"characteristic")] ]));
-return R!.tensorWithIntRec;
+if CanComputeSize(R!.group) and IsFinite(R!.group) then
+tensorWithIntRec!.homologyExponent:=Size(R!.group);
+fi;
+R!.tensorWithIntRec:=tensorWithIntRec;
+return tensorWithIntRec;
 end;
 #####################################################################
 #####################################################################
@@ -282,6 +294,19 @@ local  bound, x, i;
 
 if n <0 then return false; fi;
 if n=0 then return []; fi;
+
+if not IsBound(BoundaryRec[n][k]) and IsBound(R!.boundarySorted) then
+                                       # optional component: triples [i,g,c]
+bound:=[];
+for x in R!.boundarySorted(n,k) do
+if IsBound(bound[x[1]]) then bound[x[1]]:=bound[x[1]]+x[3];
+else bound[x[1]]:=x[3]; fi;
+od;
+BoundaryRec[n][k]:=[];
+for i in [1..Length(bound)] do
+if IsBound(bound[i]) and bound[i]<>0 then Add(BoundaryRec[n][k],[i,bound[i]]); fi;
+od;
+fi;
 
 if not IsBound(BoundaryRec[n][k]) then 
 #if true then 

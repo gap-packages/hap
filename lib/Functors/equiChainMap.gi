@@ -83,7 +83,7 @@ Mult:=function(i,j)
 return Position(EltsQ,EltsQ[i]*EltsQ[j]);
 end;
 #####################################################################
-if N*Order(S!.group)<200  then
+if N*Order(S!.group)<400  then
 Multmat:=[];
 for i in [1..Order(S!.group)] do
 Multmat[i]:=[];
@@ -97,7 +97,7 @@ return Multmat[i][j];
 end;
 #####################################################################
 fi;
-else
+else 
 #####################################################################
 Mult:=function(i,j)
 local p,Eltq;
@@ -142,6 +142,7 @@ if x[2]<10000 then
 	fi;
 fi;
 #############################
+
 return y;
 fi;
    if m=0 then 
@@ -152,6 +153,7 @@ fi;
       else
       mapgensRec[m+1][AbsoluteValue(x[1])][x[2]]:=NegateWord(u);
       fi;
+
    return u;
    fi;
 
@@ -185,6 +187,7 @@ u:=AlgRed(u);
       else
       mapgensRec[m+1][AbsoluteValue(x[1])][x[2]]:=NegateWord(u);
       fi;
+
       return  u;
    fi;
 
@@ -200,8 +203,11 @@ map:=function(w,m)
 local a, u,v,x,y,z;
 
 v:=Collected(w);
+
 if Charact=0 then
+
 Apply(v,x->MultiplyWord(x[2],  mapgens(x[1],m)));
+
 
 else
 Apply(v,x->MultiplyWord(x[2] mod Charact,  mapgens(x[1],m)));

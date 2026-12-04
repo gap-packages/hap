@@ -12,7 +12,8 @@ The following uses discrete Morse theory to construct a resolution.
 <#Include SYSTEM "tutex/14.1A.txt">
 </Example>
 
-	The modified version <Code>ResolutionFiniteGroup_alt</Code> was introduced HAP-1.80. A performance analysis of the two versions, as well as of some other resolution constructions, is available at <Cite Key="moetabei"/>. 
+	This function was modified in HAP-1.80 and the older implementation is now available as <Code>ResolutionFiniteGroup_alt</Code>.  The new version uses a slightly more accurate cost measurement (incorporating algebraic cancellations when measuring the length of a word) when deciding where to add each new generator. Consequently the ranks, boundaries and contracting homotopies differ between the two versions. A third version <Code>ResolutionFiniteGroup_alt2</Code> is also available, but this version essentialy just removes some implementation
+		inefficiencies from the original code. A performance analysis of the original and newest versions, as well as of some other resolution constructions, is available at <Cite Key="moetabei"/>. 
 
 		<Example>
 <#Include SYSTEM "tutex/14.1.txt">
@@ -58,6 +59,21 @@ A slightly different periodic resolution for <M>D_{2k+1}</M> has been obtain mor
 			is a permutaion group or finite matrix group then <B>GAP</B> functions are invoked to find a presentation for <M>G</M>. The following commands use a geometrically derived presentation for <M>SL(2,5)</M> as input in order to obtain the first few terms of a periodic resolution for this group of period <M>4</M>.
 				<Example>
 <#Include SYSTEM "tutex/14.2c.txt">
+</Example>
+
+</Section>
+
+<Section><Heading>The Anick resolution</Heading>
+
+	The Anick resolution builds a free <M>\mathbb ZG</M>-resolution from a complete rewriting system for a monoid or group <M>G</M>. 
+		An overview is given <URL><Link>../www/SideLinks/About/anick_resolution.html</Link><LinkText>here</LinkText></URL> and example computations can be found in Section <Ref Sect="secAnick"/>. The resolution is
+                 a practical tool for polycyclic groups whose polycyclic generating sets <E>pcgs</E>, viewed as rewriting systems, guarantee polynomial growth of the resolution.
+
+		 <P/> The following computes the Anick resolution for the <M>k=1</M> case of the  Dihedral group
+<M>D_{2k+1}=\langle x, y\ |\ x^2= xy^kx^{-1}y^{-k-1} = 1\rangle</M> of order <M>2k+2</M>. 
+
+	<Example>
+<#Include SYSTEM "tutex/14.32.txt">
 </Example>
 
 </Section>

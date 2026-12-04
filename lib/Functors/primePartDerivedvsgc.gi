@@ -12,6 +12,7 @@ local
 	charac, x, y, i, Cent, hh, HPpres, ord, Pone, RPone;
 
 
+
 ####################################
 ####################################
 P:=R!.group;
@@ -84,8 +85,8 @@ od;
 #########################################
 if Order(P)/Order(sylQQ)>1 then  #NEED TO OPTIMIZETHIS CHOICE!!
 
-S:=ResolutionGenericGroup(sylQQ,n+1);
-
+#S:=ResolutionGenericGroup(sylQQ,n+1);
+S:=ResolutionAnick(sylQQ,n+1);
 else
 
 #S:=ResolutionFiniteSubgroup(R,sylQQ^gg);   #WITH THIS!!

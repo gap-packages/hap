@@ -1,6 +1,60 @@
 #(C) Graham ellis, 2005-2006
 
 #####################################################################
+##
+## This function reindexes a (finite length!) cochcain complex C as 
+## a chain complex
+InstallGlobalFunction(CochainComplexToChainComplex,
+function(C)
+local D, Dimension, Boundary, ln, mats;
+
+ln:=Length(C);
+
+##################
+Dimension:=function(n);
+return C!.dimension(ln-n);
+end;
+##################
+
+mats:=List([0..ln],n->TransposedMat(BoundaryMatrix(C,n)));
+mats:=Reversed(mats);
+
+##################
+Boundary:=function(n,k);
+return mats[n+1][k];
+end;
+##################
+##That was a quick (to code) easy and efficient implementation 
+##of the boundaries. Can fix this later.
+
+
+
+D:=
+Objectify(HapChainComplex,
+                rec(
+                dimension:=Dimension,
+                boundary:=Boundary,
+                properties:=
+                [["length",ln],
+                ["type", "chainComplex"],
+                ["connected",EvaluateProperty(C,"connected")],
+                ["characteristic",
+                EvaluateProperty(C,"characteristic")] ]));
+
+return D;
+end);
+#####################################################################
+
+#####################################################################
+InstallOtherMethod(DualComplex,
+"the HomToIntegers(C) cochain complex returned as a chain complex",
+[IsHapChainComplex],
+function(C)
+return CochainComplexToChainComplex(HomToIntegers(C));
+end);
+#####################################################################
+
+#####################################################################
 InstallGlobalFunction(SquaresToZero,
 function(arg)
 local R,dim, n, k, b;
@@ -947,7 +1001,34 @@ local pause;
 pause:=DirectoriesPackageLibrary("HAP","lib/Functors/");;
 pause:=Filename(pause, "pause.p");;
 Exec(Concatenation("perl ",pause));
+end);
+###############################################
+###############################################
 
+###############################################
+###############################################
+InstallGlobalFunction(HAPSylowSubgroup,
+function(arg)
+local P,G,p,deg;
+G:=arg[1];
+p:=arg[2];
+if Length(arg)=3 then deg:=arg[3]; else deg:=5; fi;
+P:=SylowSubgroup(G,p);
+if not HasPcgs(P) then
+  SetPcgs(P, Pcgs(HAPBestPcgs(P,deg)));   # chosen on a copy, installed on P itself
+fi;
+return P;
+end);
+###############################################
+###############################################
+
+###############################################
+###############################################
+InstallGlobalFunction(AnickResolutionOfSylow,
+function(G, p, N)   # resolution of a Sylow p-subgroup
+  local S;
+  S := SylowSubgroup(G, p);
+  return ResolutionAnick(S, N, 0, Pcgs(HAPBestPcgs(S,N-1)));
 end);
 ###############################################
 ###############################################

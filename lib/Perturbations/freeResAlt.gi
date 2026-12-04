@@ -106,7 +106,7 @@ if prime>0 then
 ##############################################
 AlgRed:= function(ww)
 local w,x,v,pos,u;
-
+#This changes ww in place.  !!!
 w:=StructuralCopy(ww);
 
 v:=Collected(w);
@@ -140,7 +140,7 @@ else
 
 ##############################################
 AlgRed:= function(www)
-local x,i,v,k,u,w,ww;
+local x,i,v,k,u,w,ww,s;
 
 if www=[] then return www; fi;
 w:=www;
@@ -153,11 +153,11 @@ w:=www;
 ww:=[];
 
 v:=Collected(w);
-if Maximum(List(v,x->x[2]))<2 then return w; fi;
+#if Maximum(List(v,x->x[2]))<2 then return w; fi;
 Sort(v,HAPAlgRedSort);
 i:=1;
-while i <=Length(v)-1 do
-  if v[i][1][1]=-v[i+1][1][1] and v[i][1][2]=v[i+1][1][2]
+while i <=Length(v) do
+  if i<Length(v) and v[i][1][1]=-v[i+1][1][1] and v[i][1][2]=v[i+1][1][2]
   and v[i][1][3]=v[i+1][1][3]  then
      s:=v[i][2]-v[i+1][2];
   Append(ww,MultiplyWord(AbsInt(s), [ [SignInt(s)*v[i][1][1],v[i][1][2],v[i][1][3]] ]) );
@@ -166,10 +166,10 @@ while i <=Length(v)-1 do
   Append(ww,MultiplyWord(v[i][2],[v[i][1]]));
      i:=i+1;
   fi;
-  if i=Length(v) then
-  Append(ww,MultiplyWord(v[i][2],[v[i][1]]));
-    i:=i+1;
-  fi;
+  #if i=Length(v) then
+  #Append(ww,MultiplyWord(v[i][2],[v[i][1]]));
+  #  i:=i+1;
+  #fi;
 od;
 return ww;
 end;

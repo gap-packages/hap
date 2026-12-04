@@ -27,6 +27,7 @@ ReadPackage("HAP","lib/Wunden/decsWunden.gd");
 ## FREE G MODULES ###################################################
 DeclareGlobalFunction("Negate");
 DeclareGlobalFunction("NegateWord");
+DeclareGlobalFunction("HAPAlgRedIntKeys");
 DeclareGlobalFunction("AlgebraicReduction");
 DeclareGlobalFunction("AlgebraicReduction_alt");
 DeclareGlobalFunction("AddFreeWords");
@@ -115,12 +116,16 @@ DeclareGlobalFunction("SymmetricCommutativityCommutatorGroup");
 
 
 ## RESOLUTIONS ######################################################
+DeclareGlobalFunction("ResolutionAnick");
+DeclareGlobalFunction("ResolutionAnickGAP");
+DeclareGlobalFunction("ResolutionAnickOfMonoid");
 DeclareGlobalFunction("BarComplexOfMonoid");
 DeclareGlobalFunction("ResolutionArithmeticGroup");
 DeclareGlobalFunction("ResolutionGenericGroup");
 DeclareOperation("Resolution",[IsGroup,IsInt]);
 DeclareGlobalFunction("ResolutionFiniteGroup");
 DeclareGlobalFunction("ResolutionFiniteGroup_alt");
+DeclareGlobalFunction("ResolutionFiniteGroup_alt2");
 DeclareGlobalFunction("ResolutionSmallGroup");
 DeclareSynonym("ResolutionSmallFpGroup",ResolutionSmallGroup);
 DeclareGlobalFunction("PresentationOfResolution");
@@ -172,6 +177,8 @@ DeclareGlobalFunction("ModPCohomologyPresentationBounds");
 
 
 ## FUNCTORS #########################################################
+DeclareGlobalFunction("CochainComplexToChainComplex");
+DeclareGlobalFunction("HAPSylowSubgroup");
 DeclareGlobalFunction("SquaresToZero");
 DeclareGlobalFunction("HAP_PrintTo");
 DeclareGlobalFunction("HAP_AppendTo");
@@ -262,6 +269,11 @@ DeclareGlobalFunction("DualComplex_NonFreeResolution");
 DeclareGlobalFunction("TensorWithIntegersMod2Torsion");
 DeclareGlobalFunction("HomToRationals");
 DeclareGlobalFunction("ContractedComplexViaChild");
+DeclareGlobalFunction("AnickResolutionOfSylow");
+DeclareGlobalFunction("HAPPcgs");
+DeclareGlobalFunction("HAPPcgsThroughSeries");
+DeclareGlobalFunction("HAPBestPcgs");
+DeclareGlobalFunction("HAPRandomPcgs");
 
 
 ## PERTURBATIONS ####################################################
@@ -431,6 +443,7 @@ DeclareAttribute("Target",IsObject);
 DeclareOperation("Map",[IsObject]);
 DeclareOperation("BoundaryMap",[IsHapRegularCWComplex]);
 DeclareOperation("GroupOfResolution",[IsObject]);
+DeclareOperation("ChainComplexEquivalence",[IsHapRegularCWComplex]);
 
 ## GRAPHS OF GROUPS #################################################
 DeclareGlobalFunction("GraphOfGroupsDisplay");

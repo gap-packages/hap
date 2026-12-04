@@ -1,0 +1,13 @@
+CC = @GAC@
+CFLAGS = -d
+SRCS = src/anick.c 
+TARGETS = $(SRCS:.c=.so)
+
+all: $(TARGETS)
+
+%.so: %.c
+	$(CC) $(CFLAGS) -o $@ $<
+
+clean:
+	rm -f $(TARGETS)
+

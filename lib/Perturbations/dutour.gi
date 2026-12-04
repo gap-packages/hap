@@ -8,7 +8,7 @@ function(arg)
 local
         groupname,
 	C,K, 
-        G, StabilizerGroups, Stabilizer, Goriginal,
+        G, StabilizerGroups, Stabilizer, RotationStabilizer, Goriginal,
         lnth,
         dims,Dimension,
         Boundary,
@@ -117,11 +117,13 @@ tmp:=C[n][k].BoundaryImage;
 BI:=tmp.ListIFace;
 SGN:=tmp.ListSign;
 LstEl:=List(tmp.ListElt,w->TransMat(w));
-Append(Elts,Difference(LstEl,Elts));
+#Append(Elts,Difference(LstEl,Elts));
 #Append(Elts,LstEl);
 for s in [1..Length(BI)] do
-BI[s]:=[SGN[s]*BI[s],Position(Elts,LstEl[s])];
+#BI[s]:=[SGN[s]*BI[s],Position(Elts,LstEl[s])];
+BI[s]:=[SGN[s]*BI[s],s+Length(Elts)];
 od;
+Append(Elts,LstEl);
 Add(boundaryList[n],BI);
 od;
 od;
@@ -154,6 +156,11 @@ return StabilizerGroups[n+1][k];
 end;
 ####################
 
+####################
+RotationStabilizer:=function(n,k)
+return RotSubGroups[n+1][k];
+end;
+####################
 
 ####################
 action:=function(n,k,g)
@@ -199,6 +206,7 @@ K:= Objectify(HapNonFreeResolution,
             elts:=Elts,
             group:=G,
             stabilizer:=Stabilizer,
+            rotationStabilizer:=RotationStabilizer,
             action:=action,
             properties:=
             [["length",Maximum(1000,lnth)],

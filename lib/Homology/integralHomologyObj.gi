@@ -5,9 +5,23 @@ InstallGlobalFunction(IntegralHomologyOfChainComplex,
 function(C,n)
 local  
 	M1, M2, DimKerd1,  Smith, TorsionCoefficients, Dimension, Boundary,
-	i;
+	i, exp, sexp, p, H;
 
 if n <0 then return false; fi;
+
+###########for finite homology of known exponent##
+if IsBound(C!.homologyExponent) then
+exp:=Factors(C!.homologyExponent);
+sexp:=Set(exp);
+H:=[];
+for p in sexp do
+Append(H,HomologyPrimePart(C,n,p,Length(Filtered(exp,x->x=p)) ));
+od;
+return H;
+fi;
+##################################################
+
+
 
 Dimension:=C!.dimension;
 Boundary:=C!.boundary;

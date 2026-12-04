@@ -28,6 +28,34 @@ end);
 #####################################################################
 
 #####################################################################
+InstallGlobalFunction(HAPAlgRedIntKeys,
+function(w)
+local n, M, x, keys, coeffs, out, i, j, k, s, a, t, r;
+n:=Length(w);
+M:=0;
+for x in w do if x[2]>M then M:=x[2]; fi; od;
+keys:=List(w, x->(AbsInt(x[1])-1)*M+x[2]);
+coeffs:=List(w, x->SignInt(x[1]));
+SortParallel(keys, coeffs);
+out:=[];
+i:=1;
+while i<=n do
+   k:=keys[i]; s:=coeffs[i]; j:=i+1;
+   while j<=n and keys[j]=k do s:=s+coeffs[j]; j:=j+1; od;
+   if s<>0 then
+      a:=QuoInt(k-1,M)+1;
+      if s>0 then t:=[a,k-(a-1)*M];
+      else t:=[-a,k-(a-1)*M]; s:=-s;
+      fi;
+      for r in [1..s] do Add(out,[t[1],t[2]]); od;
+   fi;
+   i:=j;
+od;
+return out;
+end);
+#####################################################################
+
+#####################################################################
 InstallGlobalFunction(AlgebraicReduction,
 function(arg)
 local w,p,v,pos,i,ww,s;
@@ -38,6 +66,15 @@ if Length(arg)=2 then p:=arg[2]; else p:=0; fi;
 if p=0  then    #Changed this, July 2026
 #######################################
 if Length(w)=0 then return w; fi;
+
+#Fast path (Nov 2026) for the usual words [[i,g],...] with g a positive
+#integer: encode [i,g] as the integer key (|i|-1)*M+g, where M is the
+#largest g in w, sort the keys in the kernel with SortParallel, and add up
+#the signs of equal keys. Gives the same result as the code below.
+if Length(w[1])=2 and IsPosInt(w[1][2]) then
+   return HAPAlgRedIntKeys(w);
+fi;
+
 ww:=[];
 v:=Collected(StructuralCopy(w));
 

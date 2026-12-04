@@ -25,11 +25,12 @@ fi;
 TFSummands[n+1]:=[];
 for k in [1..R!.dimension(n)] do
 tmp:=true;
-for g in Elements(R!.stabilizer(n,k)) do
-pos := Position(R!.elts,g);
-if pos=fail then Add(R!.elts,g); pos:=Length(R!.elts); fi;
-if R!.action(n,k,pos)=-1 then tmp:=false; break; fi;
-od;
+#for g in Elements(R!.stabilizer(n,k)) do
+#pos := Position(R!.elts,g);
+#if pos=fail then Add(R!.elts,g); pos:=Length(R!.elts); fi;
+#if R!.action(n,k,pos)=-1 then tmp:=false; break; fi;
+#od;
+tmp:=  Order(R!.stabilizer(n,k)) = Order(R!.rotationStabilizer(n,k));
 if tmp then Add(TFSummands[n+1],k); fi;
 od;
 od;

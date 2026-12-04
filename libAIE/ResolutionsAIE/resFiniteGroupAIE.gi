@@ -37,7 +37,7 @@
 #UnbindGlobal("ResolutionFiniteGroup");
 #DeclareGlobalFunction("ResolutionFiniteGroup_alt");
 
-InstallGlobalFunction(ResolutionFiniteGroup_alt,
+InstallGlobalFunction(ResolutionFiniteGroup_alt2,
 function(arg)
 
 local

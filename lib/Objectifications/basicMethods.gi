@@ -1,6 +1,23 @@
 #(C) GrahamEllis 2005-2006
 
 #####################################################################
+InstallOtherMethod(ChainComplexEquivalence,
+"chain equivalence between regular CW complexes",
+[IsHapRegularCWComplex],
+function(Y) return ChainComplexEquivalenceOfRegularCWComplex(Y);
+end);
+#####################################################################
+
+#####################################################################
+InstallOtherMethod(ChainComplexEquivalence,
+"chain equivalence between chain complexes",
+[IsHapChainComplex],
+function(Y) return ChainComplexEquivalenceOfChainComplex(Y);
+end);
+#####################################################################
+
+
+#####################################################################
 InstallOtherMethod(Length,
 "length of a resolution",
 [IsHapResolution],

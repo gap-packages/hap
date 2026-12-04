@@ -11,12 +11,12 @@ local C,bounds, cobounds, lb, n, k, i, j, b,c,B,x,
 C:=arg[1];
 if Length(arg)=1 then rr:=infinity; chnmp:=false; fi;
 if Length(arg)=2 then
-          if IsInt(arg[2]) then rr:=arg[2]; chnmp:=false; fi;
+          if IsCyclotomic(arg[2]) then rr:=arg[2]; chnmp:=false; fi;
           if IsBool(arg[2]) then rr:=infinity; chnmp:=true; fi;
 fi;
 if Length(arg)=3 then
-          if IsInt(arg[2]) then rr:=arg[2]; chnmp:=true; fi;
-          if IsInt(arg[3]) then rr:=arg[3]; chnmp:=true; fi;
+          if IsCyclotomic(arg[2]) then rr:=arg[2]; chnmp:=true; fi;
+          if IsCyclotomic(arg[3]) then rr:=arg[3]; chnmp:=true; fi;
 fi;
 
 ####################Changed this function, July 2026.  Then changed remaining

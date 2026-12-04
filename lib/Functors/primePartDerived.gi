@@ -77,10 +77,14 @@ if not Length(gensK)=0 then
 G1:=Group(gensK);
 
 if Order(G1)<64 and n<4 then 	##NEED TO FIND AN "OPTIMAL" CHOICE HERE
-S:=ResolutionFiniteGroup(gensK,n+1);
+#S:=ResolutionFiniteGroup(gensK,n+1);
+S:=ResolutionGenericGroup(Group(gensK),n+1);
+#S:=ResolutionAnick(Group(gensK),n+1);
 S!.group:=Group(SmallGeneratingSet(S!.group));
 else
-S:=ResolutionNormalSeries(LowerCentralSeries(G1),n+1);
+#S:=ResolutionNormalSeries(LowerCentralSeries(G1),n+1);
+#S:=ResolutionGenericGroup(G1,n+1);   #Nov 2026
+S:=ResolutionAnick(G1,n+1);
 S!.group:=Group(SmallGeneratingSet(S!.group));
 fi;
 

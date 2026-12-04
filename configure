@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# Check if gac exists
+GAC_PATH=$(command -v gac)
+if [ -z "$GAC_PATH" ]; then
+    echo "Error: gac compiler not found in PATH." >&2
+    exit 1
+fi
+
+echo "Found gac at $GAC_PATH"
+
+# Generate Makefile from Makefile.in
+sed "s|@GAC@|$GAC_PATH|g" Makefile.in > Makefile
+echo "Makefile generated successfully."
+

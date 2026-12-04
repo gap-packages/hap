@@ -175,6 +175,9 @@ ReadPackageHap( "lib/Resolutions/resAspherical.gi");
 ReadPackageHap( "lib/Resolutions/resAbGroup.gi");
 ReadPackageHap( "lib/Resolutions/resFiniteGroup.gi");
 ReadPackageHap( "libAIE/ResolutionsAIE/resFiniteGroupAIE.gi");
+ReadPackageHap( "libAIE/ResolutionsAIE/resFiniteGroupALT2AIE.gi");
+ReadPackageHap( "libAIE/ResolutionsAIE/anickAIE.gi");
+ReadPackageHap( "libAIE/ResolutionsAIE/anickMonoidAIE.gi");
 ReadPackageHap( "lib/Resolutions/barComplexMonoid.gi");
 ReadPackageHap( "lib/Resolutions/resSmallFpGroup.gi");
 ReadPackageHap( "lib/Resolutions/presentation.gi");
@@ -210,10 +213,12 @@ ReadPackageHap( "lib/Functors/tensorWithTwistedZ.gi");
 ReadPackageHap( "lib/Functors/tensorWithTwistedZmodP.gi");
 ReadPackageHap( "lib/Functors/tensorWithZmodP.gi");
 ReadPackageHap( "lib/Functors/various.gi");
+ReadPackageHap( "lib/Functors/myPcgs.gi");
 ReadPackageHap( "lib/Functors/various_extra.gi");
 ReadPackageHap( "lib/Functors/equiChainMap.gi");
-ReadPackageHap( "lib/Functors/modularEquiChainMap.gi");
-ReadPackageHap( "lib/Functors/primePartDerived.gi");
+#ReadPackageHap( "lib/Functors/modularEquiChainMap.gi");
+ReadPackageHap( "libAIE/Functors/primePartDerivedAIE.gi");
+#ReadPackageHap( "lib/Functors/primePartDerived.gi");
 ReadPackageHap( "lib/Functors/primePartDerivedvsgc.gi");
 ReadPackageHap( "lib/Functors/homToZ.gi");
 ReadPackageHap( "lib/Functors/tensorWithRationals.gi");
@@ -261,7 +266,7 @@ ReadPackageHap("lib/Wunden/initWunden.gi");
 
 
 ##################### HOMOLOGY ######################################
-ReadPackageHap( "lib/Homology/integralHomology.gi");
+ReadPackageHap( "libAIE/Homology/integralHomologyAIE.gi");
 #ReadPackageHap( "lib/Homology/integralHomology.may2017working");
 ReadPackageHap( "lib/Homology/lefschetz.gi");
 ReadPackageHap( "lib/Homology/modularHomology.gi");
@@ -286,7 +291,8 @@ ReadPackageHap( "lib/Homology/new_persistent.gi");
 ##################### PERTURBATIONS #################################
 ReadPackageHap( "lib/Perturbations/resExtension.gi");
 ReadPackageHap( "lib/Perturbations/resDirectProd.gi");
-ReadPackageHap( "lib/Perturbations/twistedTensorProduct.gi");
+#ReadPackageHap( "lib/Perturbations/twistedTensorProduct.gi");
+ReadPackageHap( "libAIE/Perturbations/twistedTensorProductAIE.gi");
 ReadPackageHap( "lib/Perturbations/resFiniteExt.gi");
 ReadPackageHap( "lib/Perturbations/resNormalSer.gi");
 ReadPackageHap( "lib/Perturbations/resFiniteDirectProd.gi");
@@ -502,7 +508,7 @@ ReadPackageHap("/lib/Knots/identifyKnots.gi");
 
 ################## SPARSE ##########################################
 ReadPackageHap("lib/Sparse/sparse.gi");
-ReadPackageHap("libAIE/Sparse/chainComplexEquivalence.gi");
+ReadPackageHap("libAIE/Sparse/chainComplexEquivalenceAIE.gi");
 
 
 ################# CRYSTALLOGRAPHIC GROUPS #####################
@@ -583,3 +589,31 @@ SetInfoLevel(InfoWarning,1); #This is GAP's default level
 
 ##AFTER THOUGHT######################################################
 ReadPackageHap("lib/hap_afterthought.gd");
+
+
+##LOAD ANY COMPILE FILES#################################################
+pkg_name := "hap";;
+
+# Locate the 'src' directory within the package
+pkg_dirs := DirectoriesPackageLibrary( pkg_name, "src" );;
+
+if IsEmpty( pkg_dirs ) then
+    Error( "Could not find the 'src' directory for package: ", pkg_name );
+fi;
+
+src_dir := pkg_dirs[1];;
+
+# Read all filenames in the 'src' directory
+files := DirectoryContents( src_dir );;
+
+# Loop through the files, filter for '.so', and load them
+for f in files do
+    if EndsWith( f, ".so" ) then
+        # Construct the full file path cleanly
+        full_path := Filename( src_dir, f );
+        
+        #Print( "Loading dynamic module: ", full_path, "\n" );
+        LoadDynamicModule( full_path );
+    fi;
+od;
+

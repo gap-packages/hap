@@ -1,20 +1,27 @@
 <Chapter><Heading>Cohomology of groups (and Lie Algebras)</Heading>
+	These <URL><Link>https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf</Link><LinkText>notes</LinkText></URL> provide an overview of group cohomology in HAP.
 <Section><Heading>Finite groups </Heading>
 
 <Subsection><Heading>Naive homology computation for a very small group</Heading>
 <P/>It is possible to compute the low degree (co)homology of a
  finite group or monoid 
-of small order directly from the bar resolution. 
+of small order directly from the (normalized) bar resolution. 
 The following commands take this approach to computing the fifth integral
 homology 
 <P/><M>H_5(Q_4,\mathbb Z) = \mathbb Z_2\oplus\mathbb Z_2</M>
 <P/>of the quaternion group <M>G=Q_4</M> of order <M>8</M>.
+	The chain complex <M>B_\ast</M> obtained by tensoring the bar resolution with  <M>\mathbb Z</M> (i.e. killing the action) is calculated first.
+		Then this chain complex is reduced using the function <Code>ContractedComplex(B)</Code> (see Section <Ref Sect="secStory"/> for how it works and
+		<Ref Sect="secRedChn"/> for a detailed  example) before homology is computed.
+
 <Example>
 <#Include SYSTEM "tutex/6.0.txt">
 </Example>
-<P/>However, this approach is of limited applicability since the bar resolution involves  <M>|G|^k</M> free generators in degree <M>k</M>. A range of techniques, tailored to specific classes of groups, can be used to compute the (co)homology of larger finite groups. 
+<P/>However, this approach is of limited applicability since the normalized
+	bar resolution involves  <M>|G-1|^k</M> free generators in degree <M>k</M>. A range of techniques, tailored to specific classes of groups, can be used to compute the (co)homology of larger finite groups. 
 
-<P/> This naive approach  does have the merit of being applicable to arbitrary small monoids.  The following calculates the  homology in degrees <M>\le 7</M> of a monoid of order 8, the monoid being specified by its multiplication table.
+<P/> The naive approach  does have the merit of being applicable to arbitrary small monoids.  The following calculates the  homology in degrees <M>\le 7</M> of a monoid of order 8, the monoid being specified by its multiplication table.
+
 
 	<Example>
 <#Include SYSTEM "tutex/6.0a.txt">
@@ -22,17 +29,69 @@ homology
 
 </Subsection>
 
-<Subsection><Heading>A more efficient homology computation</Heading> 
-<P/> The following example computes the seventh integral homology 
+<Subsection Label="secAnick"><Heading>Other resolutions</Heading>
+	The Anick resolution builds a free <M>\mathbb ZG</M>-resolution from a complete rewriting system for a monoid or group <M>G</M>. An overview is given <URL><Link>../www/SideLinks/About/anick_resolution.html</Link><LinkText>here</LinkText></URL>. The resolution is 
+		straighforward to implement and a practical tool for polycyclic groups whose polycyclic generating sets <E>pcgs</E>, viewed as rewriting systems, guarantee polynomial growth of the resolution. 
+
+		<P/>The following commands use GAP's default pcgs for the quaternion group <M>Q_4</M> to build <M>20</M> terms of the Anick resolution and compute <M>H_{19}(Q_4,\mathbb Z)=\mathbb Z_8</M>. The calculation is then repeated with a more carefully chosen rewrite system that produces a resolution of rank <M>n+1</M> in degree <M>n</M>.
+
+<Example>
+<#Include SYSTEM "tutex/6.54.txt">
+</Example>
+
+For a non-cyclic finite monoid/group the least number of generators in degree <M>n</M> of the Anick resolution is <M>n+1</M>. But other resolutions can have fewer generators. Continuing with the <M>Q_8</M> example, the following commands produce a smaller resolution.
+
+	<Example>
+<#Include SYSTEM "tutex/6.55.txt">
+</Example>
+
+	For groups that are not polycylic the Anick resolution can be less effective. As an example, a search through several thousand random rewrite systems for the alternating group <M>A_5</M> produced only Anick resolutions that seem to grow exponentially. For instance:
+
+		<Example>
+<#Include SYSTEM "tutex/6.56.txt">
+</Example>
+
+	A quicker way to produce the first few terms of a resolution for <M>A_5</M> with reasonably few generators (without the need for a complete rewrite system) is the following (based on a resolution construction in <Cite Key="Ell2004"/>). A free resolution with even fewer generators can be constructed by an alternative but slower method (based on a resolution algorithm in <Cite Key="kholodna"/>).
+
+		 <Example>
+<#Include SYSTEM "tutex/6.57.txt">
+</Example>
+
+	It is worth noting that for an infinite group such as <M>SL_3(\mathbb Z)</M> no finite complete rewrite system seems to be known (or maybe even if one exists). So methods complementary to Anick's resolution are needed.	A range of methods for constructing resolutions of finite groups, and infinite groups, can be found in Section <Ref Sect="resolutions"/>.
+
+	<P/> The above resolutions <M>S</M> and <M>T</M> for <M>G=A_5</M> suggests that there should be a full resolution whose number of generators  grows linearly with degree. To construct such a resolution one can note that <M>A_5</M> acts on the regular icosohedron by permuting cells in a way that all cell stabilizers are cyclic. 
+		Using a perturbation technique of C.T.C. Wall
+		outlined in Section 2.2 of these <URL><Link>https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf</Link><LinkText>notes</LinkText></URL>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <M>G=A_5</M> on an <M>11</M>-dimensional simplex, is performed by the following commands-
+
+			<Example>
+<#Include SYSTEM "tutex/6.61.txt">
+</Example>
+
+	This variation does not actually have linear growth because some stabilizers are dihedral of order <M>10</M> and the default <Code>ResolutionGenericGroup</Code> does not achieve a periodic resolution even though this dihedral group admits a periodic resolution.
+
+
+
+</Subsection>
+<Subsection><Heading>Homology computation via Sylow subgroups</Heading> 
+
+	<P/> The following example
+ only uses resolutions of Sylow subgroups together with the Cartan-Eilenberg  stable elements formula. (Brief details can be found in 
+		these <URL><Link>https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf</Link><LinkText>notes</LinkText></URL>.)
+
+		It computes the seventh integral homology 
 <P/><M>H_7(M_{23},\mathbb Z) = \mathbb Z_{16}\oplus\mathbb Z_{15}</M>
 <P/>and fourth integral cohomomogy 
 <P/><M>H^4(M_{24},\mathbb Z) = \mathbb Z_{12}</M>
 <P/>and fifth integral homology
 <P/><M>H_5(M_{24},\mathbb Z) =\mathbb Z_{14}</M>
 <P/>of the Mathieu groups <M>M_{23}</M> and <M>M_{24}</M>. (Warning: the computation of <M>H_7(M_{23},\mathbb Z)</M> takes a couple of hours to run and the computation for <M>H_5(M_{24},\mathbb Z)</M> takes an hour to run.)
+
+<P/>The command <Code>GroupHomology(G,n)</Code>
+	is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <M>G</M> you would almost certainly be better off using the more basic functions directly and making the choices yourself! 
 <Example>
 <#Include SYSTEM "tutex/6.1.txt">
 </Example>
+
 </Subsection>
 
 <Subsection><Heading>Computation of an induced homology homomorphism</Heading>
@@ -127,7 +186,8 @@ The following example computes
 <Example>
 <#Include SYSTEM "tutex/6.8.txt">
 </Example>
-
+	This uses <Code>ResolutionNormalSeries</Code> 
+	<Ref Sect="sectNormalSeries"/>.
 </Section>
 
 <Section><Heading>Crystallographic and Almost Crystallographic groups</Heading>
@@ -141,23 +201,24 @@ The following example computes
 </Example>
 
 <P/>The following example computes 
-<P/><M>H^5(G,\mathbb Z)= \mathbb Z</M>
+<P/><M>H^4(G,\mathbb Z)= \mathbb Z</M>
 <P/> for an almost crystallographic group.
 
 <Example>
 <#Include SYSTEM "tutex/6.9a.txt">
 </Example>
-
+	This uses one of the various resolutions for crystallographic groups <Ref Sect="sectAlmostCrystallographic"/>.
 </Section>
 
 <Section Label="sectArithGroups"><Heading>Arithmetic groups</Heading>
+	(These <URL><Link>https://github.com/gap-packages/hap/blob/gh-pages/tutorial/arithmetic.pdf</Link><LinkText>notes</LinkText></URL> give an introduction to arithmetic group cohomology in HAP.)
 
 <P/>The following example computes
 <P/><M>H_6(SL_2({\cal O_{-2}}),\mathbb Z) = \mathbb Z_2 \oplus \mathbb Z_{12}</M>
 <P/><M>H^2(SL_2({\cal O}_{-2}),P_{{\cal O}_{-2}}(8)) = (\mathbb Z_2)^8 \oplus (\mathbb Z_{168})^2 \oplus \mathbb Z^2</M>
 <P/><M>H_6(PSL_2({\cal O_{-2}}),\mathbb Z) = \mathbb Z_2 \oplus \mathbb Z_2 \oplus \mathbb Z_2 \oplus \mathbb Z_{6}</M>
 <P/><M>H_6(GL_2({\cal O_{2}}),\mathbb Z) = (\mathbb Z_2)^{18}</M>
-<P/><M>H_3(GL_3({\cal O_{-2}}),\mathbb Z) = \mathbb Z_2\oplus \mathbb Z_2 \oplus \mathbb Z_6 \oplus \mathbb Z_{12} \oplus \mathbb Z \oplus \mathbb Z</M>
+<P/><M>H_3(GL_3({\cal O_{-2}}),\mathbb Z) = \mathbb Z_2\oplus \mathbb Z_2 \oplus \mathbb Z_6 \oplus \mathbb Z_{12} \oplus \mathbb Z_{24}\oplus \mathbb Z \oplus \mathbb Z</M>
 <P/>for  <M>{\cal O_{-2}}</M> the ring of integers of the
 number field  <M>\mathbb Q(\sqrt{-2})</M> and <M>{\cal O_{2}}</M> the ring of integers of the
 	number field  <M>\mathbb Q(\sqrt{2})</M>. See  <Ref Sect="sectImaginaryQuadratic"/> for more on imaginary quadratic number fields and <Ref Sect="sectTotallyReal"/> for totally real quadratic number fields. The coefficient module <M>P_{{\mathcal O}_{-2}}(8)</M> is the set of homogeneous polynomials over <M>{\mathcal O}_{-2}</M> of degree <M>8</M> with group action described in <Ref Sect="sec:EichlerShimura"/>. The final commands realize <M>GL_3({\mathcal O}_{-2})</M> as a finitely presented group on four generators with 32 relators. 
@@ -200,7 +261,7 @@ number field  <M>\mathbb Q(\sqrt{-2})</M> and <M>{\cal O_{2}}</M> the ring of in
 	For the ideal <M>I</M> in the ring of integers
 	<M>{\mathcal O}_{-5}={\mathcal O}(\mathbb Q(\sqrt{-5}))</M> generated by <M>-5+6\sqrt{-5}</M> 
 		and the congruence subgroup <M>\Gamma_0(I) &lt; SL_3({\mathcal O}_{-5})</M> of index <M>252</M> the following example computes
-		<P/><M>H^1(\Gamma_0(I),\mathbb Z )= \left\{\begin{array}{ll}
+		<P/><M>H_1(\Gamma_0(I),\mathbb Z )= \left\{\begin{array}{ll}
 			(\mathbb Z_2)^6 \oplus \mathbb Z_4 \oplus (\mathbb Z_{12})^2 \oplus \mathbb Z_{120} \oplus \mathbb Z_{480} \oplus \mathbb Z_{1510538400}\oplus \mathbb Z^{16}, &amp; n=1\\
 			(\mathbb Z_2)^{27} \oplus \mathbb Z_4 \oplus \mathbb Z^{15}, &amp; n=2.
 			\end{array}\right.
@@ -417,6 +478,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 				
 </Subsection>
 
+
 	<Subsection><Heading><M>S</M>-arithmetic groups</Heading>
 
 			The following commands compute the integral homology of <M>SL_2(\mathbb Z[1/58])</M> in degrees up to <M>7</M>. This is joint work with <B>Bui Anh Tuan</B>.
@@ -436,6 +498,35 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 				<P/> Since <M>Y_{hG}</M> has trivial cohomology in degrees <M>>k+1</M> we obtain the periodicity of period <M>2</M>.
 
 	</Subsection>
+
+<Subsection Label="secRedChn"><Heading>Reducing the size of chain complexes</Heading>
+
+	Chain complexes arising from arithmetic groups can be large but can often be reduced in size using the function <Code>ContractedComplex</Code> described in Section <Ref Sect="secStory"/>. The function inputs a chain complex <M>C</M> and an optional second integer argument <M>r\ge 0</M> or <M>r=\infty</M>. The following illustrates the function on the well-rounded retract <M>K</M> for <M>SL_6(\mathbb Z)</M>. A chain complex <M>C</M> is constructed whose homology is equal to that of <M>K/G</M> modulo any <M>2</M>-torsion. The 
+		function <Code>ContractedComplex</Code> is applied to <M>C</M> with 
+			various choices of input argument <M>r</M> and the 
+				number of generators in the resulting chain complex of free abelian groups is listed.
+
+				        <P/> If no optional argument <M>r</M> is provided then <Code>ContractedComplex</Code> uses lazy evaluation and removes generators from the top degree downwards. If an optional argument <M>r</M> is provided then eager evaluation is used and generators are removed from degree <M>0</M> upwards.
+                In order to swap the direction of generator elimination (top/bottom first) the function <Code>DualComplex(C)</Code> can be used. This command creates the cochain complex <M>Hom_{\mathbb Z}(C,\mathbb Z)</M> and by re-indexing returns it as a chain complex.
+				<Example>
+        <#Include SYSTEM "tutex/6.58.txt">
+</Example>
+
+<P/> The number of free generators in a chain complex of free abelian groups
+	can certainly impact on homology computations. So too can the size of
+	entries in its boundary matrices. The following lists the maximum and minimum entries in the degree <M>8</M> boundary matrix for the above chain complexes. Though if one is interested in homology with coefficients in <M>\mathbb Z/\mathbb Zp</M> the size of the matrix entries is less important. The following snippet also contains relative timings (ms) for computing the degree <M>8</M> homology modulo <M>p=2011</M>. Differences of a few ms are not meaningful. For integral homology the entry sizes are likely more of an issue. However, if one knows prior to a computation some common multiple <M>m</M> of the  exponent of the finite part of the homology then reduction mod <M>m</M> might help. 
+
+		<Example>
+        <#Include SYSTEM "tutex/6.59.txt">
+</Example>
+
+	The chain complex reduction strategies can be blended, as in the following example.
+
+	<Example>
+        <#Include SYSTEM "tutex/6.60.txt">
+</Example>
+
+</Subsection>
 </Section>
 
 
@@ -579,7 +670,7 @@ There are various ways to represent a <M>\mathbb ZG</M>-module <M>A</M>
 with action <M>G\times A \rightarrow A, (g,a)\mapsto \alpha(g,a)</M>. 
 
 <P/>One possibility is to use the data type of a <E><M>G</M>-Outer Group</E> which involves three components: an <M>ActedGroup</M> <M>A</M>; an <M>Acting Group</M> <M>G</M>; a <M>Mapping</M> <M>(g,a)\mapsto \alpha(g,a)</M>.
-The following example uses this data type to compute the cohomology <M>H^4(G,A) =\mathbb Z_5 \oplus \mathbb Z_{10}</M> of the symmetric group <M>G=S_6</M> with coefficients in the integers <M>A=\mathbb Z</M> where odd permutations act non-trivially on <M>A</M>.
+The following example uses this data type to compute the cohomology <M>H^4(G,A) =\mathbb Z_2 \oplus \mathbb Z_{10}</M> of the symmetric group <M>G=S_6</M> with coefficients in the integers <M>A=\mathbb Z</M> where odd permutations act non-trivially on <M>A</M>.
 
 <Example>
 <#Include SYSTEM "tutex/6.15.txt">
@@ -769,7 +860,7 @@ Note that the various orders are consistent with exactness of the sequence
 <Section><Heading>Transfer Homomorphism</Heading>
 Consider the action of the symmetric group <M>G=S_5</M> on <M>A=\mathbb Z^5</M> which permutes the canonical basis. The action restricts to the
  sylow  <M>2</M>-subgroup <M>P=Syl_2(G)</M>. The following commands compute the cohomology transfer homomorphism <M>t^4\colon H^4(P,A) \rightarrow H^4(S_5,A)</M> and determine its kernel and image. The integral homology transfer
-<M>t_4\colon H_4(S_5,\mathbb Z) \rightarrow H_5(P,\mathbb Z)</M> is also computed.
+<M>t_4\colon H_4(S_5,\mathbb Z) \rightarrow H_4(P,\mathbb Z)</M> is also computed.
 <Example>
 <#Include SYSTEM "tutex/6.25.txt">
 </Example>
@@ -1049,7 +1140,7 @@ that the Poincare series
 
 <P/>Note that the eighth term  <M>C_{8}(V)</M> in the Chevalley-Eilenberg complex <M>C_\ast(V)</M> is a vector space of dimension <M>205920</M> and so it will take longer to compute the homology in degree <M>8</M>.
 
-<P/>As a second example, let <M>B</M> be the classical Lie ring of type <M>B_3</M> over the ring of integers. The following commands compute
+<P/>As a second example, let <M>B</M> be the classical Lie ring of type <M>B_7</M> over the ring of integers. The following commands compute
 <M>H_3(B,\mathbb Z)= \mathbb Z \oplus \mathbb Z_2^{105}</M>.
 	 <Example>
 <#Include SYSTEM "tutex/6.32.txt">

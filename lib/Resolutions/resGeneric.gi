@@ -27,6 +27,8 @@ Tz:=function(R) return R; end;
    else return ResolutionAbelianGroup(G,N); fi;
    fi;
 
+if IsPolycyclicGroup(G) then return ResolutionAnick(G,N); fi; #Nov 2026
+
    if Order(G)<64 then   
    return Tz(ResolutionFiniteGroup(G,N));                       
    fi;                                                         

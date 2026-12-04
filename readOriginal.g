@@ -206,6 +206,7 @@ ReadPackageHap( "lib/Functors/tensorWithTwistedZ.gi");
 ReadPackageHap( "lib/Functors/tensorWithTwistedZmodP.gi");
 ReadPackageHap( "lib/Functors/tensorWithZmodP.gi");
 ReadPackageHap( "lib/Functors/various.gi");
+ReadPackageHap( "lib/Functors/myPcgs.gi");
 ReadPackageHap( "lib/Functors/various_extra.gi");
 ReadPackageHap( "lib/Functors/equiChainMap.gi");
 ReadPackageHap( "lib/Functors/modularEquiChainMap.gi");

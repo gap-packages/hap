@@ -950,8 +950,13 @@ InstallOtherMethod(ContractedComplex,
 "contracted sparse chain complex",
 [IsHapSparseChainComplex],
 function(C)
+
+if not StartlineFunc(ChainComplexEquivalenceOfChainComplex)=fail then
+return Target( ChainComplexEquivalenceOfChainComplex(C)[1] );
+else
 return
 SimplifiedSparseChainComplex(C);
+fi;
 end);
 ##########################################################
 ##########################################################
@@ -960,7 +965,7 @@ end);
 ##########################################################
 InstallOtherMethod(ContractedComplex,
 "contracted sparse chain complex",
-[IsHapSparseChainComplex,IsInt],
+[IsHapSparseChainComplex,IsCyclotomic],
 function(C,b)
 return
 SimplifiedSparseChainComplex(C,b);
@@ -977,9 +982,16 @@ InstallOtherMethod(ContractedComplex,
 function(C)
 local D;
 D:=ChainComplexToSparseChainComplex(C);
-D:=ContractedComplex(D);
-return
-SparseChainComplexToChainComplex(D);
+
+if not StartlineFunc(ChainComplexEquivalenceOfChainComplex)=fail then
+   D:=ChainComplexToSparseChainComplex(C);
+   D:=ChainComplexEquivalenceOfChainComplex(D);
+   D:=SparseChainComplexToChainComplex(Target(D[1]));
+else
+   D:=ContractedComplex(D);
+fi;
+
+return D;
 end);
 ##########################################################
 ##########################################################
@@ -988,7 +1000,7 @@ end);
 ##########################################################
 InstallOtherMethod(ContractedComplex,
 "contracted  chain complex",
-[IsHapChainComplex,IsInt],
+[IsHapChainComplex,IsCyclotomic],
 function(C,b)
 local D;
 D:=ChainComplexToSparseChainComplex(C);

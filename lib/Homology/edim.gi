@@ -1,3 +1,5 @@
+if false then 
+#####################################################################
 #####################################################################
 InstallGlobalFunction(HomologyPrimePart,
 function(C,n,p)
@@ -30,6 +32,62 @@ return Smith ;
 
 end);
 #####################################################################
+#####################################################################
+fi;
+
+#####################################################################
+##  HomologyPrimePart(C, n, p [, e])
+##
+## A version of the above function that ioptionally inputs the exponent e.
+
+InstallGlobalFunction(HomologyPrimePart,
+function(arg)
+local C, n, p, e, Dimension, Boundary, rk, k, M2, Divs, Smith, i;
+
+C:=arg[1]; n:=arg[2]; p:=arg[3];
+if n<0 then return false; fi;
+Dimension:=C!.dimension;
+Boundary:=C!.boundary;
+if Dimension(n+1)=0 then return []; fi;
+
+#######################
+M2:=[];
+for i in [1..Dimension(n+1)] do
+   M2[i]:=Boundary(n+1,i);
+od;
+
+if Length(arg)>3 then
+   e:=arg[4];
+   if n=0 or e=0 then return []; fi;           # H_0 = Z;  p does not divide |G|
+   rk:=Dimension(0)-1;                         # rank d_1, since H_0 = Z
+   for k in [1..n] do rk:=Dimension(k)-rk; od; # now rk = rank d_{n+1}
+   if rk=0 then return []; fi;
+   # use EDIM's compiled kernel function when it is available and
+   # p^(e+1) is small enough for it (EDIM manual: p^(e+1) < 2^(b-4) and
+   # (p^(e+1)-1)(p-1) < 2^b, b = 32 or 64); otherwise the GAP version
+   if IsBoundGlobal("ElementaryDivisorsPPartRkExpSmall")
+      and p^(e+1) < 2^(GAPInfo.BytesPerVariable*8-4)
+      and (p^(e+1)-1)*(p-1) < 2^(GAPInfo.BytesPerVariable*8) then
+      Divs:=ValueGlobal("ElementaryDivisorsPPartRkExpSmall")(M2,p,rk,e,0);
+   else
+      Divs:=ElementaryDivisorsPPartRkExp(M2,p,rk,e);
+   fi;
+   if Divs=fail then
+      Error("EDIM returned fail: the exponent bound e or the rank is wrong");
+   fi;
+else
+   ConvertToMatrixRep(M2);
+   Divs:=ElementaryDivisorsPPartRk(M2,p);
+fi;
+M2:=0;
+Divs:=Concatenation(Divs,[0]);              # so the last entry is not lost
+Smith:=[];
+for i in [1..Length(Divs)-1] do
+   Append(Smith,ListWithIdenticalEntries(Divs[i]-Divs[i+1],p^i));
+od;
+
+return Smith;
+end);
 #####################################################################
 
 
