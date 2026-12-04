@@ -241,14 +241,14 @@
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(AlternatingGroup(5),10);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..10],R!.dimension);</span>
-[ 1, 3, 6, 10, 14, 19, 26, 32, 38, 46, 56 ]
+[ 1, 3, 6, 10, 15, 21, 28, 36, 45, 53, 57 ]
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T:=ContractedComplex(R);</span>
 Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5) 
  ]) . 
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..10],T!.dimension);</span>
-[ 1, 3, 5, 6, 9, 12, 15, 15, 15, 19, 41 ]
+[ 1, 3, 5, 7, 8, 9, 8, 8, 10, 12, 36 ]
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegers(T),8);</span>
 [ 2, 2 ]
@@ -261,7 +261,7 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 
 <p>It is worth noting that for an infinite group such as <span class="SimpleMath">SL_3( Z)</span> no finite complete rewrite system seems to be known (or maybe even if one exists). So methods complementary to Anick's resolution are needed. A range of methods for constructing resolutions of finite groups, and infinite groups, can be found in Section <a href="chap11.html#X7C0B125E7D5415B4"><span class="RefLink">11</span></a>.</p>
 
-<p>The above resolution <span class="SimpleMath">S</span> for <span class="SimpleMath">G=A_5</span> suggests that there should be a full resolution whose number of generators grows linearly with degree. To construct such a resolution one can note that <span class="SimpleMath">A_5</span> acts on the regular icosohedron by permuting cells in a way that all cell stabilizers are cyclic. Using a perturbation technique of C.T.C. Wall outlined in Section 2.2 of these <span class="URL"><a href="https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf">notes</a></span>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <span class="SimpleMath">G=A_5</span> on an <span class="SimpleMath">11</span>-dimensional simplex, is performed by the following commands-</p>
+<p>The above resolutions <span class="SimpleMath">S</span> and <span class="SimpleMath">T</span> for <span class="SimpleMath">G=A_5</span> suggests that there should be a full resolution whose number of generators grows linearly with degree. To construct such a resolution one can note that <span class="SimpleMath">A_5</span> acts on the regular icosohedron by permuting cells in a way that all cell stabilizers are cyclic. Using a perturbation technique of C.T.C. Wall outlined in Section 2.2 of these <span class="URL"><a href="https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf">notes</a></span>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <span class="SimpleMath">G=A_5</span> on an <span class="SimpleMath">11</span>-dimensional simplex, is performed by the following commands-</p>
 
 
 <div class="example"><pre>
@@ -302,6 +302,8 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 <p><span class="SimpleMath">H_5(M_24, Z) = Z_14</span></p>
 
 <p>of the Mathieu groups <span class="SimpleMath">M_23</span> and <span class="SimpleMath">M_24</span>. (Warning: the computation of <span class="SimpleMath">H_7(M_23, Z)</span> takes a couple of hours to run and the computation for <span class="SimpleMath">H_5(M_24, Z)</span> takes an hour to run.)</p>
+
+<p>The command <code class="code">GroupHomology(G,n)</code> is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <span class="SimpleMath">G</span> you would almost certainly be better off using the more basic functions directly and making the choices yourself!</p>
 
 
 <div class="example"><pre>
@@ -481,7 +483,7 @@ Chain complex of length 5 in characteristic 0 .
 
 </pre></div>
 
-<p>This uses <code class="code">ResolutionNormalSeries</code> <a href="chap11.html#X814FFCE080B3A826"><span class="RefLink">11.8</span></a>.</p>
+<p>This uses <code class="code">ResolutionNormalSeries</code> <a href="chap11.html#X814FFCE080B3A826"><span class="RefLink">11.9</span></a>.</p>
 
 <p><a id="X82E8FAC67BC16C01" name="X82E8FAC67BC16C01"></a></p>
 
@@ -514,7 +516,7 @@ Chain complex of length 5 in characteristic 0 .
 
 </pre></div>
 
-<p>This uses one of the various resolutions for crystallographic groups <a href="chap11.html#X81227BF185C417AF"><span class="RefLink">11.9</span></a>.</p>
+<p>This uses one of the various resolutions for crystallographic groups <a href="chap11.html#X81227BF185C417AF"><span class="RefLink">11.10</span></a>.</p>
 
 <p><a id="X7AFFB32587D047FE" name="X7AFFB32587D047FE"></a></p>
 
