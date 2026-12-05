@@ -238,12 +238,6 @@
   Z)[122X takes a couple of hours to run and the computation for [22XH_5(M_24, Z)[122X takes
   an hour to run.)[133X
   
-  [33X[0;0YThe  command  [10XGroupHomology(G,n)[110X  is  a  composite of several more basic HAP
-  functions  and  attempts,  in a fairly crude way, to make reasonable choices
-  for  a  number  of  parameters  in  the calculation of group homology. For a
-  particular  group  [22XG[122X you would almost certainly be better off using the more
-  basic functions directly and making the choices yourself![133X
-  
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XGroupHomology(MathieuGroup(23),7);[127X[104X
     [4X[28X[ 16, 3, 5 ][128X[104X
@@ -253,6 +247,32 @@
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XGroupHomology(MathieuGroup(24),5);[127X[104X
     [4X[28X[ 2, 7 ][128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  command  [10XGroupHomology(G,n)[110X  is  a  composite of several more basic HAP
+  functions  and  attempts,  in a fairly crude way, to make reasonable choices
+  for  a  number  of  parameters  in  the calculation of group homology. For a
+  particular  group  [22XG[122X you would almost certainly be better off using the more
+  basic functions directly and making choices yourself![133X
+  
+  [33X[0;0YFor  instance,  resolution  algorithms  depend on chosen generating sets for
+  groups  and the order in which a group lists its elements. Consequently, the
+  boundaries  and  homotopies  obtained by one algorithm applied to isomorphic
+  copies  of a group can differ. This is illustrated in the following commands
+  which  compute  the  size  of  boundaries in each degree (i.e. the number of
+  degree  [22Xn-1[122X  generator  translates  in  the boundary of a degree [22Xn[122X generator
+  summed over all degree [22Xn[122X generators). On a computationally difficult example
+  user  experimentation  can  ensure that unnecessarily large resolutions with
+  large boundaries and homotopies are avoided.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XP:=SylowSubgroup(MathieuGroup(23),2);;[127X[104X
+    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(P,5);;Size(R);[127X[104X
+    [4X[28X[ 8, 46, 114, 310, 1169 ][128X[104X
+    [4X[25Xgap>[125X [27XP:=SylowSubgroup(MathieuGroup(23),2);;[127X[104X
+    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(P,5);;Size(R);[127X[104X
+    [4X[28X[ 8, 58, 155, 445, 1900 ][128X[104X
     [4X[28X[128X[104X
   [4X[32X[104X
   

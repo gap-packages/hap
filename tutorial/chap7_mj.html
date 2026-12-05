@@ -306,8 +306,6 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 
 <p>of the Mathieu groups <span class="SimpleMath">\(M_{23}\)</span> and <span class="SimpleMath">\(M_{24}\)</span>. (Warning: the computation of <span class="SimpleMath">\(H_7(M_{23},\mathbb Z)\)</span> takes a couple of hours to run and the computation for <span class="SimpleMath">\(H_5(M_{24},\mathbb Z)\)</span> takes an hour to run.)</p>
 
-<p>The command <code class="code">GroupHomology(G,n)</code> is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <span class="SimpleMath">\(G\)</span> you would almost certainly be better off using the more basic functions directly and making the choices yourself!</p>
-
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(23),7);</span>
@@ -318,6 +316,21 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(24),5);</span>
 [ 2, 7 ]
+
+</pre></div>
+
+<p>The command <code class="code">GroupHomology(G,n)</code> is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <span class="SimpleMath">\(G\)</span> you would almost certainly be better off using the more basic functions directly and making choices yourself!</p>
+
+<p>For instance, resolution algorithms depend on chosen generating sets for groups and the order in which a group lists its elements. Consequently, the boundaries and homotopies obtained by one algorithm applied to isomorphic copies of a group can differ. This is illustrated in the following commands which compute the size of boundaries in each degree (i.e. the number of degree <span class="SimpleMath">\(n-1\)</span> generator translates in the boundary of a degree <span class="SimpleMath">\(n\)</span> generator summed over all degree <span class="SimpleMath">\(n\)</span> generators). On a computationally difficult example user experimentation can ensure that unnecessarily large resolutions with large boundaries and homotopies are avoided.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(MathieuGroup(23),2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(P,5);;Size(R);</span>
+[ 8, 46, 114, 310, 1169 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(MathieuGroup(23),2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(P,5);;Size(R);</span>
+[ 8, 58, 155, 445, 1900 ]
 
 </pre></div>
 
