@@ -187,7 +187,7 @@ od;od;
 B:=AlgebraByStructureConstants(LeftActingDomain(A),SCT);
 
 
-#####################################################################
+if false then #####################################################################
 degree:=function(x)
 local i;
 
@@ -197,7 +197,23 @@ if i=1 then return 0; fi;
 
 return A!.intToPair(i-1)[1];
 end;
+fi; #####################################################################
 #####################################################################
+degree:=function(x)
+local i, w, bas;
+## December 2026: also for elements that are not basis vectors.
+if IsZero(x) then return 0; fi;
+i:=Position(GeneratorsOfAlgebra(B),x);
+if i=1 then return 0; fi;
+if i<>fail then return A!.intToPair(i-1)[1]; fi;
+bas:=Basis(B);
+w:=Coefficients(bas,x);
+w:=Filtered([2..Length(bas)],k->not IsZero(w[k]));
+if w=[] then return 0; fi;
+return Maximum(List(w,k->A!.intToPair(k-1)[1]));
+end;
+#####################################################################
+
 
 
 B!.degree:=degree;

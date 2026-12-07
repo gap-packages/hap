@@ -38,7 +38,7 @@ local
 	HomotopyRec,
 	InitHomotopyRec,
 	Toggle2,
-	pos,A,g,h,i,x,tmp, htpy,
+	pos,A,g,h,i,x,tmp, htpy, engine, gb,
 #################################
 AbsInt,                         #
 SignInt;                        #
@@ -140,6 +140,7 @@ Add(PseudoBoundary[1], [[-1,1],[1,Position(eltsG,x)]]  );
 Add(PseudoBoundaryAsVec[1], Flat(WordToVectorList
 ( [[-1,1],[1,Position(eltsG,x)]] ,0))*one);
 od;
+ConvertToMatrixRep(PseudoBoundaryAsVec[1],prime);
 
 #####################################################################
 VectorListToWord:=function(v)
@@ -263,7 +264,7 @@ return BC;
 end;
 #####################################################################
 
-#####################################################################
+if false then #####################################################################
 ZGbasisOfKernel:=function(k)		#The workhorse!
 local  	tB,i, v, g, h, b,bb, ln, B, B1, B2,NS, 
 	Bcomp, BndMat, ReducedB1,rrb, rrb1;
@@ -322,17 +323,118 @@ Apply(B1,v->List(v,x->IntFFE(x)));
 
 return B1;
 end;
+fi; #####################################################################
+
+#####################################################################
+ZGbasisOfKernel:=function(k)		#The workhorse!
+local  	tB,i, v, g, h, b,bb, ln, B, B1, B2,NS, 
+	Bcomp, BndMat, ReducedB1,rrb, rrb1, N, T, rev;
+
+BndMat:=BoundaryMatrix(k);
+ConvertToMatrixRepNC(BndMat,prime);
+N:=Length(BndMat);
+
+## Kernel of d_k in echelon form, from ONE elimination (December 2026).
+## NullspaceMat(M) is SemiEchelonMatTransformation(M).relations. Applied to
+## M with its rows reversed, each relation has a 1 in its own row and other
+## entries only in earlier rows; read backwards, the relations are therefore
+## already a semi-echelon basis of the kernel, with distinct heads. This
+## replaces SemiEchelonMat(NullspaceMat(BndMat)), which eliminated twice.
+B:=Reversed(BndMat);
+ConvertToMatrixRepNC(B,prime);
+T:=SemiEchelonMatTransformation(B);
+rev:=[N,N-1..1];
+NS:=rec(vectors:=List(T.relations, v->v{rev}),
+        heads:=ListWithIdenticalEntries(N,0));
+if Length(NS.vectors)=0 then return []; fi;
+ConvertToMatrixRepNC(NS.vectors,prime);
+for i in [1..Length(NS.vectors)] do
+  NS.heads[PositionNonZero(NS.vectors[i])]:=i;
+od;
+
+## Minimal generators: kernel vectors whose heads are not heads of J*K.
+## J*K = sum over generators g of (1-g)K, since (gh-1)k = (g-1)(hk)+(h-1)k.
+## The heads of J*K are among those of K, so one echelon of the J*K rows
+## suffices.
+tB:=TransposedMat(NS.vectors);
+Bcomp:=[];
+for g in pcgens do
+Append(Bcomp,TransposedMat(tB-GactMat(g,tB)));
+od;
+if Length(Bcomp)>0 then
+  ConvertToMatrixRepNC(Bcomp,prime);
+  bb:=SemiEchelonMat(Bcomp).heads;
+else
+  bb:=ListWithIdenticalEntries(N,0);
+fi;
+B1:=[];
+for i in [1..N] do
+  if NS.heads[i]<>0 and bb[i]=0 then Add(B1,NS.vectors[NS.heads[i]]); fi;
+od;
+NS:=Length(NS.vectors);
+
+if not IsPrimePowerInt(Order(G)) then
+	ReducedB1:=[];
+	rrb:=0;
+	rrb1:=0;
+		for v in B1 do
+		if rrb1=NS then break; fi;
+		rrb1:=FpGModule
+		(Concatenation(ReducedB1,[v]),G,prime)!.dimension;
+		if rrb1>rrb then
+		rrb:=rrb1;
+		ReducedB1:=Concatenation(ReducedB1,[v]);
+		fi;
+		od;
+
+
+B1:=StructuralCopy(ReducedB1);
+		for v in B1 do
+		ReducedB1:=Filtered(ReducedB1,x->not x=v);
+		rrb:=FpGModule
+                (ReducedB1,G,prime)!.dimension;
+		if rrb<NS then Add(ReducedB1,v); fi;
+		od;
+
+B1:=ReducedB1;
+
+fi;
+
+Apply(B1,v->List(v,x->IntFFE(x)));
+
+
+return B1;
+end;
 #####################################################################
 
+## engine := "groebner": build the boundaries with Green and King's
+## C library (December 2026); see resPrimeGroupGroebner.gi.
+engine:=ValueOption("engine");
+gb:=fail;
+if engine="groebner" then
+  if IsPrimePowerInt(Order(G)) then
+    gb:=HAP_GroebnerBoundaries(G,eltsG,prime,n);
+  fi;
+  if gb=fail then
+    Info(InfoWarning,1,"engine \"groebner\" not available; using the default");
+  fi;
+fi;
+
+if gb<>fail then
+for i in [1..n] do
+PseudoBoundary[i]:=List(gb[i],x->VectorListToWord(InverseFlat(List(x,IntFFE))));
+PseudoBoundaryAsVec[i]:=gb[i];
+if Length(gb[i])>0 then ConvertToMatrixRep(PseudoBoundaryAsVec[i],prime); fi;
+od;
+else
 for i in [2..n] do
-
-
 for x in ZGbasisOfKernel(i-1) do
 Add(PseudoBoundary[i], VectorListToWord(InverseFlat(x))   );
 Add(PseudoBoundaryAsVec[i], x*one   );
 od;
-
+if Length(PseudoBoundaryAsVec[i])>0 then ConvertToMatrixRep(PseudoBoundaryAsVec[i],prime); fi;
 od;
+fi;
 
 
 #####################################################################

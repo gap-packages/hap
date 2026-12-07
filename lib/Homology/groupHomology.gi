@@ -193,7 +193,6 @@ local R,C;
 
 R:=ResolutionGraphOfGroups(D,N+1);
 C:=Functor(R);
-C:=ContractedComplex(C);
 return Homology(C,N);
 
 end;
@@ -225,7 +224,6 @@ fi;
 
 R:=ResolutionAlmostCrystalGroup(G1,N+1);
 C:=Functor(R);
-C:=ContractedComplex(R);
 return Homology(C,N);
 
 end;
@@ -239,7 +237,6 @@ local R , C;
 
 R:=ResolutionAlmostCrystalGroup(G,N+1);
 C:=Functor(R);
-C:=ContractedComplex(R);
 return Homology(C,N);
 
 end;
@@ -255,7 +252,6 @@ local
 
 R:=ResolutionAnick(G,N+1);   #MyBestPcgs
 C:=Functor(R);
-C:=ContractedComplex(C);
 return Homology(C,N);
 
 end;
@@ -270,7 +266,6 @@ local R, C;
 
 R:=ResolutionAbelianGroup(G,N+1);
 C:=Functor(R);
-C:=ContractedComplex(C);
 return Homology(C,N);
 
 end;
@@ -304,7 +299,6 @@ if not p in Set(Factors(Order(G))) then return []; fi;
 if Set(Factors(Order(G)))=[p] then
 R:=ResolutionAnick(S,N+1,p);
 C:=Functor(R);
-C:=ContractedComplex(C);
 #C:=Target(ChainComplexEquivalenceOfChainComplex(C,p)[1]);
 return List([1..Homology(C,N)],i->p);
 fi;
@@ -339,7 +333,6 @@ fi;
 
 if Order(Centralizer(G,S))=Order(Center(S))*Order(G)/Order(S) then
    C:=Functor(R);
-   C:=ContractedComplex(C);
    #H:=Homology(ChainComplexEquivalence(C)[1]!.target,N);   # small complex
    if IsInt(H) then
            if H=0 then H:=[]; else H:=[H]; fi;
@@ -370,7 +363,6 @@ fi;
 
 R:=ResolutionCoxeterGroup(D,N+1);;
 C:=Functor(R);
-C:=ContractedComplex(C);
 return Homology(C,N);
 
 end;
@@ -385,7 +377,6 @@ local R, C;
 
 R:=ResolutionArtinGroup(D,N+1);;
 C:=Functor(R);
-C:=ContractedComplex(C);
 return Homology(C,N);
 
 end;
@@ -403,7 +394,6 @@ if IsFinite(R!.group) then
 else
    R:=ResolutionNilpotentGroup(G,N+1);;
    C:=Functor(R);
-   C:=ContractedComplex(C);
    return Homology(C,N);
 fi;
 end;
@@ -529,7 +519,7 @@ K:=rec(dimension:=newdimension,
        boundary:=newboundary,
        properties:=newproperties);
 K:=Objectify(HapChainComplex,K);
-K:=ContractedComplex(K);
+#K:=ContractedComplex(K);
 
 return Homology(K,kk);
 end);

@@ -28,7 +28,10 @@ local
 	gensSupport,
 	LstWIE,LstWIEWW,
 	EltMats,
-	M,n,i,j,k,g,mm;
+	M,n,i,j,k,g,mm,
+        x,LiftMT,LiftMBs,LiftKs,LiftMB,LiftSolve,
+	LiftInv,LiftAs,LiftA,LiftDoneWithA,
+	ComposeCache,ComposeOff,ComposeEs,ComposeE;
 
 if IsHapResolution(arg[1]) then R:=arg[1]; 
 G:=R!.group; 
@@ -105,6 +108,106 @@ M:=TransposedMat(M);
 ConvertToMatrixRepNC(M);
 Add(EltMats,M);
 od;
+
+###################Added Dec 2026
+#####################################################################
+## Data for the matrix version of Lift (December 2026).
+## Tables are built the first time a degree is needed and kept for
+## the rest of the computation.
+##
+## LiftA(d):   the matrix of d_d on F_p-bases, the same matrix as
+##             BoundaryMatrix(d) in R: row (j-1)*pp+g is g times the
+##             boundary of e_j. Kept only until LiftMB(d) and
+##             LiftSolve(d) have both used it.
+## LiftMB(d):  the matrix Mbig of d_d used to form all the W's of one
+##             lifting step in one product. Rows are indexed by
+##             (k,h') with k a generator of R_{d-1}, columns by (j,h)
+##             with j a generator of R_d. It is a reindexed transpose
+##             of LiftA(d):
+##                 Mbig[(k,h')][(j,h)] = A[(j,h^-1)][(k,h'^-1)].
+## LiftSolve(m): [hcols, K] with K = Inverse(V_H)*T.coeffs, where T is
+##             SemiEchelonMatTransformation of the same matrix that R's
+##             own Echelonize uses, so solutions are the same as those
+##             of SolutionMatBoundaryMatrices: sol = W{hcols}*K.
+#####################################################################
+LiftMT:=MultiplicationTable(R!.elts);
+LiftInv:=List(R!.elts, x->Position(R!.elts, x^-1));
+LiftAs:=[];
+LiftMBs:=[];
+LiftKs:=[];
+
+LiftA:=function(d)
+local rq, rd, Bv, B, C, v, x, A, g, jj, idx;
+if IsBound(LiftAs[d]) then return LiftAs[d]; fi;
+rq:=Dimension(R)(d-1);
+rd:=Dimension(R)(d);
+Bv:=[];                       # boundary vectors of the generators of R_d
+for jj in [1..rd] do
+  v:=ListWithIdenticalEntries(pp*rq, zero);
+  for x in R!.boundary(d,jj) do
+    v[(AbsInt(x[1])-1)*pp+x[2]]:=v[(AbsInt(x[1])-1)*pp+x[2]]+SignInt(x[1])*one;
+  od;
+  ConvertToVectorRep(v, prime);
+  Add(Bv, v);
+od;
+ConvertToMatrixRep(Bv, prime);
+B:=TransposedMat(Bv);         # one row per coordinate (k,h) of R_{d-1}
+A:=[];                        # row (j-1)*pp+g is g times the boundary of e_j
+for g in [1..pp] do
+  idx:=[];                    # (g.v)[MT[g][h]] = v[h], block by block
+  for jj in [1..pp] do idx[LiftMT[g][jj]]:=jj; od;
+  idx:=Concatenation(List([0..rq-1], x->idx+x*pp));
+  C:=B{idx};                  # permute coordinates = permute rows of B
+  ConvertToMatrixRep(C, prime);
+  C:=TransposedMat(C);
+  for jj in [1..rd] do A[(jj-1)*pp+g]:=C[jj]; od;
+od;
+ConvertToMatrixRep(A, prime);
+LiftAs[d]:=A;
+return A;
+end;
+
+LiftDoneWithA:=function(d)    # frees LiftA(d) once both users have it
+if IsBound(LiftMBs[d]) and IsBound(LiftKs[d]) then Unbind(LiftAs[d]); fi;
+end;
+
+LiftMB:=function(d)
+local A, rowidx, colidx, B, M;
+if IsBound(LiftMBs[d]) then return LiftMBs[d]; fi;
+A:=LiftA(d);
+rowidx:=Concatenation(List([0..Dimension(R)(d-1)-1], k->LiftInv+k*pp));
+colidx:=Concatenation(List([0..Dimension(R)(d)-1], j->LiftInv+j*pp));
+B:=A{colidx};                 # rows of A reindexed by h -> h^-1
+ConvertToMatrixRep(B, prime);
+M:=TransposedMat(B){rowidx};  # then columns reindexed by h' -> h'^-1
+ConvertToMatrixRep(M, prime);
+LiftMBs[d]:=M;
+LiftDoneWithA(d);
+return M;
+end;
+
+LiftSolve:=function(m)
+local A, B, T, hc, VH, K, rev;
+if IsBound(LiftKs[m]) then return LiftKs[m]; fi;
+A:=LiftA(m);
+## Eliminating with the rows in reverse order is much cheaper for these
+## matrices (as in ZGbasisOfKernel). The coefficients then refer to the
+## reversed rows, so the columns of K are reversed back at the end.
+rev:=[Length(A),Length(A)-1..1];
+B:=Reversed(A);
+ConvertToMatrixRep(B, prime);
+T:=SemiEchelonMatTransformation(B);
+hc:=Filtered([1..Length(T.heads)], x->T.heads[x]<>0);
+VH:=List(T.vectors, v->v{hc});
+ConvertToMatrixRep(VH, prime);
+K:=Inverse(VH)*T.coeffs;
+K:=List(K, v->v{rev});
+ConvertToMatrixRep(K, prime);
+LiftKs[m]:=[hc, K];
+LiftDoneWithA(m);
+return LiftKs[m];
+end;
+##########End of addition Dec 2026
 ####################################################################
 
 #####################################################################
@@ -175,11 +278,11 @@ LstWIEWW[i]:=ListWithIdenticalEntries(pp*Dimension(R)(i-1),zero);
 ConvertToVectorRep(LstWIEWW[i],prime);
 od;
 
-#####################################################################
+if false then ###########################################################
 Lift:=function(arg) 	#This function calculates ALL GeneratorLifts[n,i]
 local			#OR just lifts up to deg=arg[3].
 	n,i,
-	FM,j,W,m,S,x,deg,t;
+	FM,j,W,m,S,x,deg,t, pr,q;
 
 n:=arg[1];
 i:=arg[2];
@@ -211,24 +314,101 @@ if not IsBound(GeneratorLIFTS[n][i][m+1]) then
 FM:=[];
 
 for j in [1..Dimension(R)(n+m)] do
-W:=StructuralCopy(LstWIEWW[m]);
 
-for x in R!.boundary(n+m,j) do
-if prime=2 then
-S:=GeneratorLIFTS[n][i][m][AbsInt(x[1])];
-else
-t:=SignInt(x[1])*one;
-S:=t*GeneratorLIFTS[n][i][m][AbsInt(x[1])];
-fi;
-W:=W+GactVec(x[2],S);
+###########################################
+#W:=StructuralCopy(LstWIEWW[m]);
 
+#for x in R!.boundary(n+m,j) do
+#if prime=2 then
+#S:=GeneratorLIFTS[n][i][m][AbsInt(x[1])];
+#else
+#t:=SignInt(x[1])*one;
+#S:=t*GeneratorLIFTS[n][i][m][AbsInt(x[1])];
+#fi;
+#W:=W+GactVec(x[2],S);
+
+#od;
+###########################################
+
+###########################################Added Dec 2026
+W := NullMat(Dimension(R)(m-1), pp, GF(prime));
+ConvertToMatrixRep(W, prime);
+for pr in BM[n+m][j] do
+  S := GeneratorLIFTS[n][i][m][pr[1]];
+  S := List([0..Length(S)/pp-1], q->S{[q*pp+1..(q+1)*pp]});
+  ConvertToMatrixRep(S, prime);
+  W := W + S*pr[2];
 od;
-
+W := Concatenation(W);
+ConvertToVectorRep(W, prime);
+###########################################End of addition Dec2026
 FM[j]:=SolutionMatBoundaryMatrices(m,W);
 
 od;
 GeneratorLIFTS[n][i][m+1]:=FM;
 
+
+fi;
+od;
+end;
+fi; #####################################################################
+
+#####################################################################
+Lift:=function(arg) 	#This function calculates ALL GeneratorLifts[n,i]
+local			#OR just lifts up to deg=arg[3].
+	n,i,
+	FM,j,m,deg,prev,rq,rj,Y,Wbig,WH,KK,q,w;
+
+n:=arg[1];
+i:=arg[2];
+if Length(arg)>2 then deg:=arg[3];
+else
+deg:=Minimum(Length(R)-n,Int(Length(R)/2),n);
+fi;
+
+if  IsInt(GeneratorLIFTS[n][i]) then   #
+GeneratorLIFTS[n][i]:=[];
+fi;    					    #
+
+if not IsBound(GeneratorLIFTS[n][i][1]) then
+FM:=[]; #m=0
+for j in [1..Dimension(R)(n)] do
+if j=i then
+FM[j]:=StructuralCopy(LstWIE); FM[j][1]:=one;
+else
+FM[j]:=StructuralCopy(LstWIE);
+fi;
+ConvertToVectorRep(FM[j],prime);
+od;
+GeneratorLIFTS[n][i][1]:=FM;
+fi;
+
+for m in [1..deg] do
+if not IsBound(GeneratorLIFTS[n][i][m+1]) then
+
+prev:=GeneratorLIFTS[n][i][m];    # images in R_{m-1} of the generators of R_{n+m-1}
+rq:=Dimension(R)(m-1);
+rj:=Dimension(R)(n+m);
+
+# Y has one row per block q of R_{m-1}: the q-th blocks of all images
+Y:=List([1..rq], q->Concatenation(List(prev, v->v{[(q-1)*pp+1..q*pp]})));
+ConvertToMatrixRep(Y, prime);
+
+# all the W's at once: W_j = q-th rows of block j of Y*Mbig, concatenated
+Wbig:=Y*LiftMB(n+m);
+
+KK:=LiftSolve(m);
+WH:=[];
+for j in [1..rj] do
+  w:=Concatenation(List([1..rq], q->Wbig[q]{[(j-1)*pp+1..j*pp]}));
+  w:=w{KK[1]};
+  ConvertToVectorRep(w, prime);
+  Add(WH, w);
+od;
+ConvertToMatrixRep(WH, prime);
+
+# all the solves at once
+GeneratorLIFTS[n][i][m+1]:=List(WH*KK[2]);
 
 fi;
 od;
@@ -277,37 +457,55 @@ end;
 fi;
 if arg3="high" then
 #####################################################################
+## ComposeGens for the "high" branch (December 2026).
+## For a class x and a degree d, the products of x with all the
+## degree-d basis classes are the columns of L*E, where L is the
+## matrix of the lift of x at degree d and E sums each |G|-block.
+## That matrix (transposed, so that row b gives the product with the
+## b-th class of degree d) is computed once per (x,d) and cached.
+## The output is the same list as before.
+#####################################################################
+ComposeCache:=[];
+ComposeOff:=[];
+ComposeEs:=[];
+
+ComposeE:=function(d)        # block-sum matrix, pp*Dimension(R)(d) x Dimension(R)(d)
+local E, b, h;
+if IsBound(ComposeEs[d]) then return ComposeEs[d]; fi;
+E:=NullMat(pp*Dimension(R)(d), Dimension(R)(d), GF(prime));
+for b in [1..Dimension(R)(d)] do
+  for h in [1..pp] do E[(b-1)*pp+h][b]:=one; od;
+od;
+ConvertToMatrixRep(E, prime);
+ComposeEs[d]:=E;
+return E;
+end;
+
 ComposeGens:=function(x,y)
-local xx,yy,prdct,prod,j,z;
-
-
-#if y>x then prod:=ComposeGens(y,x);
-#if IsOddInt(IntToPair(x)[1]*IntToPair(y)[1]) then  #graded commutativity!!
-#for j in [1..Length(prod)/2] do
-#prod[2*j-1]:=-prod[2*j-1];
-#od;
-#fi;
-#return prod;
-#fi;
+local xx,yy,d,n,P,prdct,prod,j0,z;
 
 xx:=IntToPair(x);
 yy:=IntToPair(y);
+d:=yy[1];
+n:=xx[1]+d;
 
-if xx[1]+yy[1]>Length(R) then return []; fi;
+if n>Length(R) then return []; fi;
 
-prdct:=[];
-for j in [1..R!.dimension(xx[1]+yy[1])] do
-prdct[j]:=Sum(GeneratorLIFTS[xx[1]][xx[2]][yy[1]+1][j]{[(yy[2]-1)*pp+1..yy[2]*pp]});
+if not IsBound(ComposeCache[x]) then ComposeCache[x]:=[]; fi;
+if not IsBound(ComposeCache[x][d]) then
+  P:=ShallowCopy(GeneratorLIFTS[xx[1]][xx[2]][d+1]);
+  ConvertToMatrixRep(P, prime);
+  ComposeCache[x][d]:=TransposedMat(P*ComposeE(d));
+fi;
+prdct:=ComposeCache[x][d][yy[2]];
 
-od;
+if not IsBound(ComposeOff[n]) then ComposeOff[n]:=PairToInt([n,1])-1; fi;
+j0:=ComposeOff[n];
 
-prdct:= prdct*one ;
 prod:=[];
-
-j:=PairToInt([xx[1]+yy[1],1])-1;
 for z in [1..Length(prdct)] do
-if not prdct[z]=zero then
-Append(prod,[prdct[z],j+z]);
+if not IsZero(prdct[z]) then
+Append(prod,[prdct[z],j0+z]);
 fi;
 od;
 
@@ -548,7 +746,7 @@ end);
 #####################################################################
 #####################################################################
 
-#####################################################################
+if false then #######################################################
 #####################################################################
 InstallGlobalFunction(ModPRingGenerators,
 function(A)
@@ -595,5 +793,100 @@ A!.mingens:=mingens;
 return mingens;
 end);
 #####################################################################
+fi; #################################################################
+
+#####################################################################
+#####################################################################
+##  ModPRingGenerators, faster version (December 2026).
+##
+##  Same output as the original: the basis elements of degree 0 and 1,
+##  followed, degree by degree, by each basis element that is not in
+##  the span of the decomposables and of the generators already chosen.
+##
+##  Two changes:
+##  (1) The decomposables in degree n are spanned by the products g*y
+##      with g a generator already found (of degree 1..n-1) and y a
+##      basis element of degree n-deg(g). So only generator rows of the
+##      table are used, instead of all products x*y.
+##  (2) Membership is tested by sifting coefficient vectors against one
+##      semi-echelon basis per degree, instead of rebuilding a
+##      SubspaceNC after every new generator.
+#####################################################################
+InstallGlobalFunction(ModPRingGenerators,
+function(A)
+local S, F, one, Coeffs, degs, maxdeg, gradedgens, mingens, mindegs,
+      n, k, g, y, v, vecs, heads, Sift, Insert, x, i;
+
+if "mingens" in NamesOfComponents(A) then return A!.mingens; fi;
+
+S:=GeneratorsOfAlgebra(A);
+S:=Filtered(S,a->not IsZero(a));
+F:=LeftActingDomain(A);
+one:=One(F);
+
+if IsSCAlgebraObjCollection(A) then
+  Coeffs:=function(x) local c; c:=ShallowCopy(ExtRepOfObj(x));
+          ConvertToVectorRep(c,F); return c; end;
+else
+  Coeffs:=function(x) local c; c:=ShallowCopy(Coefficients(Basis(A),x));
+          ConvertToVectorRep(c,F); return c; end;
+fi;
+
+degs:=List(S,x->A!.degree(x));
+maxdeg:=Maximum(degs);
+gradedgens:=List([1..1+maxdeg],i->[]);
+for i in [1..Length(S)] do
+  Add(gradedgens[1+degs[i]],S[i]);
+od;
+
+mingens:=Concatenation(gradedgens[1+0],gradedgens[1+1]);
+mindegs:=Concatenation(List(gradedgens[1+0],x->0),List(gradedgens[1+1],x->1));
+
+#####################################################################
+Sift:=function(v)        #reduces v in place against vecs; returns v
+local i, c;
+for i in [1..Length(v)] do
+  c:=v[i];
+  if not IsZero(c) and heads[i]<>0 then
+    AddRowVector(v,vecs[heads[i]],-c);
+  fi;
+od;
+return v;
+end;
+#####################################################################
+Insert:=function(v)      #v already sifted; adds it if nonzero
+local i;
+i:=PositionNonZero(v);
+if i>Length(v) then return false; fi;
+MultVector(v,Inverse(v[i]));
+Add(vecs,v);
+heads[i]:=Length(vecs);
+return true;
+end;
 #####################################################################
 
+for n in [2..maxdeg] do
+  vecs:=[];
+  heads:=ListWithIdenticalEntries(Length(Coeffs(S[1])),0);
+
+  for k in [1..Length(mingens)] do
+    if mindegs[k]>=1 and mindegs[k]<=n-1 then
+      g:=mingens[k];
+      for y in gradedgens[1+n-mindegs[k]] do
+        Insert(Sift(Coeffs(g*y)));
+      od;
+    fi;
+  od;
+
+  for x in gradedgens[1+n] do
+    if Insert(Sift(Coeffs(x))) then
+      Add(mingens,x); Add(mindegs,n);
+    fi;
+  od;
+od;
+
+A!.mingens:=mingens;
+return mingens;
+end);
+#####################################################################
+#####################################################################

@@ -21,7 +21,8 @@ MakeReadOnlyGlobal("HAP_ROOT");
 ReadPackageHap:=function(file)
 local str, i, ln;
 
-if COMPILED=false then
+#if COMPILED=false then
+if false then
 ReadPackage("HAP", file);
 else
 
@@ -342,9 +343,12 @@ ReadPackageHap( "lib/Polycyclic/resNilpotentPcpGrp.gi");
 
 ################### MOD P RINGS ####################################
 ReadPackageHap( "lib/ModPRings/record.gi");
-ReadPackageHap( "lib/ModPRings/recordPart1.gi");
-ReadPackageHap( "lib/ModPRings/recordPartII.gi");
+#ReadPackageHap( "lib/ModPRings/recordPart1.gi");
+ReadPackageHap( "libAIE/ModPRings/recordPart1AIE.gi");
+#ReadPackageHap( "lib/ModPRings/recordPartII.gi");
+ReadPackageHap( "libAIE/ModPRings/recordPartIIAIE.gi");
 ReadPackageHap( "lib/ModPRings/functorial.gi");
+ReadPackageHap( "libAIE/ResolutionsModP/resPrimeGroupGroebnerAIE.gi");
 
 
 ################### GRAPHS OF GROUPS ###############################

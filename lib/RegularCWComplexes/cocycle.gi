@@ -1,5 +1,61 @@
 #(C) Graham Ellis, 2005-2014
 #RT:=0;
+
+#############################################################################
+## December 2026: orientation signs for cellular chain maps.
+## f sends an n-cell e of X to an n-cell f(e) of Y, but X and Y orient their
+## cells independently, so the chain map is e |-> eps(e) f(e), eps(e) = +-1.
+## eps is read off one face a of e:
+##     [d e : a] eps(a) = eps(e) [d f(e) : f(a)],   eps(vertex) = 1.
+#############################################################################
+InstallGlobalFunction(HAP_CWMapOrientationSigns,
+function(f)
+local X, Y, eps, Eps;
+X:=Source(f); Y:=Target(f);
+eps:=[];
+Eps:=function(n,k)
+local m, c, Bx, Ox, By, Oy, s, a, ma, ca, pos, val;
+if n=0 then return 1; fi;
+if not IsBound(eps[n+1]) then eps[n+1]:=[]; fi;
+if IsBound(eps[n+1][k]) then return eps[n+1][k]; fi;
+m:=f!.mapping(n,k);
+if m=fail then eps[n+1][k]:=0; return 0; fi;
+c:=AbsInt(m);
+## Orientations not available (e.g. the lazy direct product used by the
+## diagonal code): keep the old sign.
+if not (IsBound(X!.orientation) and IsBound(Y!.orientation)
+        and IsList(X!.orientation) and IsList(Y!.orientation)
+        and IsBound(X!.orientation[n+1]) and IsBound(Y!.orientation[n+1])
+        and IsList(X!.orientation[n+1]) and IsList(Y!.orientation[n+1])
+        and IsBound(X!.orientation[n+1][k]) and IsBound(Y!.orientation[n+1][c])
+        and IsList(X!.orientation[n+1][k]) and IsList(Y!.orientation[n+1][c])) then
+   eps[n+1][k]:=SignInt(m); return eps[n+1][k];
+fi;
+Bx:=X!.boundaries[n+1][k]; Ox:=X!.orientation[n+1][k];
+By:=Y!.boundaries[n+1][c]; Oy:=Y!.orientation[n+1][c];
+val:=fail;
+for s in [1..Bx[1]] do
+   a:=Bx[s+1];
+   ma:=f!.mapping(n-1,a);
+   if ma<>fail then
+      ca:=AbsInt(ma);
+      pos:=Position(By{[2..By[1]+1]},ca);
+      if pos<>fail and Eps(n-1,a)<>0 then
+         val:=Ox[s]*Eps(n-1,a)*Oy[pos];
+         break;
+      fi;
+   fi;
+od;
+if val=fail then val:=SignInt(m); fi;   # no usable face: keep the old sign
+eps[n+1][k]:=val;
+return val;
+end;
+return Eps;
+end);
+#####################################################################
+#####################################################################
+
+
 #####################################################################
 #####################################################################
 InstallMethod(CoboundaryMatrix,
@@ -45,10 +101,11 @@ end);
 #####################################################################
 InstallGlobalFunction(ChainMapOfRegularCWMap,
 function(f)
-local S, T, map, sparsemap;
+local S, T, map, sparsemap,Eps;
 
 S:=ChainComplexOfRegularCWComplex(Source(f));
 T:=ChainComplexOfRegularCWComplex(Target(f));
+Eps:=HAP_CWMapOrientationSigns(f);
 
 ################################
 map:=function(v,n)
@@ -58,7 +115,8 @@ for i in Filtered([1..Length(v)],a-> not IsZero(v[a])) do
 x:=f!.mapping(n,i);
 if not x=fail then
 #w[AbsInt(x)]:=w[AbsInt(x)]+SignInt(x)*v[i];
-w[x]:=w[x]+1*v[i];
+#w[x]:=w[x]+1*v[i];  #changed this Dec 2026 to the following
+w[AbsInt(x)]:=w[AbsInt(x)]+Eps(n,i)*v[i];
 fi;
 od;
 return w;
@@ -70,11 +128,12 @@ sparsemap:=function(v,n)
 local w,i,x;
 w:=[];
 for i in Filtered([1..Length(v)],a-> not IsZero(v[a])) do
-#if not x=fail then
 x:=f!.mapping(n,i);
+if not x=fail then
 #Add(w,[x,v[i]]);
-Add(w,[AbsInt(x),SignInt(x)*v[i]]);
-#fi;
+#Add(w,[AbsInt(x),SignInt(x)*v[i]]);  #changed this Dec 2026
+Add(w,[AbsInt(x),Eps(n,i)*v[i]]);
+fi;
 od;
 
 return w;
@@ -515,9 +574,10 @@ od;od;
 
 
 ###############################
-if p<q then cheat:=1;         #NEED TO THINK ABOUT THIS!
-else cheat:=-1;
-fi;
+#if p<q then cheat:=1;         #NEED TO THINK ABOUT THIS!
+#else cheat:=-1;
+#fi;
+cheat:=(-1)^(p*q);   #Changed Dec 2026
 Apply(u,x->[x[1],cheat*x[2]]);
 ###############################
 
@@ -584,11 +644,13 @@ od;od;
 
 
 ###############################
-if p<q then cheat:=1;         #NEED TO THINK ABOUT THIS!
-else cheat:=-1;
-fi;
+#if p<q then cheat:=1;         #NEED TO THINK ABOUT THIS!
+#else cheat:=-1;
+#fi;
+cheat:=(-1)^(p*q);   #Changed Dec 2026
 Apply(u,x->[x[1],cheat*x[2]]);
 ###############################
+
 
 #RT:=RT-Runtime();  #Takes all the time!
 w:= HCXXmapHCX!.sparseMap(u, p+q);

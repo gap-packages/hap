@@ -89,7 +89,7 @@ fi;
 HOMS:=NormalSeriesToQuotientHomomorphisms(S);;
 
 if Order(Range(HOMS[Length(HOMS)]))=1 then
-#HOMS:=HOMS{[1..Length(HOMS)-1]};
+HOMS:=HOMS{[1..Length(HOMS)-1]};  #uncommented this line Dec 2026
 fi;
 RESLST:=[];
 
@@ -130,7 +130,8 @@ A:=Image(map);
 B:=Range(map)/A;
   if Order(A)>1 then A:=AbelianInvariants(A); else A:=[]; fi;
   if Order(B)>1 then B:=AbelianInvariants(B); else B:=[]; fi;
-Persistence[i][LN-j]:=[A,B];
+#Persistence[i][LN-j]:=[A,B];
+Persistence[i][j]:=[A,B];   #Changed to this Dec 2026
 
 fi;
 od;

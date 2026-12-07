@@ -8,12 +8,26 @@ local
 	DimKerd1,  
 	 Smith, TorsionCoefficients,
 	Dimension, Boundary,
-	i,row,n;
+	i,row,n,
+        exp,sexp,p,H;
 
-n:=N-1;
 
 if N <0 then return [ ]; fi;
 if C!.dimension(N)=0 then return []; fi; #ADDED FEB 2014
+
+###########for finite cohomology with known exponent bound##
+if IsBound(C!.homologyExponent) then
+exp:=Factors(C!.homologyExponent);
+sexp:=Set(exp);
+H:=[];
+for p in sexp do
+Append(H,CohomologyPrimePart(C,N,p,Length(Filtered(exp,x->x=p)) ));
+od;
+return H;
+fi;
+##################################################
+
+n:=N-1;
 
 Dimension:=C!.dimension;
 Boundary:=C!.boundary;

@@ -400,7 +400,8 @@ return c*A!.bocksteinrec[i]; fi;
 
 a:=V[1];
 b:=Product(V{[2..Length(V)]});
-return A!.bockstein(a)*b + (-1)^(A!.degree(a))*a*Bockstein(A,b);
+#return A!.bockstein(a)*b + (-1)^(A!.degree(a))*a*Bockstein(A,b);
+return (-1)^(A!.degree(b))*A!.bockstein(a)*b + a*Bockstein(A,b); #Fixed Dec 2026
 
 ####################################################
 

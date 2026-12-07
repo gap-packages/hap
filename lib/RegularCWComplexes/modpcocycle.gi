@@ -147,9 +147,10 @@ od;od;
 
 
 ###############################
-if p<q then cheat:=1;         #NEED TO THINK ABOUT THIS!
-else cheat:=-1; 
-fi;
+#if p<q then cheat:=1;         #NEED TO THINK ABOUT THIS!
+#else cheat:=-1; 
+#fi;
+cheat:=(-1)^(p*q);    #Changed Dec 2026
 Apply(u,x->[x[1],cheat*x[2]]);
 ###############################
 

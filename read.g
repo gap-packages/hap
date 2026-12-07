@@ -21,7 +21,8 @@ MakeReadOnlyGlobal("HAP_ROOT");
 ReadPackageHap:=function(file)
 local str, i, ln;
 
-if COMPILED=false then
+#if COMPILED=false then
+if false then
 ReadPackage("HAP", file);
 else
 
@@ -269,8 +270,10 @@ ReadPackageHap("lib/Wunden/initWunden.gi");
 ReadPackageHap( "libAIE/Homology/integralHomologyAIE.gi");
 #ReadPackageHap( "lib/Homology/integralHomology.may2017working");
 ReadPackageHap( "lib/Homology/lefschetz.gi");
-ReadPackageHap( "lib/Homology/modularHomology.gi");
-ReadPackageHap( "lib/Homology/modularHomologyVectSpace.gi");
+#ReadPackageHap( "lib/Homology/modularHomology.gi");
+ReadPackageHap( "libAIE/Homology/modularHomologyAIE.gi");
+#ReadPackageHap( "lib/Homology/modularHomologyVectSpace.gi");
+ReadPackageHap( "libAIE/Homology/modularHomologyVectSpaceAIE.gi");
 ReadPackageHap( "lib/Homology/homology.gi");
 ReadPackageHap( "lib/Homology/cat1homology.gi");
 ReadPackageHap( "lib/Homology/groupHomology.gi");
@@ -280,7 +283,8 @@ ReadPackageHap( "lib/Homology/syzygy.gi");
 ReadPackageHap( "lib/Homology/cycles.gi");
 ReadPackageHap( "lib/Homology/cocycleCondition.gi");
 ReadPackageHap( "lib/Homology/isSuperperfect.gi");
-ReadPackageHap( "lib/Homology/modularCohomology.gi");
+#ReadPackageHap( "lib/Homology/modularCohomology.gi");
+ReadPackageHap( "libAIE/Homology/modularCohomologyAIE.gi");
 ReadPackageHap( "lib/Homology/solutionsMat.gi");
 ReadPackageHap( "lib/Homology/groupCohomology.gi");
 ReadPackageHap( "lib/Homology/integralHomologyObj.gi");
@@ -342,9 +346,12 @@ ReadPackageHap( "lib/Polycyclic/resNilpotentPcpGrp.gi");
 
 ################### MOD P RINGS ####################################
 ReadPackageHap( "lib/ModPRings/record.gi");
-ReadPackageHap( "lib/ModPRings/recordPart1.gi");
-ReadPackageHap( "lib/ModPRings/recordPartII.gi");
+#ReadPackageHap( "lib/ModPRings/recordPart1.gi");
+ReadPackageHap( "libAIE/ModPRings/recordPart1AIE.gi");
+#ReadPackageHap( "lib/ModPRings/recordPartII.gi");
+ReadPackageHap( "libAIE/ModPRings/recordPartIIAIE.gi");
 ReadPackageHap( "lib/ModPRings/functorial.gi");
+ReadPackageHap( "libAIE/ResolutionsModP/resPrimeGroupGroebnerAIE.gi");
 
 
 ################### GRAPHS OF GROUPS ###############################

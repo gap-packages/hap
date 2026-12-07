@@ -6,7 +6,7 @@ function(X,n)
 local
 	Homology_Obj,
 	Homology_Arr,
-	HomologyAsFpGroup, Homology_Obj_Finite, xx, H, HH;
+	HomologyAsFpGroup, HomologyAsAbelian, xx, H, HH;
 
 
 #####################################################################
@@ -93,44 +93,13 @@ end;
 
 #####################################################################
 #####################################################################
-Homology_Obj_Finite:=function(C,n)
-#For n>0 and H_n(C) finite (which C!.homologyExponent<>0 guarantees):
-#H_n(C) is the torsion subgroup of the cokernel of d_{n+1}, because
-#C_n/Z_n is free. So a single Smith form D=P*M*Q of the matrix M of d_{n+1}
-#(rows = boundaries of the generators of C_{n+1}) gives everything: the
-#invariants are the diagonal entries of D other than 0 and 1, the class of
-#a cycle v has coordinates v*Q, and row i of Q^-1 is a cycle representing
-#the i-th coordinate. No basis of ker d_n is needed.
-local M, SNF, dimn, invs, i;
-
-dimn:=C!.dimension(n);
-if C!.dimension(n+1)=0 or dimn=0 then
-  return rec(invs:=[], Q:=IdentityMat(dimn), tors:=[]);
-fi;
-M:=List([1..C!.dimension(n+1)],i->ShallowCopy(C!.boundary(n+1,i)));
-SNF:=NormalFormIntMat(M,25);    #Smith form, column transform, destructive
-invs:=List([1..dimn],i->0);
-for i in [1..Minimum(dimn,Length(SNF.normal))] do
-  invs[i]:=SNF.normal[i][i];
-od;
-return rec(invs:=invs,
-           Q:=SNF.coltrans,
-           tors:=Filtered([1..dimn],i->not invs[i] in [0,1]));
-end;
-#####################################################################
-#####################################################################
-
-
 HomologyAsFpGroup:=function(C,n)
-#Returns rec(fpgroup:=H, h2c:=HhomC, c2h:=ChomH) where H is H_n(C) as an
-#abelian pcp group, HhomC(w) is a cycle representing the w-th generator of
-#H, and ChomH(v) is the element of H represented by the cycle v.
-#(Rewritten Nov 2026: no free groups and no nilpotent quotient. H is
-#read off a Smith normal form with transforms.)
-local
-	IHC, BasisKerd1, Rels, SNF, Q, Qinv, invs, gpos, H, Hgens,
-	sem, z1, sol1, HhomC, ChomH, nn, k, i, Qcols,
-	EqF, EqG, IHC1, h2cRec;
+local  
+	F, H, HH, HHhomH, nn, expH,
+	Rels, Fgens, FhomFH, FHhomH, FhomH, 
+        FH, Frels, Hgens, FHgens, IHC, HhomC, ChomH, 
+	Vector2Word, BasisKerd1, rel, i, j, Htmp,HtmphomH,
+        sem, z1,sol1,lngm , epim, HhomCrec;
 
 if not "fpIntHom" in NamesOfComponents(C) then
 C!.fpIntHom:=[1..1000];       #SLOPPPY! Some one might ask for 
@@ -139,129 +108,125 @@ fi;
 
 if n=0 then nn:=1000; else nn:=n; fi;
 
-if IsInt(C!.fpIntHom[nn]) and IsBound(C!.equivalence) then
-#####################################################################
-#C!.equivalence = [F,G] is a chain homotopy equivalence F:C->C1, G:C1->C
-#(e.g. from ChainComplexEquivalence(C)). Homology is computed on the
-#smaller complex C1 and transported along F and G.
-EqF:=C!.equivalence[1]!.mapping;
-EqG:=C!.equivalence[2]!.mapping;
-IHC1:=HomologyAsFpGroup(C!.equivalence[1]!.target,n);
-h2cRec:=[];
-
-HhomC:=function(w)      #a cycle of C representing the w-th generator
-if not IsBound(h2cRec[w]) then h2cRec[w]:=EqG(IHC1.h2c(w),n); fi;
-return h2cRec[w];
-end;
-
-ChomH:=function(v)      #the element of H represented by the cycle v of C
-return IHC1.c2h(EqF(v,n));
-end;
-
-C!.fpIntHom[nn]:=rec(
-	    fpgroup:=IHC1.fpgroup,
-	    h2c:=HhomC,
-	    c2h:=ChomH );
-#####################################################################
-fi;
-
-if IsInt(C!.fpIntHom[nn]) and n>0 and IsBound(C!.homologyExponent)
-   and not C!.homologyExponent=0 then
-#####################################################################
-#Finite homology: use the cokernel of d_{n+1} (see Homology_Obj_Finite).
-IHC:=Homology_Obj_Finite(C,n);
-invs:=IHC.invs; Q:=IHC.Q; gpos:=IHC.tors;
-H:=AbelianPcpGroup(invs{gpos});
-Hgens:=GeneratorsOfGroup(H);
-Qcols:=List(gpos,i->List(Q,r->r[i]));   #only the columns that matter
-Qinv:=fail;                             #computed when first needed
-
-HhomC:=function(w)      #a cycle representing the w-th generator of H
-if Qinv=fail then Qinv:=Q^-1; fi;
-return Qinv[gpos[w]];
-end;
-
-ChomH:=function(v)      #the element of H represented by the cycle v
-local xx, j, x;
-xx:=Identity(H);
-for j in [1..Length(gpos)] do
-  x:=(v*Qcols[j]) mod invs[gpos[j]];
-  if x<>0 then xx:=xx*Hgens[j]^x; fi;
-od;
-return xx;
-end;
-
-C!.fpIntHom[nn]:=rec(
-	    fpgroup:=H,
-	    h2c:=HhomC,
-	    c2h:=ChomH );
-#####################################################################
-fi;
-
 if IsInt(C!.fpIntHom[nn]) then   
 
 IHC:=Homology_Obj(C,n);
-BasisKerd1:=IHC.basisKerd1;     #rows: a basis of the cycles Z_n
-Rels:=IHC.rels;                 #rows: the boundaries, in that basis
-k:=Length(BasisKerd1);
 
-#A cycle v=s*BasisKerd1 has coordinates s. If D=P*Rels*Q is the Smith
-#normal form then t=s*Q are coordinates in which the relations are
-#t[i]=0 mod invs[i]. Coordinates with invs[i]=1 are dropped.
-if Length(Rels)=0 or k=0 then
-  Q:=IdentityMat(k); Qinv:=Q;
-  invs:=ListWithIdenticalEntries(k,0);
-else
-  SNF:=SmithNormalFormIntegerMatTransforms(Rels);
-  Q:=SNF.coltrans;
-  Qinv:=Q^-1;
-  invs:=List([1..k],i->0);
-  for i in [1..Minimum(k,Length(Rels))] do invs[i]:=SNF.normal[i][i]; od;
+BasisKerd1:=IHC.basisKerd1;
+Rels:=IHC.rels;
+if Length(IHC.torsionCoefficients)>0 then  #changed August 2017
+expH:=Lcm(IHC.torsionCoefficients);
+else expH:=0;
 fi;
-gpos:=Filtered([1..k],i->not invs[i]=1);   #coordinates that survive
 
-H:=AbelianPcpGroup(invs{gpos});
-Hgens:=GeneratorsOfGroup(H);
+F:=FreeGroup(Length(BasisKerd1));
+Fgens:=GeneratorsOfGroup(F);
+Frels:=[];
 
 #####################################################################
-HhomC:=function(w)      #cycle representing the w-th generator of H
-return Qinv[gpos[w]]*BasisKerd1;
+Vector2Word:=function(rel)
+local w,i;
+
+w:=Identity(F);
+for i in [1..Length(Fgens)] do
+w:=w*Fgens[i]^rel[i];
+od;
+
+return w;
 end;
 #####################################################################
 
-if k=0 then
+for rel in Rels do
+Append(Frels,[Vector2Word(rel)]);
+od;
+
+#################################	  #Should make "abelian groups"
+for i in [1..Length(Fgens)] do		  #type in GAP
+for j in [i..Length(Fgens)] do
+Append(Frels,[Fgens[i]*Fgens[j]*Fgens[i]^-1*Fgens[j]^-1]);
+od;
+od;
+
+FH:=F/Frels;
+FHgens:=GeneratorsOfGroup(FH);
+
+#if 0 in AbelianInvariants(FH) then
+FHhomH:=NqEpimorphismNilpotentQuotient(FH,1);
+#else
+#FHhomH:=EpimorphismNilpotentQuotient(FH); #Commented out 20 June 2018
+#fi;
+
+
+H:=Range(FHhomH);
+Hgens:=GeneratorsOfGroup(H);
+################################
+
+epim:=EpimorphismFromFreeGroup(FH);
+
+HhomCrec:=[];
 #####################################################################
-ChomH:=function(v)
+HhomC:=function(w)
+local ww,v,i,s;
+
+if not IsBound(HhomCrec[w]) then
+ww:=PreImagesRepresentative(FHhomH,Hgens[w]);
+ww:=PreImagesRepresentative(epim,ww);
+v:=BasisKerd1[1]*0;
+for i in [1..Length(BasisKerd1)] do
+s:=ExponentSumWord(ww,PreImagesRepresentative(epim,FHgens[i]));
+v:=v+s*BasisKerd1[i];
+od;
+HhomCrec[w]:=v;
+fi;
+
+return HhomCrec[w] ;
+end;
+#####################################################################
+
+if Length(BasisKerd1)=0 then
+#####################################################################
+ChomH:=function(v)  #Am I sure about this fix?
 return Identity(H);
 end;
 #####################################################################
 else
-z1:=Zero(BasisKerd1[1][1]);
-sol1:=ListWithIdenticalEntries(k,z1);
-sem:=SemiEchelonMatTransformationDestructive(1*BasisKerd1);
+    
+    z1 := Zero(BasisKerd1[1][1]);
+    sol1:=ListWithIdenticalEntries(Length(BasisKerd1),z1);
+    lngm:=Length(BasisKerd1[1]);
+    sem := SemiEchelonMatTransformationDestructive(1*BasisKerd1);
+
 #####################################################################
 ChomH:=function(v)
-local vec, sol, t, x, vno, i, j, xx;
+local w,i,xx, vno, z,x, row, ncols,sol,vec,solmat;
 
-vec:=ShallowCopy(v);          #v itself is not altered
-sol:=ShallowCopy(sol1);
-for i in [1..Length(vec)] do
-  vno:=sem.heads[i];
-  if vno <> 0 then
-    x:=vec[i];
-    if x <> z1 then
-      AddRowVector(vec, sem.vectors[vno], -x);
-      AddRowVector(sol, sem.coeffs[vno], x);
-    fi;
-  fi;
-od;
-t:=sol*Q;                     #coordinates adapted to the Smith form
+### thenw:=SolutionMat(BasisKerd1,v) mod expH; 
+ncols := Length(BasisKerd1[1]);
+vec:=v;
+    z := StructuralCopy(z1);
+    sol := StructuralCopy(sol1);
+    ConvertToVectorRepNC(sol);
+    for i in [1..ncols] do
+        vno := sem.heads[i];
+        if vno <> 0 then
+            x := vec[i];
+            if x <> z then
+                AddRowVector(vec, sem.vectors[vno], -x);
+                AddRowVector(sol, sem.coeffs[vno], x);
+            fi;
+        fi;
+    od;
+if expH>0 then sol:=sol  mod expH; fi;
+
+
 xx:=Identity(H);
-for j in [1..Length(gpos)] do
-  i:=gpos[j];
-  if invs[i]=0 then x:=t[i]; else x:=t[i] mod invs[i]; fi;
-  if x<>0 then xx:=xx*Hgens[j]^x; fi;
+for i in [1..Length(FHgens)] do
+
+xx:=xx*Image(FHhomH,FHgens[i])^sol[i];
 od;
+
+
+
 return xx;
 end;
 #####################################################################
@@ -280,71 +245,115 @@ end;
 
 
 
+
 #####################################################################
 #####################################################################
-Homology_Arr:=function(f,n)
-local
-		C,D,ChomD,
-		HC, HChomC, ChomHC, IHC,	
-		HD, HDhomD, DhomHD, IHD,	
-		HChomHD, gensHC, imageGensHC,
-		x,a;
+## HomologyAsAbelian(C,n)  (December 2026)
+## H_n(C) as an abelian pcp group, by linear algebra only (no fp groups,
+## no nq). The Smith form of the relations, with its column transform Q,
+## gives a basis Q^-1*K of ker d_n adapted to H_n: its rows with Smith
+## entry <> 1 are cycles representing the generators of the group, of
+## orders the Smith entries (0 for infinite). Cached in C!.abIntHom.
+HomologyAsAbelian:=function(C,n)
+local FG, Dq, HD, idx, IHC, K, Rels, k, snf, Q, d, keep, orders, Kp, H, Hgens,
+      sem, ncols, toElm, i;
 
-C:=f!.source;
-D:=f!.target;
+if not "abIntHom" in NamesOfComponents(C) then C!.abIntHom:=[]; fi;
+idx:=n+1;
+if IsBound(C!.abIntHom[idx]) then return C!.abIntHom[idx]; fi;
 
-#################################### ADDED MARCH 2023
-if C!.dimension(n)=0 then
-HC:=FreeGroup(0);
+## If C carries a chain homotopy equivalence [F,G] to a smaller complex D
+## (C!.equivalence, e.g. from ChainComplexEquivalenceOfChainComplex), work
+## in D: H_n(F) is an isomorphism with inverse H_n(G).
+if "equivalence" in NamesOfComponents(C) and n>=0 then
+   FG:=C!.equivalence; Dq:=FG[1]!.target;
+   HD:=HomologyAsAbelian(Dq,n);
+   C!.abIntHom[idx]:=rec(group:=HD.group, cycles:=List(HD.cycles,z->FG[2]!.mapping(z,n)),
+                         element:=z->HD.element(FG[1]!.mapping(z,n)));
+   return C!.abIntHom[idx];
 fi;
-if D!.dimension(n)=0 then
-HD:=FreeGroup(0);
+
+if n<0 or C!.dimension(n)=0 then K:=[]; else
+IHC:=Homology_Obj(C,n);
+K:=IHC.basisKerd1; Rels:=IHC.rels;
 fi;
-if IsBound(HC) and not IsBound(HD) then
-HD:=HomologyAsFpGroup(D);    #NEED TO FIX THIS
+k:=Length(K);
+
+if k=0 then
+   H:=AbelianPcpGroup(0,[]);
+   C!.abIntHom[idx]:=rec(group:=H, cycles:=[], element:=z->One(H));
+   return C!.abIntHom[idx];
 fi;
-if IsBound(HD) and not IsBound(HC) then
-HC:=HomologyAsFpGroup(D);    #AND THIS
+
+if Length(Rels)=0 then
+   Q:=IdentityMat(k); d:=ListWithIdenticalEntries(k,0);
+else
+   ## Smith form of the transpose with row transforms only, which is
+   ## much faster than asking for column transforms: P*Rels^T = D,
+   ## so Rels*Q = D^T with Q = P^T unimodular.
+   snf:=NormalFormIntMat(TransposedMat(Rels),2+4);
+   Q:=TransposedMat(snf.rowtrans);
+   d:=List([1..k],i->0);
+   for i in [1..snf.rank] do d[i]:=AbsInt(snf.normal[i][i]); od;
 fi;
-if IsBound(HC) and IsBound(HD) then return
-GroupHomomorphismByFunction(HC,HD,x->x);
-fi;
-####################################
+Kp:=Inverse(Q)*K;                   # Q is unimodular
+keep:=Filtered([1..k],i->d[i]<>1);
+orders:=d{keep};
+H:=AbelianPcpGroup(Length(keep),orders);
+Hgens:=GeneratorsOfGroup(H);
 
-ChomD:=f!.mapping;
+sem:=SemiEchelonMatTransformation(K);
+ncols:=Length(K[1]);
 
-
-IHC:=HomologyAsFpGroup(C,n);
-
-HC:=IHC.fpgroup;
-
-gensHC:=GeneratorsOfGroup(HC);
-HChomC:=IHC.h2c;
-ChomHC:=IHC.c2h;
-
-
-IHD:=HomologyAsFpGroup(D,n);
-
-HD:=IHD.fpgroup;
-HDhomD:=IHD.h2c;
-DhomHD:=IHD.c2h;
-imageGensHC:=[];
-for x in [1..Length(gensHC)] do
-#Append(imageGensHC,[  DhomHD(ChomD(HChomC(x),n))  ]  );
-a:=HChomC(x);  #costly
-a:=ChomD(a,n); #costly
-a:=DhomHD(a);  #not so costly
-Append(imageGensHC,[a]);
+## the element of H represented by the cycle z
+toElm:=function(z)
+local vec, sol, i, j, vno, x, c, g;
+vec:=ShallowCopy(z); sol:=ListWithIdenticalEntries(k,0);
+for i in [1..ncols] do
+   vno:=sem.heads[i];
+   if vno<>0 then
+      x:=vec[i];
+      if x<>0 then
+         vec:=vec-x*sem.vectors[vno];
+         sol:=sol+x*sem.coeffs[vno];
+      fi;
+   fi;
 od;
+if not IsZero(vec) or not ForAll(sol,IsInt) then
+   Error("HomologyAsAbelian: input is not an integral cycle");
+fi;
+c:=(sol*Q){keep};                   # coordinates in the adapted basis
+g:=One(H);
+for j in [1..Length(keep)] do
+   if orders[j]>0 then c[j]:=c[j] mod orders[j]; fi;
+   if c[j]<>0 then g:=g*Hgens[j]^c[j]; fi;
+od;
+return g;
+end;
 
-HChomHD:=GroupHomomorphismByImagesNC(HC,HD,gensHC,imageGensHC);
+C!.abIntHom[idx]:=rec(group:=H, cycles:=Kp{keep}, element:=toElm);
+return C!.abIntHom[idx];
+end;
+#####################################################################
+#####################################################################
 
-return HChomHD;
+#####################################################################
+#####################################################################
+## Homology_Arr(f,n)  (December 2026): the map H_n(f), between abelian
+## pcp groups, by linear algebra only.
+Homology_Arr:=function(f,n)
+local AC, AD, imgs;
+AC:=HomologyAsAbelian(f!.source,n);
+AD:=HomologyAsAbelian(f!.target,n);
+imgs:=List(AC.cycles, z->AD.element(f!.mapping(ShallowCopy(z),n)));
+return GroupHomomorphismByImagesNC(AC.group, AD.group,
+          GeneratorsOfGroup(AC.group), imgs);
 end;
 #####################################################################
 #####################################################################
 
 if X="HomologyAsFpGroup" then return HomologyAsFpGroup; fi;
+if X="HomologyAsAbelian" then return HomologyAsAbelian; fi;
 
 if not EvaluateProperty(X,"characteristic")=0 then
 Print("ERROR: There is an inconsitency with characteristic of Z. \n");
@@ -355,13 +364,8 @@ xx:=IntegralHomologyOfChainComplex(X,n);
 return xx; fi;
 
 if EvaluateProperty(X,"type")="chainMap" then
-H:= IntegralHomologyOfChainComplex(Source(X),n);
-if H=[] then HH:=IntegralHomologyOfChainComplex(Source(X),n);
-   H:=AbelianGroup(H); HH:=AbelianGroup(HH);
-  return GroupHomomorphismByImagesNC(H,HH,[One(H)],[One(HH)]);
+return Homology_Arr(X,n);   # handles trivial homology too (December 2026)
 fi;
-xx:=Homology_Arr(X,n);
-return xx; fi;
 
 Print("ERROR: Input should be a chain complex or chain map.\n");
 end );

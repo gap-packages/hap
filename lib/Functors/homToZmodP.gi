@@ -108,7 +108,7 @@ local
                 C,D,DhomC,              #got by Homing.
                 DimensionC,
                 DimensionD,             #Throughout the program we
-                x;                      #identify R and S with their
+                x, imgs;                #identify R and S with their
 R:=F!.source;                           #duals Hom(R,Z).
 S:=F!.target;
 RhomS:=F!.mapping;
@@ -116,23 +116,40 @@ C:=HomToZ_Obj(R);
 D:=HomToZ_Obj(S);
 DimensionC:=C!.dimension;
 DimensionD:=D!.dimension;
+imgs:=[];
 
 #####################################################################
-DhomC:=function(v,n)
-local
-                u, i,j,temp,x;
-#u:=List([1..DimensionC(n)],x->0);
-u:=[1..DimensionC(n)]*0;
+#DhomC:=function(v,n)
+#local
+#                u, i,j,temp,x;
+#u:=[1..DimensionC(n)]*0;
 
-for i in [1..DimensionD(n)] do
-        for j in [1..DimensionC(n)] do
-        temp:=0;
-        for x in List(RhomS([[j,1]],n),y->y[1]) do
-        if x=i then temp:=temp+1;fi;
-        if x=-i then temp:=temp-1; fi;
-        od;
-        u[j]:=u[j]+temp*v[i];
-        od;
+#for i in [1..DimensionD(n)] do
+#        for j in [1..DimensionC(n)] do
+#        temp:=0;
+#        for x in List(RhomS([[j,1]],n),y->y[1]) do
+#        if x=i then temp:=temp+1;fi;
+#        if x=-i then temp:=temp-1; fi;
+#        od;
+#        u[j]:=u[j]+temp*v[i];
+#        od;
+#od;
+#return u;
+#end;
+DhomC:=function(v,n)
+local u, z, j, x, w;
+if not IsBound(imgs[n+1]) then
+   imgs[n+1]:=List([1..DimensionC(n)],j->List(RhomS([[j,1]],n),y->y[1]));
+fi;
+u:=[1..DimensionC(n)]*0;
+if DimensionD(n)=0 then return u; fi;
+z:=0*v[1];
+for j in [1..DimensionC(n)] do
+   w:=z;
+   for x in imgs[n+1][j] do
+      if x>0 then w:=w+v[x]; else w:=w-v[-x]; fi;
+   od;
+   u[j]:=w;
 od;
 return u;
 end;

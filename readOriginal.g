@@ -18,7 +18,8 @@ MakeReadOnlyGlobal("HAP_ROOT");
 ReadPackageHap:=function(file)
 local str, i, ln;
 
-if COMPILED=false then
+#if COMPILED=false then
+if false then 
 ReadPackage("HAP", file);
 else
 
@@ -578,3 +579,23 @@ SetInfoLevel(InfoWarning,1); #This is GAP's default level
 
 ##AFTER THOUGHT######################################################
 ReadPackageHap("lib/hap_afterthought.gd");
+
+##AIE FUNCTIONS######################################################
+InstallGlobalFunction(ResolutionAnick,
+function(G,n);
+return ResolutionNormalSeries(UpperCentralSeries(G),n);
+end);
+
+InstallGlobalFunction(ResolutionFiniteGroup,
+function(arg);
+if Length(arg)=2 then 
+return ResolutionFiniteGroup_alt(arg[1],arg[2]);
+elif Length(arg)=3 then
+return ResolutionFiniteGroup_alt(arg[1],arg[2],arg[3]);
+elif Length(arg)=4 then
+return ResolutionFiniteGroup_alt(arg[1],arg[2],arg[3],arg[4]);
+elif Length(arg)=5 then
+return ResolutionFiniteGroup_alt(arg[1],arg[2],arg[3],arg[4],arg[5]);
+fi;
+
+end);

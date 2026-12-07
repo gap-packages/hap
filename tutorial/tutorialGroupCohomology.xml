@@ -86,12 +86,18 @@ For a non-cyclic finite monoid/group the least number of generators in degree <M
 <P/><M>H_5(M_{24},\mathbb Z) =\mathbb Z_{14}</M>
 <P/>of the Mathieu groups <M>M_{23}</M> and <M>M_{24}</M>. (Warning: the computation of <M>H_7(M_{23},\mathbb Z)</M> takes a couple of hours to run and the computation for <M>H_5(M_{24},\mathbb Z)</M> takes an hour to run.)
 
-<P/>The command <Code>GroupHomology(G,n)</Code>
-	is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <M>G</M> you would almost certainly be better off using the more basic functions directly and making the choices yourself! 
 <Example>
 <#Include SYSTEM "tutex/6.1.txt">
 </Example>
 
+	<P/>The command <Code>GroupHomology(G,n)</Code>
+        is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <M>G</M> you would almost certainly be better off using the more basic functions directly and making  choices yourself!
+	<P/> For instance,  resolution algorithms depend on chosen generating sets for groups and the  order in which a group lists its elements. 
+		Consequently,  the boundaries and homotopies obtained by one algorithm applied to isomorphic copies of a group can differ. This is illustrated in the following commands which compute the size of boundaries in each degree (i.e. the number of degree <M>n-1</M> generator translates in the boundary of a degree <M>n</M> generator summed over all degree <M>n</M> generators). On a computationally difficult example user experimentation can ensure that unnecessarily large resolutions with large boundaries and homotopies are avoided. 
+
+	<Example>
+<#Include SYSTEM "tutex/6.63.txt">
+</Example>
 </Subsection>
 
 <Subsection><Heading>Computation of an induced homology homomorphism</Heading>

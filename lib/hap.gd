@@ -116,6 +116,7 @@ DeclareGlobalFunction("SymmetricCommutativityCommutatorGroup");
 
 
 ## RESOLUTIONS ######################################################
+DeclareGlobalFunction("HAP_GroebnerBoundaries");
 DeclareGlobalFunction("ResolutionAnick");
 DeclareGlobalFunction("ResolutionAnickGAP");
 DeclareGlobalFunction("ResolutionAnickOfMonoid");
@@ -785,6 +786,7 @@ DeclareGlobalFunction("PersistentHomologyOfCommutativeDiagramOfPGroups");
 DeclareGlobalFunction("NormalSeriesToQuotientDiagram");
 
 ## REGULAR CW-COMPLEXES ################################################
+DeclareGlobalFunction("HAP_CWMapOrientationSigns");
 DeclareGlobalFunction("ReadImageAsWeightFunction");
 DeclareGlobalFunction("EulerIntegral");
 DeclareOperation("RegularCWComplex",[IsList]);#doc

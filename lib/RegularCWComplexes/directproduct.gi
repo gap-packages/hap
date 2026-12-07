@@ -313,7 +313,7 @@ end);
 ##################################################
 InstallGlobalFunction(CWMap2ChainMap,
 function(F)
-local C,D, X,Y, map, critX, critY, L, n, i;
+local C,D, X,Y, map, critX, critY, L, n, i, Eps;
 
 if not IsHapRegularCWMap(F) then 
 Print("Input must be a map of regular CW-complexes.\n");
@@ -336,7 +336,9 @@ od;
 C:=ChainComplexOfRegularCWComplexWithVectorField(X,"anything");
 #D:=ChainComplex(Y);
 D:=ChainComplexOfRegularCWComplexWithVectorField(Y);
-#CHANGED 29/10/2019
+#CHANGED ABOVE 29/10/2019
+#ADDED BELOW DEC 2026
+Eps:=HAP_CWMapOrientationSigns(F);
 
 
 ####################
@@ -361,7 +363,8 @@ fi;
 for jj in cells do
 j:=F!.mapping(n,AbsInt(jj));
 if not j=fail then
-j:=SignInt(jj)*j;
+#j:=SignInt(jj)*j;  #Changed to line below Dec 2026
+j:=SignInt(jj)*Eps(n,AbsInt(jj))*AbsInt(j);
 x:=D!.deform(n,j);
   for k in x do
   kk:=AbsInt(k);
