@@ -1,10 +1,32 @@
 #!/bin/sh
 
-# Check if gac exists
-GAC_PATH=$(command -v gac)
-if [ -z "$GAC_PATH" ]; then
-    echo "Error: gac compiler not found in PATH." >&2
-    exit 1
+GAPROOT=""
+
+# Parse arguments (specifically --with-gaproot=PATH used by GAP CI)
+for option in "$@"; do
+    case "$option" in
+        --with-gaproot=*)
+            GAPROOT="${option#--with-gaproot=}"
+            ;;
+    esac
+done
+
+# Locate gac using GAPROOT if provided, otherwise check PATH
+if [ -n "$GAPROOT" ]; then
+    if [ -x "$GAPROOT/gac" ]; then
+        GAC_PATH="$GAPROOT/gac"
+    elif [ -x "$GAPROOT/bin/gac.sh" ]; then
+        GAC_PATH="$GAPROOT/bin/gac.sh"
+    else
+        echo "Error: gac compiler not found in GAPROOT ($GAPROOT)." >&2
+        exit 1
+    fi
+else
+    GAC_PATH=$(command -v gac)
+    if [ -z "$GAC_PATH" ]; then
+        echo "Error: gac compiler not found in PATH. Try --with-gaproot=PATH." >&2
+        exit 1
+    fi
 fi
 
 echo "Found gac at $GAC_PATH"
