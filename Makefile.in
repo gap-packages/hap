@@ -1,13 +1,14 @@
-CC = @GAC@
-CFLAGS = -d
-SRCS = src/anick.c 
+GAC = @GAC@
+GAC_CFLAGS = $(addprefix -p ,$(CFLAGS))
+GAC_LDFLAGS = $(addprefix -L ,$(LDFLAGS))
+
+SRCS = src/anick.c
 TARGETS = $(SRCS:.c=.so)
 
 all: $(TARGETS)
 
 %.so: %.c
-	$(CC) $(CFLAGS) -o $@ $<
+	$(GAC) -d $(GAC_CFLAGS) $(GAC_LDFLAGS) -o $@ $<
 
 clean:
 	rm -f $(TARGETS)
-
