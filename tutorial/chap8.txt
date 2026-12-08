@@ -2,7 +2,64 @@
   [1X8 [33X[0;0YCohomology rings and Steenrod operations for groups[133X[101X
   
   
-  [1X8.1 [33X[0;0YMod-[22Xp[122X[101X[1X cohomology rings of finite groups[133X[101X
+  [1X8.1 [33X[0;0YMod-[22Xp[122X[101X[1X resolutions for finite [22Xp[122X[101X[1X-groups[133X[101X
+  
+  [33X[0;0YAny  [22XZG[122X-resolution  [22XR[122X  can be converted to an [22XF_pG[122X-resolution [22XS[122X with [22XF_p[122X the
+  field  of [22Xp[122X elements by using the command [10XS := R mod p[110X. For a finite [22Xp[122X-group
+  [22XG[122X   one   can   compute   a   minimal   [22XF_pG[122X-resolution  using  the  command
+  [10XResolutionPrimePowerGroup(G,n)[110X.  The  default  computation uses GAP's linear
+  algebra  routines which are fine for small groups in low degrees. The option
+  [10X  engine  :=  "groebner"  [110X calls the much faster Groebner basis C library of
+  David  Green and Simon King [GK22]. For difficult groups it is better to use
+  the full C implementation directly via its SageMath interface [GK18].[133X
+  
+  [33X[0;0YThe following example computes resolutions for [22XG=SmallGroup(64,138)[122X and uses
+  them to repeatedly calculate the first few degrees of the algebra.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XG:=SmallGroup(64,138);;[127X[104X
+    [4X[25Xgap>[125X [27XGG:=Image(IsomorphismPermGroup(G));;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XR1:=ResolutionFiniteGroup(GG,15) mod 2;[127X[104X
+    [4X[28XResolution of length 15 in characteristic 2 for Group([128X[104X
+    [4X[28X[ (3,7), (3,7)(5,8), (1,2)(3,5)(4,6)(7,8), (1,3)(2,5)(4,7)(6,8), (1,4)(3,7), [128X[104X
+    [4X[28X  (1,4)(2,6)(3,7)(5,8) ]) . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XR2:=ResolutionAnick(G,15,2);[127X[104X
+    [4X[28XResolution of length 15 in characteristic 2 for <pc group of size 64 with [128X[104X
+    [4X[28X6 generators> . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XR3:=ResolutionPrimePowerGroup(G,15);[127X[104X
+    [4X[28XResolution of length 15 in characteristic 2 for <pc group of size 64 with [128X[104X
+    [4X[28X6 generators> . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XR4:=ResolutionPrimePowerGroup(G,15 : engine := "groebner"); #calls Green-King C code[127X[104X
+    [4X[28XResolution of length 15 in characteristic 2 for <pc group of size 64 with [128X[104X
+    [4X[28X6 generators> . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],R1!.dimension);[127X[104X
+    [4X[28X[ 1, 5, 11, 19, 30, 45, 64, 84, 106, 135, 182, 253, 342, 438, 537, 648 ][128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],R2!.dimension);[127X[104X
+    [4X[28X[ 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, [128X[104X
+    [4X[28X  11628, 15504 ][128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],R3!.dimension);[127X[104X
+    [4X[28X[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 142, 173, 208, 248, 292 ][128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],R4!.dimension);[127X[104X
+    [4X[28X[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 142, 173, 208, 248, 292 ][128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XA:=ModPCohomologyRing(R1);[127X[104X
+    [4X[28X<algebra of dimension 1212 over GF(2)>[128X[104X
+    [4X[25Xgap>[125X [27XA:=ModPCohomologyRing(R2);[127X[104X
+    [4X[28X<algebra of dimension 1212 over GF(2)>[128X[104X
+    [4X[25Xgap>[125X [27XA:=ModPCohomologyRing(R4);[127X[104X
+    [4X[28X<algebra of dimension 1504 over GF(2)>[128X[104X
+    [4X[25Xgap>[125X [27X1504 - Length(Filtered(Basis(A),x->A!.degree(x)=15));[127X[104X
+    [4X[28X1212[128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.2 [33X[0;0YMod-[22Xp[122X[101X[1X cohomology rings of finite groups[133X[101X
   
   [33X[0;0YFor  a  finite  group  [22XG[122X,  prime  [22Xp[122X  and  positive  integer [22Xdeg[122X the function
   [10XModPCohomologyRing(G,p,deg)[110X  computes a finite dimensional graded ring equal
@@ -16,8 +73,10 @@
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XG:=MathieuGroup(11);;          [127X[104X
     [4X[25Xgap>[125X [27Xp:=2;;deg:=14;;[127X[104X
-    [4X[25Xgap>[125X [27XA:=ModPCohomologyRing(G,p,deg);[127X[104X
+    [4X[25Xgap>[125X [27XA:=ModPCohomologyRing(G,p,deg); [127X[104X
     [4X[28X<algebra over GF(2), with 20 generators>[128X[104X
+    [4X[28X [128X[104X
+    [4X[25Xgap>[125X [27X#A:=ModPCohomologyRing(G,p,deg : engine := "groebner"); #alternative option[127X[104X
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27Xgns:=ModPRingGenerators(A);[127X[104X
     [4X[28X[ v.1, v.6, v.8+v.10, v.13 ][128X[104X
@@ -87,7 +146,7 @@
   [4X[32X[104X
   
   
-  [1X8.1-1 [33X[0;0YRing presentations (for the commutative [22Xp=2[122X[101X[1X case)[133X[101X
+  [1X8.2-1 [33X[0;0YRing presentations (for the commutative [22Xp=2[122X[101X[1X case)[133X[101X
   
   [33X[0;0YThe  cohomology  ring  [22XH^∗(G,  Z_p)[122X is graded commutative which, in the case
   [22Xp=2[122X,  implies strictly commutative. The following additional commands can be
@@ -115,7 +174,7 @@
   graded algebra [22XF[122X.[133X
   
   
-  [1X8.2 [33X[0;0YPoincare Series for Mod-[22Xp[122X[101X[1X cohomology[133X[101X
+  [1X8.3 [33X[0;0YPoincare Series for Mod-[22Xp[122X[101X[1X cohomology[133X[101X
   
   [33X[0;0YFor  a finite [22Xp[122X-group [22XG[122X the command [10XPoincarePolynomial(G)[110X returns a rational
   function  [22Xf(x)=p(x)/q(x)[122X  whose  series  expansion [22Xf(x) = ∑_i=0^∞ f_ix^i[122X has
@@ -212,7 +271,7 @@
   [4X[32X[104X
   
   
-  [1X8.3 [33X[0;0YFunctorial ring homomorphisms in Mod-[22Xp[122X[101X[1X cohomology[133X[101X
+  [1X8.4 [33X[0;0YFunctorial ring homomorphisms in Mod-[22Xp[122X[101X[1X cohomology[133X[101X
   
   [33X[0;0YThe following example constructs the ring homomorphism[133X
   
@@ -235,7 +294,7 @@
   [4X[32X[104X
   
   
-  [1X8.3-1 [33X[0;0YTesting homomorphism properties[133X[101X
+  [1X8.4-1 [33X[0;0YTesting homomorphism properties[133X[101X
   
   [33X[0;0YThe following commands are consistent with [22XF[122X being a ring homomorphism.[133X
   
@@ -252,7 +311,7 @@
   [4X[32X[104X
   
   
-  [1X8.3-2 [33X[0;0YTesting functorial properties[133X[101X
+  [1X8.4-2 [33X[0;0YTesting functorial properties[133X[101X
   
   [33X[0;0YThe  following  example  takes  two  "random" automorphisms [22Xf,g: K→ K[122X of the
   group  [22XK[122X of order [22X24[122X arising as the direct product [22XK=C_3× Q_8[122X and constructs
@@ -288,7 +347,7 @@
   [4X[32X[104X
   
   
-  [1X8.3-3 [33X[0;0YComputing with larger groups[133X[101X
+  [1X8.4-3 [33X[0;0YComputing with larger groups[133X[101X
   
   [33X[0;0YMod-[22Xp[122X  cohomology  rings  of  finite  groups are constructed as the rings of
   stable  elements  in  the  cohomology  of  a (non-functorially) chosen Sylow
@@ -341,7 +400,7 @@
   [4X[32X[104X
   
   
-  [1X8.4 [33X[0;0YSteenrod operations for finite [22X2[122X[101X[1X-groups[133X[101X
+  [1X8.5 [33X[0;0YSteenrod operations for finite [22X2[122X[101X[1X-groups[133X[101X
   
   [33X[0;0YThe  command  [10XCohomologicalData(G,n)[110X  prints  complete  information  for the
   cohomology  ring  [22XH^∗(G,  Z_2  )[122X  and  steenrod  operations  for a [22X2[122X-group [22XG[122X
@@ -423,7 +482,7 @@
   [4X[32X[104X
   
   
-  [1X8.4-1 [33X[0;0YStiefel-Whitney classes of a finite [22X2[122X[101X[1X-group[133X[101X
+  [1X8.5-1 [33X[0;0YStiefel-Whitney classes of a finite [22X2[122X[101X[1X-group[133X[101X
   
   [33X[0;0YA  finite group representation [22Xρ: G → GL_n( R)[122X gives rise to a vector bundle
   [22XE_ρ  = EG ×_G R^n → BG[122X which, in turn, gives rise to Stiefel-Whitney classes
@@ -519,7 +578,7 @@
   [4X[32X[104X
   
   
-  [1X8.5 [33X[0;0YSteenrod operations on the classifying space of a finite [22Xp[122X[101X[1X-group[133X[101X
+  [1X8.6 [33X[0;0YSteenrod operations on the classifying space of a finite [22Xp[122X[101X[1X-group[133X[101X
   
   [33X[0;0YThe  following  example  constructs  the  first  eight  degrees of the mod-[22X3[122X
   cohomology  ring  [22XH^∗(G,  Z_3)[122X  for the group [22XG[122X number 4 in [12XGAP[112X's library of
@@ -537,7 +596,7 @@
   [4X[32X[104X
   
   
-  [1X8.6 [33X[0;0YMod-[22Xp[122X[101X[1X cohomology rings of crystallographic groups[133X[101X
+  [1X8.7 [33X[0;0YMod-[22Xp[122X[101X[1X cohomology rings of crystallographic groups[133X[101X
   
   [33X[0;0YMod  [22Xp[122X  cohomology  ring  computations  can be attempted for any group [22XG[122X for
   which  we  can  compute sufficiently many terms of a free [22XZG[122X-resolution with
@@ -547,7 +606,7 @@
   attempted.[133X
   
   
-  [1X8.6-1 [33X[0;0YPoincare series for crystallographic groups[133X[101X
+  [1X8.7-1 [33X[0;0YPoincare series for crystallographic groups[133X[101X
   
   [33X[0;0YConsider  the  space  group  [22XG=SpaceGroupOnRightIT(3,226,'1')[122X. The following
   computation computes the infinite series[133X
@@ -613,7 +672,7 @@
   [4X[32X[104X
   
   
-  [1X8.6-2 [33X[0;0YMod [22X2[122X[101X[1X cohomology rings of [22X3[122X[101X[1X-dimensional crystallographic groups[133X[101X
+  [1X8.7-2 [33X[0;0YMod [22X2[122X[101X[1X cohomology rings of [22X3[122X[101X[1X-dimensional crystallographic groups[133X[101X
   
   [33X[0;0YComputations  in  the  [13Xintegral[113X  cohomology  of a crystallographic group are
   illustrated in Section [14X1.19[114X. The commands underlying that illustration could
