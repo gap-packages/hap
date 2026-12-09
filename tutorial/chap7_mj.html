@@ -288,6 +288,100 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 
 <p>This variation does not actually have linear growth because some stabilizers are dihedral of order <span class="SimpleMath">\(10\)</span> and the default <code class="code">ResolutionGenericGroup</code> does not achieve a periodic resolution even though this dihedral group admits a periodic resolution.</p>
 
+<p>Resolution algorithms depend on chosen generating sets for groups and the order in which a group lists its elements. Consequently, the boundaries and homotopies obtained by one algorithm applied to isomorphic copies of a group can differ. This is illustrated in the following commands which compute the size of boundaries in each degree (i.e. the number of degree <span class="SimpleMath">\(n-1\)</span> generator translates in the boundary of a degree <span class="SimpleMath">\(n\)</span> generator summed over all degree <span class="SimpleMath">\(n\)</span> generators). On a computationally difficult example user experimentation can ensure that unnecessarily large resolutions with large boundaries and homotopies are avoided.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(MathieuGroup(23),2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(P,5);;Size(R);</span>
+[ 6, 52, 82, 652, 3707 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(MathieuGroup(23),2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(P,5);;Size(R);</span>
+[ 6, 42, 137, 398, 2064 ]
+
+</pre></div>
+
+<p>For the resolution algorithm <code class="code">ResolutionFiniteGroup()</code> there are a number of options and features which we now list.</p>
+
+
+<ul>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n)</code> with <span class="SimpleMath">\(G\)</span> a finite group and <span class="SimpleMath">\(n\ge 0\)</span> is a default call for building a free <span class="SimpleMath">\(\mathbb ZG\)</span>-resolution of <span class="SimpleMath">\(\mathbb Z\)</span> up to degree <span class="SimpleMath">\(n\)</span>. The function is meant for small groups, currently hard wired in the code at <span class="SimpleMath">\(|G|\lt 5096\)</span>, and uses the multiplication table. For larger groups no multiplication table is constructed and the function is much slower. The default call chooses generators. It takes <code class="code">MinimalGeneratingSet(G)</code> if <span class="SimpleMath">\(G\)</span> is solvable and <code class="code">SmallGeneratingSet(G)</code> otherwise.</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(gens,n)</code> with <span class="SimpleMath">\(gens\)</span> a generating set for a finite group <span class="SimpleMath">\(G\)</span> and <span class="SimpleMath">\(n\ge 0\)</span> is also a default call for building a free <span class="SimpleMath">\(\mathbb ZG\)</span>-resolution of <span class="SimpleMath">\(\mathbb Z\)</span> up to degree <span class="SimpleMath">\(n\)</span>. The supplied generating set is used instead of default choices. Typically one chooses <span class="SimpleMath">\(gens\)</span> to be a minimal or small generating set for <span class="SimpleMath">\(G\)</span>. In the subsequent description we use <span class="SimpleMath">\(G\)</span> to refer to either a finite group or a generating set for a finite group.</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n,true)</code> applies Tietze reduction to the boundaries. (This seems not to be useful in general but has been preserved as an option for legacy reasons.)</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n,false,p)</code> builds a resolution over GF(p). "false" can be switched to "true".</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n,false,p,true)</code> saves memory by freeing cached contractions. The contracting homotopy is still available, just recomputed when needed, so it's slower. The first "false" can be switched to "true" and <span class="SimpleMath">\(p\)</span> can be <span class="SimpleMath">\(0\)</span> or a prime.</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n,false,p,"extendible")</code> provides a function <code class="code">R!.extend</code> which, when run, extends the resolution by one degree. The first "false" can be switched to "true" and <span class="SimpleMath">\(p\)</span> can be <span class="SimpleMath">\(0\)</span> or a prime.</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n : strategy := "fifo")</code> applies a first-in-first-out strategy to choosing where to 'place' a new generator in the resolution.</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n : strategy := "newest")</code> applies a most-recently-found strategy to choosing where to 'place' a new generator in the resolution.</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n : strategy := "best")</code> builds two resolutions, one using strategy "fifo" and one using strategy "newest". It compares total rank, then number of boundary terms, and abandons the newest run if it takes more than twice as long as the fifo run. It returns the smaller of the two resolutions, or the 'fifo' resolution if the 'newest' run was abandoned. The strategy "best" is the default strategy used when no strategy is supplied by the user. [In essence a strategy chooses the order in which equally cheap collapses are made: first in, first out, or in favour of translates of the most recently added generator. The collapses determine where each new generator is placed and what its boundary is, as well as the contracting homotopy. Neither strategy is better for every group.]</p>
+
+</li>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n : wordOrder := false)</code>. By default the elements are ordered by word length in the generators, which usually, but not always, gives a smaller resolution; "wordOrder := false" uses the order of <code class="code">Elements(G)</code> instead.</p>
+
+</li>
+</ul>
+<p>The following illustrates some of this list.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=AlternatingGroup(5);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(G,20 : strategy := "newest");</span>
+Resolution of length 20 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5) 
+ ]) . 
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..20],R!.dimension);</span>
+[ 1, 2, 4, 6, 7, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20, 23, 26, 26, 24, 24, 
+  25 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(64,138);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(MinimalGeneratingSet(G),20,false,2 : strategy := "newest");</span>
+Resolution of length 20 in characteristic 2 for &lt;pc group of size 64 with 
+3 generators&gt; . 
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..20],R!.dimension);</span>
+[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 144, 179, 223, 274, 322, 369, 
+  421, 482, 550, 626 ]
+
+</pre></div>
+
+<p>Finally, we mention that even for finite <span class="SimpleMath">\(p\)</span>-groups, where the Anick resolution performs well, it tends to produce a larger resolution than <code class="code">ResolutionFiniteGroup(G,n)</code>. The following illustrates this.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(MinimalGeneratingSet(G),17 : strategy:="newest");</span>
+Resolution of length 17 in characteristic 0 for &lt;pc group of size 64 with 
+3 generators&gt; . 
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..17],R!.dimension);</span>
+[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 147, 183, 220, 261, 308, 361, 418 
+ ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionAnick(HAPBestPcgs(G),17);</span>
+Resolution of length 17 in characteristic 0 for &lt;pc group of size 64 with 
+6 generators&gt; . 
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..17],R!.dimension);</span>
+[ 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, 
+  11628, 15504, 20349, 26334 ]
+
+</pre></div>
+
 <p><a id="X7C3D2D3C7A754F76" name="X7C3D2D3C7A754F76"></a></p>
 
 <h5>7.1-3 <span class="Heading">Homology computation via Sylow subgroups</span></h5>
@@ -320,19 +414,6 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 </pre></div>
 
 <p>The command <code class="code">GroupHomology(G,n)</code> is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <span class="SimpleMath">\(G\)</span> you would almost certainly be better off using the more basic functions directly and making choices yourself!</p>
-
-<p>For instance, resolution algorithms depend on chosen generating sets for groups and the order in which a group lists its elements. Consequently, the boundaries and homotopies obtained by one algorithm applied to isomorphic copies of a group can differ. This is illustrated in the following commands which compute the size of boundaries in each degree (i.e. the number of degree <span class="SimpleMath">\(n-1\)</span> generator translates in the boundary of a degree <span class="SimpleMath">\(n\)</span> generator summed over all degree <span class="SimpleMath">\(n\)</span> generators). On a computationally difficult example user experimentation can ensure that unnecessarily large resolutions with large boundaries and homotopies are avoided.</p>
-
-
-<div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(MathieuGroup(23),2);;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(P,5);;Size(R);</span>
-[ 8, 46, 114, 310, 1169 ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(MathieuGroup(23),2);;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(P,5);;Size(R);</span>
-[ 8, 58, 155, 445, 1900 ]
-
-</pre></div>
 
 <p><a id="X842E93467AD09EC1" name="X842E93467AD09EC1"></a></p>
 
