@@ -29,9 +29,13 @@ jobs:
       - uses: gap-actions/setup-gap@v3
         with:
           gap-version: 'devel'
+      - run: |
+          cd $GAPROOT/pkg
+          ../bin/BuildPackages.sh --strict nq
       - uses: gap-actions/build-pkg-docs@v2
         with:
           use-latex: true
+          warnings-as-errors: 'false'  # see <https://github.com/gap-packages/hap/issues/133>
       - uses: gap-actions/release-pkg@v1
         with:
           dry-run: ${{ inputs.dry-run }}
