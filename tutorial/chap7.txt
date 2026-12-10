@@ -255,21 +255,19 @@
         to  refer  to  either  a finite group or a generating set for a finite
         group.[133X
   
-  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n,true)[110X  applies  Tietze  reduction  to the
-        boundaries.  (This  seems  not  to  be  useful in general but has been
-        preserved as an option for legacy reasons.)[133X
+  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n   :   tietze   :=  true)[110X  applies  Tietze
+        reduction  to  the  boundaries.  (This  seems  not to be too useful in
+        general but has been preserved as an option for legacy reasons.)[133X
   
-  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n,false,p)[110X  builds a resolution over GF(p).
-        "false" can be switched to "true".[133X
+  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n  : modulus := p)[110X builds a resolution over
+        GF(p).[133X
   
-  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n,false,p,true)[110X  saves  memory  by  freeing
-        cached contractions. The contracting homotopy is still available, just
-        recomputed  when  needed,  so  it's  slower.  The first "false" can be
-        switched to "true" and [22Xp[122X can be [22X0[122X or a prime.[133X
+  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n  :  saveMemory  :=  true)[110X saves memory by
+        freeing   cached  contractions.  The  contracting  homotopy  is  still
+        available, just recomputed when needed, so it's slower.[133X
   
-  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n,false,p,"extendible")[110X provides a function
-        [10XR!.extend[110X  which,  when run, extends the resolution by one degree. The
-        first "false" can be switched to "true" and [22Xp[122X can be [22X0[122X or a prime.[133X
+  [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n : extendible := true)[110X provides a function
+        [10XR!.extend[110X which, when run, extends the resolution by one degree.[133X
   
   [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n   :   strategy   :=   "fifo")[110X  applies  a
         first-in-first-out  strategy  to  choosing  where  to  'place'  a  new
@@ -310,9 +308,9 @@
     [4X[28X  25 ][128X[104X
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XG:=SmallGroup(64,138);; [127X[104X
-    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(MinimalGeneratingSet(G),20,false,2 : strategy := "newest");[127X[104X
+    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(MinimalGeneratingSet(G),20 : modulus := 2 , strategy := "newest");[127X[104X
     [4X[28XResolution of length 20 in characteristic 2 for <pc group of size 64 with [128X[104X
-    [4X[28X3 generators> . [128X[104X
+    [4X[28X3 generators> .[128X[104X
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XList([0..20],R!.dimension);[127X[104X
     [4X[28X[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 144, 179, 223, 274, 322, 369, [128X[104X
