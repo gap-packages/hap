@@ -241,9 +241,10 @@
   [30X    [33X[0;6Y[10XR:=ResolutionFiniteGroup(G,n)[110X  with  [22XG[122X  a  finite  group and [22Xn≥ 0[122X is a
         default  call  for  building a free [22XZG[122X-resolution of [22XZ[122X up to degree [22Xn[122X.
         The  function  is  meant for small groups, currently hard wired in the
-        code  at  [22X|G|lt  5096[122X,  and  uses the multiplication table. For larger
-        groups no multiplication table is constructed and the function is much
-        slower.    The    default    call   chooses   generators.   It   takes
+        code  at [22X|G|lt 5096[122X, and uses the multiplication table. (One number in
+        the  source code would need to be altered to change this hard wiring.)
+        For  larger  groups  no  multiplication  table  is constructed and the
+        function is much slower. The default call chooses generators. It takes
         [10XMinimalGeneratingSet(G)[110X  if  [22XG[122X  is  solvable and [10XSmallGeneratingSet(G)[110X
         otherwise.[133X
   
@@ -828,14 +829,17 @@
     [4X[28X[128X[104X
   [4X[32X[104X
   
-  [33X[0;0YFor  [22Xν[122X  the  virtual  cohomological  dimension  of  [22XG=SL_n(  Z)[122X  there is an
-  isomorphism[133X
+  [33X[0;0YFor  [22Xν = n(n-1)/2[122X the virtual cohomological dimension of [22XG=SL_n( Z)[122X there is
+  an isomorphism[133X
   
-  [33X[0;0Y[22XH^ν-k(SL_n( Z), Z) ≅ H_k(SL_n( Z),St_n ⊗_ Z Z)[122X[133X
+  [33X[0;0Y[22XH^ν-k(SL_n( Z),D) ≅ H_k(SL_n( Z),St_n ⊗_ Z D)[122X[133X
   
-  [33X[0;0Ywhere  [22XSt_n=St_n(  Q)[122X  is  the  Steinberg  module  for  [22XG[122X.  This  means that
-  computations  on the cohomology of [22XG[122X can be performed using a resolution [22XV_∗[122X
-  of the [22XZG[122X-module [22XSt_n[122X.[133X
+  [33X[0;0Ywhere  [22XSt_n=St_n(  Q)  =  tildeH_n-2(mathcal  T_n(  Q);  Z)[122X  is the integral
+  Steinberg  module of the rational Tits buildng for [22XG[122X and where [22XD= Q[122X or, more
+  generally,  [22XD=Z[S^-1][122X  is  the  ring  of  integers localized at the set [22XS[122X of
+  primes  dividing  the order of some finite subgroup of [22XSL_n( Z)[122X . This means
+  that  computations  on  the  cohomology of [22XG[122X over [22XD[122X can be performed using a
+  projective [22XDG[122X-resolution [22XV_∗[122X of the [22XDG[122X-module [22XSt_n ⊗_ Z D[122X.[133X
   
   [33X[0;0YRecall that in general a group [22XG[122X is said to be a duality group, of dimension
   [22Xn≥  0[122X, with respect to a right [22XG[122X-module [22XS[122X if there is an element [22Xe∈ H_n(G,S)[122X
@@ -844,14 +848,16 @@
   module  [22XS[122X  if [22XZ[122X admits a finite length projective [22XZG[122X- resolution [22XR_∗[122X and two
   sufficient  conditions  hold:  (a) [22XH^k(G, ZG)=0[122X for [22Xkne n[122X; (b) [22XH^n(G, ZG)[122X is
   torsion  free.  Then [22XS≅ H^n(G, ZG)[122X as [22XG[122X-modules. A resolution for [22XS[122X is given
-  by [22XV_∗ =Hom_ ZG(R_∗, ZG)[122X.[133X
+  by  [22XV_∗  =Hom_  ZG(R_∗,  ZG)[122X.  These  statements extend to [22XG=SL_n( Z)[122X with [22XZ[122X
+  replaced by [22XD= Z[S^-1][122X from the preceeding paragraph [Bie81].[133X
   
-  [33X[0;0YIf  one  is  interested  in computing only the rational cohomology of finite
-  index  subgoups  of  [22XSL_n(  Z)[122X  then  it  suffices to use the non free chain
-  complex  [22XV_∗  =  Hom^c_  Z(C_∗(K),  Z)[122X where [22XK[122X is a well-rounded retract and
-  [22XC_∗(K)[122X  its  cellular  chain complex and [22XHom^c_ Z(C_n(K), Z)[122X is the group of
-  those  [22XZ[122X-linear homomorphisms [22XC_n(K) → Z[122X having finite support (i.e. trivial
-  on all but finitely many basis elements).[133X
+  [33X[0;0YIf  one  is  interested  in computing cohomology of finite index subgoups of
+  [22XSL_n( Z)[122X with coefficients in [22XD= Q[122X or [22XD= Z[S^-1][122X then it suffices to use the
+  non  free chain complex [22XV_∗ = Hom_DG(C_∗(K),DG) ≅ Hom^c_ Z(C_∗(K), Z) ⊗_ Z D[122X
+  where  [22XK[122X is a well-rounded retract and [22XC_∗(K)[122X its cellular chain complex and
+  [22XHom^c_  Z(C_n(K), Z)[122X is the group of those [22XZ[122X-linear homomorphisms [22XC_n(K) → Z[122X
+  having  finite  support  (i.e.  trivial  on  all  but  finitely  many  basis
+  elements).[133X
   
   [33X[0;0YFor  [22XG=SL_4( Z)[122X we have [22Xν=6[122X. The following commands construct a non free [22XV_∗[122X
   and compute [22XH_k(V_∗ ⊗_ ZG Q)[122X.[133X
