@@ -319,25 +319,40 @@
   [4X[32X[104X
   
   [33X[0;0YFinally,  we  mention  that  even  for  finite  [22Xp[122X-groups,  where  the  Anick
-  resolution  performs  well,  it  tends  to  produce a larger resolution than
-  [10XResolutionFiniteGroup(G,n)[110X. The following illustrates this.[133X
+  resolution  performs  well,  it  tends  to  produce  a  resolution with more
+  generators    than   [10XResolutionFiniteGroup(G,n)[110X.   The   following   example
+  illustrates this.[133X
+  
+  [33X[0;0YThe examples uses the function [10XGeneratorsForResolutionFiniteGroup(G, k, deg)[110X
+  to  try  to produce a 'good' generating set. It tries the default generators
+  and  k  random  generating  sets  of  the  same  size,  each with "fifo" and
+  "newest", up to the given degree. A trial is abandoned if it takes more than
+  three  times as long as the fastest trial so far, with a minimum of 1 s. The
+  default's  trials  and  the  three  best  other trials are built two degrees
+  further.  Each  of these runs has a time limit too. The smallest total rank,
+  then  the  fewest  boundary  terms,  at degree+2 wins, and a tie goes to the
+  default  generators.  If  every  look-ahead run is abandoned, it returns the
+  default generators with strategy "best" and r.found = false. Options such as
+  modulus  are  passed  on  to  the  trials.  To  repeat  a search, start with
+  [10XReset(GlobalMersenneTwister, s)[110X.[133X
   
   [4X[32X  Example  [32X[104X
-    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(MinimalGeneratingSet(G),17 : strategy:="newest");[127X[104X
-    [4X[28XResolution of length 17 in characteristic 0 for <pc group of size 64 with [128X[104X
-    [4X[28X3 generators> . [128X[104X
+    [4X[25Xgap>[125X [27XG:=SmallGroup(128,1000);;[127X[104X
+    [4X[25Xgap>[125X [27XGG:=Image(IsomorphismPermGroup(G));;[127X[104X
     [4X[28X[128X[104X
-    [4X[25Xgap>[125X [27XList([0..17],R!.dimension);[127X[104X
-    [4X[28X[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 147, 183, 220, 261, 308, 361, 418 [128X[104X
-    [4X[28X ][128X[104X
+    [4X[25Xgap>[125X [27Xr:=GeneratorsForResolutionFiniteGroup(GG,20,6);;[127X[104X
+    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(r.generators,15 : strategy:=r.strategy);[127X[104X
+    [4X[28XResolution of length 15 in characteristic [128X[104X
+    [4X[28X0 for <permutation group of size 128 with 7 generators> .[128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],R!.dimension);[127X[104X
+    [4X[28X[ 1, 4, 11, 24, 46, 80, 130, 200, 295, 420, 581, 784, 1036, 1345, 1717, 2160 ][128X[104X
+    [4X[25Xgap>[125X [27XR:=ResolutionAnick(HAPBestPcgs(GG),15);[127X[104X
     [4X[28X[128X[104X
-    [4X[25Xgap>[125X [27XR:=ResolutionAnick(HAPBestPcgs(G),17);[127X[104X
-    [4X[28XResolution of length 17 in characteristic 0 for <pc group of size 64 with [128X[104X
-    [4X[28X6 generators> . [128X[104X
-    [4X[28X[128X[104X
-    [4X[25Xgap>[125X [27XList([0..17],R!.dimension);[127X[104X
-    [4X[28X[ 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, [128X[104X
-    [4X[28X  11628, 15504, 20349, 26334 ][128X[104X
+    [4X[28XResolution of length 15 in characteristic [128X[104X
+    [4X[28X0 for <permutation group of size 128 with 7 generators> . [128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],R!.dimension);[127X[104X
+    [4X[28X[ 1, 7, 28, 84, 210, 462, 924, 1716, 3003, 5005, 8008, 12376, 18564, 27132, [128X[104X
+    [4X[28X  38760, 54264 ][128X[104X
     [4X[28X[128X[104X
   [4X[32X[104X
   
