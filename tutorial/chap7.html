@@ -418,28 +418,22 @@ Resolution of length 30 in characteristic
 
 </pre></div>
 
-<p>The command <code class="code">GroupHomology(G,n)</code> is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <span class="SimpleMath">G</span> you would almost certainly be better off using the more basic functions directly and making choices yourself! The following illustrates user-guided choices to the computation of the <span class="SimpleMath">2</span>-part <span class="SimpleMath">H_n(M_23, Z)_(2)</span>.</p>
+<p>The command <code class="code">GroupHomology(G,n)</code> is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <span class="SimpleMath">G</span> you would almost certainly be better off using the more basic functions directly and making choices yourself! The following illustrates user-guided choices to the computation of the <span class="SimpleMath">2</span>-part <span class="SimpleMath">H_7(M_23, Z)_(2) = Z_16</span> of the integral homology and the computation of the mod-<span class="SimpleMath">2</span> homology <span class="SimpleMath">H_10(M_23, Z_2)= Z_2</span>.</p>
 
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=MathieuGroup(23);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(G,2);;</span>
+
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r:=GeneratorsForResolutionFiniteGroup(P,40,7);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(r.generators, 8 : strategy:=r.strategy);</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=1;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
-[  ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=2;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
-[  ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=3;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
-[  ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=4;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
-[  ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=5;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
-[  ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=6;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
-[ 2 ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=7;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
 [ 16 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r:=GeneratorsForResolutionFiniteGroup(P,40,7 : modulus:=2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(r.generators, 11 : strategy:=r.strategy,modulus:=2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=10;;PrimePartDerivedFunctor(G,R,F,n);</span>
+[ 2 ]
 
 </pre></div>
 
