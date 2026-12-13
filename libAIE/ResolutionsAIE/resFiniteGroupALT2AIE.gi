@@ -94,7 +94,8 @@ SignInt := SignInt_HAP;
 if IsGroup(arg[1]) then
     ##  December 2026: a small generating set, as the word-length order and
     ##  degree 1 work much better with few generators.
-    if IsSolvableGroup(arg[1]) then
+    #if IsSolvableGroup(arg[1]) then
+    if IsPolycyclicGroup(arg[1]) then
         Gens := MinimalGeneratingSet(arg[1]);
     else
         Gens := SmallGeneratingSet(arg[1]);
@@ -723,7 +724,8 @@ local gens, d, Trial, cands, fastest, count, tries, s, r, i, Best, finals,
                    found := true);
     fi;
 
-    if IsSolvableGroup(G) then
+    #if IsSolvableGroup(G) then
+    if IsPolycyclicGroup(G) then
         gens := MinimalGeneratingSet(G);
     else
         gens := SmallGeneratingSet(G);

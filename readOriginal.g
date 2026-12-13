@@ -582,8 +582,9 @@ ReadPackageHap("lib/hap_afterthought.gd");
 
 ##AIE FUNCTIONS######################################################
 InstallGlobalFunction(ResolutionAnick,
-function(G,n);
-return ResolutionNormalSeries(UpperCentralSeries(G),n);
+function(arg);
+if Order(arg[1])<24 then return ResolutionFiniteGroup(arg[1],arg[2]); fi;
+return ResolutionNormalSeries(UpperCentralSeries(arg[1]),arg[2]);
 end);
 
 InstallGlobalFunction(ResolutionFiniteGroup,

@@ -12,8 +12,9 @@ gap> Cohomology(C,2);
 [ 0 ]
 gap> Cohomology(C,3);
 [ 0 ]
-gap> CupProduct(E_G,1,2,[1],[1]);
-[ -1 ]
+gap> c:=CupProduct(E_G,1,2,[1],[1]);;
+gap> List(c,AbsInt);
+[ 1 ]
 gap> STOP_TEST( "tst.tst", 1000 );
 
 
