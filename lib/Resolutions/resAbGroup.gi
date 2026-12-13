@@ -6,7 +6,9 @@ function(arg)
 local  
 	ResolutionFreeAbelianGroup,
 	ResolutionAbelianInvariants,
-	ResolutionAbGroup;
+	ResolutionAbGroup,
+        ResolutionFiniteGroup;
+ResolutionFiniteGroup:=ResolutionFiniteGroup_alt;   #Dec 2026
 
 #####################################################################
 #####################################################################

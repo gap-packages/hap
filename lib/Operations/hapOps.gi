@@ -1,3 +1,54 @@
+
+###########################################################
+###########################################################
+InstallGlobalFunction(DuplicateComponentObject,
+function( R )
+    local recCopy, name;
+    recCopy := rec();
+    for name in NamesOfComponents( R ) do
+        if name in [ "elts", "properties" ] then
+            recCopy.(name) := StructuralCopy( R!.(name) );
+        else
+            recCopy.(name) := R!.(name);
+        fi;
+    od;
+    return Objectify( TypeObj( R ), recCopy );
+end);
+###########################################################
+###########################################################
+
+
+
+##########################################################
+##########################################################
+InstallOtherMethod(MOD,
+"for a resolution over Z",
+[IsHapResolution,IsInt],
+function(R,p)
+local S, pos;
+
+if EvaluateProperty(R,"characteristic")<>0 then
+Print("The resolution must have characteristic 0.\n"); return fail;
+fi;
+
+if not (IsPrime(p) and p>0) then
+Print("The modulus is not a positive prime.\n"); return fail;
+fi;
+
+S:=DuplicateComponentObject(R);
+pos:=PositionProperty(S!.properties, x->x[1]="characteristic");
+S!.properties[pos][2]:=p;
+
+
+return S;
+
+end);
+##########################################################
+##########################################################
+
+
+
+
 ##########################################################
 ##########################################################
 InstallOtherMethod(\^,

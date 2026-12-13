@@ -1,6 +1,7 @@
 #(C) Graham Ellis, 2005-2006.
 
 DeclareGlobalFunction("EvaluateProperty");
+DeclareGlobalFunction("DuplicateComponentObject");
 ReadPackage("HAP","lib/Objectifications/types.gd");
 ReadPackage("HAP","lib/PureComplexes/complexTypes.gd");
 ReadPackage("HAP","lib/GOuterGroups/goutergroup.gd");
@@ -127,6 +128,7 @@ DeclareOperation("Resolution",[IsGroup,IsInt]);
 DeclareGlobalFunction("ResolutionFiniteGroup");
 DeclareGlobalFunction("ResolutionFiniteGroup_alt");
 DeclareGlobalFunction("ResolutionFiniteGroup_alt2");
+DeclareGlobalFunction("GeneratorsForResolutionFiniteGroup");
 DeclareGlobalFunction("ResolutionSmallGroup");
 DeclareSynonym("ResolutionSmallFpGroup",ResolutionSmallGroup);
 DeclareGlobalFunction("PresentationOfResolution");

@@ -45,11 +45,26 @@
 ##  Optional:  ResolutionFiniteGroup_alt(G, n : strategy := "fifo")   (or "newest")
 ##  for a single run with one tie-break rule.
 ##
+##  Options as alternatives to the positional arguments (December 2026):
+##     : tietze := true        as  ResolutionFiniteGroup(G, n, true)
+##     : modulus := p          as  ResolutionFiniteGroup(G, n, false, p)
+##     : extendible := true    as  ResolutionFiniteGroup(G, n, false, 0, "extendible")
+##     : saveSpace := true     as  ResolutionFiniteGroup(G, n, false, 0, true)
+##  An option overrides the corresponding positional argument, and
+##  extendible and saveSpace may be used together.
+##
 ##  In the top degree the cached contractions are discarded after use
 ##  (unless "extendible"); as in the original, R!.homotopy is then not
 ##  available in degree n-1.
 ##
 #############################################################################
+##  Degree-1 change for resFiniteGroupALT2AIE.gi (December 2026).
+##  In degree 1, try the generators given (or GeneratorsOfGroup(G)) first,
+##  in place of the first elements in element order.  With a minimal
+##  generating set, R_1 then has the minimal rank. 
+############################################################################
+##  Word-length order of the elements for resFiniteGroupALT2AIE.gi introduced
+##  (December 2026).
 
 InstallGlobalFunction(ResolutionFiniteGroup,
 function(arg)
@@ -64,7 +79,9 @@ local
     MaxComplex, PseudoBoundary, ContractionMatrix, ComputedContractions,
     ContractionLength, Spheres,
     Dimension, Boundary, ChangeSign, Contraction, Homotopy, Differential,
-    InitComputedContractions, NextResTerm, ExtendRes,
+    InitComputedContractions, NextResTerm, ExtendRes, GensIdx,
+    S, seen, layer, next, x, g, s,
+    Elts0, Pi, PiInv, BCache, TranslateVF,
     strategy, newest, R1, R2, Score, t, deadline, aborted,
     AbsInt, SignInt;
 
@@ -75,7 +92,13 @@ SignInt := SignInt_HAP;
 ##  Arguments
 #############################################################################
 if IsGroup(arg[1]) then
-    Gens := GeneratorsOfGroup(arg[1]);
+    ##  December 2026: a small generating set, as the word-length order and
+    ##  degree 1 work much better with few generators.
+    if IsSolvableGroup(arg[1]) then
+        Gens := MinimalGeneratingSet(arg[1]);
+    else
+        Gens := SmallGeneratingSet(arg[1]);
+    fi;
     if Length(Gens) = 0 then Gens := [Identity(arg[1])]; fi;
 else
     Gens := arg[1];
@@ -91,6 +114,33 @@ saveSpace := false; Extendible := false;
 if Length(arg) > 4 then
     if arg[5] = "extendible" then Extendible := true;
     else saveSpace := arg[5]; fi;
+fi;
+
+##  December 2026: options as alternatives to the positional arguments;
+##  an option overrides the corresponding positional argument.
+if ValueOption("tietze") <> fail then
+    tietze := ValueOption("tietze");
+    if not tietze in [true, false] then
+        Error("the option tietze must be true or false");
+    fi;
+fi;
+if ValueOption("modulus") <> fail then
+    Charact := ValueOption("modulus");
+    if not (Charact = 0 or IsPosInt(Charact) and IsPrimeInt(Charact)) then
+        Error("the option modulus must be 0 or a prime");
+    fi;
+fi;
+if ValueOption("extendible") <> fail then
+    Extendible := ValueOption("extendible");
+    if not Extendible in [true, false] then
+        Error("the option extendible must be true or false");
+    fi;
+fi;
+if ValueOption("saveSpace") <> fail then
+    saveSpace := ValueOption("saveSpace");
+    if not saveSpace in [true, false] then
+        Error("the option saveSpace must be true or false");
+    fi;
 fi;
 
 G := GroupWithGenerators(Gens);
@@ -161,6 +211,39 @@ if Elts[1] <> Identity(G) then
     Elts[1] := Identity(G);
 fi;
 RemoveSet(Gens, Identity(G));
+Elts0 := Elts;   # the order presented to the user: R!.elts = Elts0
+Pi := fail;      # Pi[k] = position in Elts0 of the k-th element used inside
+##  December 2026: order the elements by word length in Gens and their
+##  inverses (breadth-first search from the identity; elements at the same
+##  distance in GAP's order).  The collapses depend on the order of the
+##  elements, and this order usually gives much smaller resolutions
+##  than Elements(G), though not always.  Use
+##      ResolutionFiniteGroup(G, n : wordOrder := false)
+##  to keep the order of Elements(G).
+if ValueOption("wordOrder") <> false and Length(Gens) > 0 then
+    S := Set(Concatenation(Gens, List(Gens, Inverse)));
+    seen := NewDictionary(Elts[1], false, G);
+    AddDictionary(seen, Elts[1]);
+    layer := [Elts[1]];
+    Elts := [Elts[1]];
+    while Length(layer) > 0 do
+        next := [];
+        for g in layer do
+            for s in S do
+                x := g * s;
+                if not KnowsDictionary(seen, x) then
+                    AddDictionary(seen, x);
+                    Add(next, x);
+                fi;
+            od;
+        od;
+        Sort(next);
+        Append(Elts, next);
+        layer := next;
+    od;
+    Pi := [];
+fi;
+
 
 ElementIndex := NewDictionary(Elts[1], true, G);
 for i in [1..N] do AddDictionary(ElementIndex, Elts[i], i); od;
@@ -175,6 +258,38 @@ else
     end;
 fi;
 InvIdx := List([1..N], g -> LookupDictionary(ElementIndex, Inverse(Elts[g])));
+
+##  December 2026: the resolution is built with the elements in word-length
+##  order, but presented with R!.elts = Elts0 (as Elements(G), so sorted
+##  where Elements(G) is).  Boundaries, homotopy and vectorField are
+##  translated between the two numberings.
+if Pi <> fail then
+    PiInv := List(Elts0, x -> LookupDictionary(ElementIndex, x));
+    Pi := [];
+    for i in [1..N] do Pi[PiInv[i]] := i; od;
+fi;
+BCache := [];
+TranslateVF := function()
+local V, i, a, g, m, row, new;
+    V := [];
+    for i in [1..Length(ContractionMatrix)] do
+        V[i] := [];
+        for a in [1..Length(ContractionMatrix[i])] do
+            row := ContractionMatrix[i][a];
+            new := [];
+            for g in [1..Length(row)] do
+                if IsBound(row[g]) then
+                    m := row[g];
+                    if IsList(m) then new[Pi[g]] := [m[1], Pi[m[2]]];
+                    else new[Pi[g]] := m; fi;
+                fi;
+            od;
+            V[i][a] := new;
+        od;
+    od;
+    return V;
+end;
+GensIdx := List(Gens, x -> LookupDictionary(ElementIndex, x));
 
 if Charact = 0 then
     AlgebraicRed := AlgebraicReduction;
@@ -211,8 +326,15 @@ ChangeSign := function(j, b)
 end;
 
 Boundary := function(i, j)
+local a;
     if i <= 0 then return []; fi;
-    return ChangeSign(j, PseudoBoundary[i][AbsInt(j)]);
+    a := AbsInt(j);
+    if Pi = fail then return ChangeSign(j, PseudoBoundary[i][a]); fi;
+    if not IsBound(BCache[i]) then BCache[i] := []; fi;
+    if not IsBound(BCache[i][a]) then
+        BCache[i][a] := List(PseudoBoundary[i][a], x -> [x[1], Pi[x[2]]]);
+    fi;
+    return ChangeSign(j, BCache[i][a]);
 end;
 
 InitComputedContractions := function(i)
@@ -248,7 +370,9 @@ end;
 
 Homotopy := function(i, p)
     if i < 0 then return fail; fi;
-    return ChangeSign(-1, Contraction(i + 1, p));
+    if Pi = fail then return ChangeSign(-1, Contraction(i + 1, p)); fi;
+    return List(ChangeSign(-1, Contraction(i + 1, [p[1], PiInv[p[2]]])),
+                x -> [x[1], Pi[x[2]]]);
 end;
 
 #############################################################################
@@ -435,7 +559,10 @@ local
     ##  Rank the unmatched faces once by the number of terms of their
     ##  differential p - h(d p), using cached contraction lengths.
     if i = 1 then
-        Order := Filtered([1..N], g -> MC[1][g] = 0);
+        #Order := Filtered([1..N], g -> MC[1][g] = 0);
+        #Order := List(Order, g -> [1, g]);
+        Order := Concatenation(GensIdx, Difference([1..N], GensIdx));
+        Order := Filtered(Order, g -> MC[1][g] = 0);
         Order := List(Order, g -> [1, g]);
     else
         prevCL := ContractionLength[i-1];
@@ -490,7 +617,7 @@ R := Objectify(HapResolution,
         dimension := Dimension,
         boundary := Boundary,
         homotopy := Homotopy,
-        elts := Elts,
+        elts := Elts0,
         group := G,
         vectorField := ContractionMatrix,
         properties :=
@@ -511,7 +638,12 @@ local i;
     fi;
 end;
 
-if Extendible then R!.extend := ExtendRes; fi;
+if Extendible then
+    R!.extend := function()
+        ExtendRes();
+        if Pi <> fail then R!.vectorField := TranslateVF(); fi;
+    end;
+fi;
 
 for i in [1..K] do
     ExtendRes();
@@ -520,9 +652,156 @@ for i in [1..K] do
         break;
     fi;
 od;
+if Pi <> fail then R!.vectorField := TranslateVF(); fi;
 
 return R;
 end;
 
 return CallFuncList(Worker, arg);
+end);
+
+#############################################################################
+##
+##  GeneratorsForResolutionFiniteGroup(G, k, degree)          (December 2026)
+##
+##  Looks for a generating set of the finite group G for which
+##  ResolutionFiniteGroup gives a small resolution.  The resolution built
+##  by ResolutionFiniteGroup depends a great deal on the generators: for
+##  SmallGroup(128,1000) a good set of 4 generators gives the least possible
+##  ranks (the mod-2 Betti numbers) up to degree 11, while
+##  MinimalGeneratingSet(G) gives larger ranks and 40 times as many
+##  boundary terms.
+##
+##  The candidates are the default generators (MinimalGeneratingSet(G) if G
+##  is solvable, SmallGeneratingSet(G) otherwise) and k random generating
+##  sets of the same size, each with strategy "fifo" and "newest".
+##   1. Each candidate is tried up to the given degree.  A trial is
+##      abandoned if it takes more than three times as long as the fastest
+##      trial so far (and at least 1 s).
+##   2. Look-ahead: the trials of the default generators and the three best
+##      other trials are built two degrees further, to degree+2, because a
+##      set that is good in low degrees can blow up later.  Each run is
+##      abandoned if it takes more than 25 times as long as its own trial or
+##      as the fastest trial, or more than three times as long as the
+##      fastest look-ahead run so far (and at least 1 s).
+##  The smallest total rank, then fewest boundary terms, at degree+2 wins;
+##  on a tie the default generators are kept.  If every look-ahead run is
+##  abandoned, nothing is known to be safe beyond the trial degree, and the
+##  default generators are returned with strategy "best", the default.
+##  Options given to this function (modulus, wordOrder, tietze) are passed
+##  on to the trials.
+##
+##  Returns a record with components
+##     generators, strategy        to use as
+##        ResolutionFiniteGroup(r.generators, n : strategy := r.strategy)
+##     ranks, boundaryTerms        of the winning run, degrees 1..degree+2
+##     found                       false if every look-ahead run was
+##                                 abandoned (then ranks and boundaryTerms
+##                                 are fail).
+##
+##  A good result up to degree+2 still does not guarantee a good
+##  resolution in much higher degrees.  The random sets come from GAP's
+##  global random source, so use  Reset(GlobalMersenneTwister, s)  first to
+##  repeat a search.
+##
+#############################################################################
+InstallGlobalFunction(GeneratorsForResolutionFiniteGroup,
+function(G, k, deg)
+local gens, d, Trial, cands, fastest, count, tries, s, r, i, Best, finals,
+      order, c, lim, cap;
+
+    if not (IsGroup(G) and IsFinite(G)) then
+        Error("G must be a finite group");
+    fi;
+    if not (IsInt(k) and k >= 0 and IsPosInt(deg)) then
+        Error("k must be an integer >= 0 and degree a positive integer");
+    fi;
+    if Size(G) = 1 then
+        return rec(generators := [One(G)], strategy := "fifo",
+                   ranks := ListWithIdenticalEntries(deg + 2, 0),
+                   boundaryTerms := ListWithIdenticalEntries(deg + 2, 0),
+                   found := true);
+    fi;
+
+    if IsSolvableGroup(G) then
+        gens := MinimalGeneratingSet(G);
+    else
+        gens := SmallGeneratingSet(G);
+    fi;
+    d := Length(gens);
+
+    ##  Build the resolution up to degree deg with the given generators and
+    ##  strategy; fail if it is abandoned at the time limit (in ms).
+    Trial := function(gens, s, limit, deg)
+    local opts, t, R, ranks, terms;
+        opts := rec(strategy := s);
+        if limit <> fail then opts.RFG_deadline := Runtime() + limit; fi;
+        PushOptions(opts);
+        t := Runtime();
+        R := ResolutionFiniteGroup(gens, deg);
+        t := Runtime() - t;
+        PopOptions();
+        if IsBound(R!.incomplete) then return fail; fi;
+        ranks := List([1..deg], R!.dimension);
+        terms := Size(R);
+        return rec(generators := gens, strategy := s, ranks := ranks,
+                   boundaryTerms := terms, time := t,
+                   score := [Sum(ranks), Sum(terms)]);
+    end;
+
+    ##  position of the best of a list of trials: smallest score, then the
+    ##  earlier one (so the default generators before random ones)
+    Best := L -> PositionMinimum(List([1..Length(L)], j -> [L[j].score, j]));
+
+    ##  1. trials up to degree deg
+    cands := [];
+    for s in ["fifo", "newest"] do
+        Add(cands, Trial(gens, s, fail, deg));
+    od;
+    fastest := Minimum(List(cands, c -> c.time));
+
+    count := 0; tries := 0;
+    while count < k and tries < 100 * k do
+        tries := tries + 1;
+        gens := List([1..d], i -> Random(G));
+        if Size(Group(gens)) = Size(G) then
+            count := count + 1;
+            for s in ["fifo", "newest"] do
+                r := Trial(gens, s, Maximum(1000, 3 * fastest), deg);
+                if r <> fail then
+                    Add(cands, r);
+                    fastest := Minimum(fastest, r.time);
+                fi;
+            od;
+        fi;
+    od;
+
+    ##  2. look-ahead to degree deg+2: the two default trials first, then the
+    ##     three best other trials
+    order := cands{[1, 2]};
+    cands := cands{[3..Length(cands)]};
+    while Length(cands) > 0 and Length(order) < 5 do
+        i := Best(cands);
+        Add(order, cands[i]);
+        Remove(cands, i);
+    od;
+    cap := 25 * Maximum(fastest, 1);
+    finals := []; fastest := infinity;
+    for c in order do
+        lim := Maximum(1000, Minimum(25 * c.time, cap, 3 * fastest));
+        r := Trial(c.generators, c.strategy, lim, deg + 2);
+        if r <> fail then
+            Add(finals, r);
+            fastest := Minimum(fastest, r.time);
+        fi;
+    od;
+
+    if Length(finals) = 0 then
+        return rec(generators := order[1].generators, strategy := "best",
+                   ranks := fail, boundaryTerms := fail, found := false);
+    fi;
+    r := finals[Best(finals)];
+    return rec(generators := r.generators, strategy := r.strategy,
+               ranks := r.ranks, boundaryTerms := r.boundaryTerms,
+               found := true);
 end);

@@ -25,8 +25,16 @@ InstallGlobalFunction(ResolutionAnickGAP,
 function(arg)
   local G, N, p, pcgs, k, rel, subs, dict, m, w, ord, elts, exps, Idx, inv, table, MultMiss,
         firstL, parent, seg, lastL, lastR, child, n, c, j, L, R, run,
-        e, Norm, RMul, Ext, memo, H, HVec, d, X, Hv, keys, cfs,
+        e, Norm, RMul, Ext, memo, H, HVec, d, Dget, DC,
         nchains, ToWord, boundary, homotopy, homRec, PowerIdx, wordRec, sortedRec, boundarySorted;
+
+  ##  December 2026 (9th).  Optional 5th argument DC: the boundaries made by
+  ##  ANICK_RESOLUTION_C (triples [i,g,c], left action).  Then no boundary is
+  ##  recomputed here: d[n][c] is converted from DC on first use, and only the
+  ##  values of h that are asked for are computed.  Boundaries are now built
+  ##  lazily: d_{N+1}, needed only by h_N, is no longer built at the start.
+  ##  The memo of h is kept per chain (memo[n+1][c][g]) instead of being
+  ##  indexed by all keys (c-1)*|G|+g.
 
   ##  Speed notes (November 2026).  A vector is a pair [keys, coeffs] of
   ##  plain lists of integers, keys strictly increasing, coeffs <> 0, where
@@ -42,6 +50,7 @@ function(arg)
   elif IsAbelian(G) then pcgs := IndependentGeneratorsOfAbelianGroup(G);
   else pcgs := Pcgs(G);
   fi;
+  if Length(arg) > 4 then DC := arg[5]; else DC := fail; fi;
   if pcgs = fail then Error("G must be solvable (have a pcgs)"); fi;
   ## pcgs may be a GAP pcgs or any list f_1..f_k of elements such that
   ## G_i = <f_i..f_k> is a subnormal series with cyclic factors G_i/G_{i+1}
@@ -133,20 +142,22 @@ function(arg)
   end;
 
   ## ---- contracting homotopy h_n : P_n -> P_{n+1}, memoised -----------------
+  ## memo[n+1][c][g] = h_n(c (x) elts[g]); fail while being computed
   memo := List([0..N], i -> []);
-  d := [];                                   # d[n][c] in P_{n-1}
+  d := List([1..N+1], i -> []);              # d[n][c] in P_{n-1}, made by Dget
   H := function(n, key)
-    local mm, g, ex, D, pos, rk, rc, i, y, a, hy, Ky, Cy, j;
+    local mm, c, g, row, ex, D, pos, rk, rc, i, y, a, hy, Ky, Cy, j, cy, ry;
     mm := memo[n+1];
-    if IsBound(mm[key]) then
-      if mm[key] = fail then Error("homotopy does not terminate"); fi;
-      return mm[key];
+    c := QuoInt(key - 1, ord) + 1; g := key - (c - 1)*ord;
+    if IsBound(mm[c]) then row := mm[c]; else row := []; mm[c] := row; fi;
+    if IsBound(row[g]) then
+      if row[g] = fail then Error("homotopy does not terminate"); fi;
+      return row[g];
     fi;
-    g := RemInt(key - 1, ord) + 1;
-    ex := Ext(n, QuoInt(key - 1, ord) + 1, g);
-    if ex = fail then mm[key] := [[], []]; return mm[key]; fi;
-    mm[key] := fail;                         # in progress
-    D := RMul(d[n+1][ex[1]], ex[2]);
+    ex := Ext(n, c, g);
+    if ex = fail then row[g] := [[], []]; return row[g]; fi;
+    row[g] := fail;                          # in progress
+    D := RMul(Dget(n+1, ex[1]), ex[2]);
     pos := PositionSorted(D[1], key);
     if pos > Length(D[1]) or D[1][pos] <> key or D[2][pos] <> 1 then
       Error("leading coefficient is not 1");
@@ -155,8 +166,9 @@ function(arg)
     for i in [1..Length(D[1])] do
       if i <> pos then
         y := D[1][i]; a := D[2][i];
-        if IsBound(mm[y]) then
-          hy := mm[y];
+        cy := QuoInt(y - 1, ord) + 1;
+        if IsBound(mm[cy]) and IsBound(mm[cy][y - (cy - 1)*ord]) then
+          hy := mm[cy][y - (cy - 1)*ord];
           if hy = fail then Error("homotopy does not terminate"); fi;
         else
           hy := H(n, y);
@@ -165,36 +177,56 @@ function(arg)
         for j in [1..Length(Ky)] do Add(rk, Ky[j]); Add(rc, -a*Cy[j]); od;
       fi;
     od;
-    mm[key] := Norm(rk, rc);
-    return mm[key];
+    row[g] := Norm(rk, rc);
+    return row[g];
   end;
   HVec := function(n, v)
-    local mm, rk, rc, i, y, a, hy, Ky, Cy, j;
+    local mm, rk, rc, i, y, a, hy, Ky, Cy, j, cy, gy;
     mm := memo[n+1]; rk := []; rc := [];
     for i in [1..Length(v[1])] do
       y := v[1][i]; a := v[2][i];
-      if IsBound(mm[y]) then hy := mm[y]; else hy := H(n, y); fi;
+      cy := QuoInt(y - 1, ord) + 1; gy := y - (cy - 1)*ord;
+      if IsBound(mm[cy]) and IsBound(mm[cy][gy]) and mm[cy][gy] <> fail then
+        hy := mm[cy][gy];
+      else
+        hy := H(n, y);
+      fi;
       Ky := hy[1]; Cy := hy[2];
       for j in [1..Length(Ky)] do Add(rk, Ky[j]); Add(rc, a*Cy[j]); od;
     od;
     return Norm(rk, rc);
   end;
 
-  ## ---- the differentials ---------------------------------------------------
-  for n in [1..N+1] do              # degree N+1 is needed only by h_{N}
-    d[n] := [];
-    for c in [1..nchains(n)] do
-      if n = 1 then
-        d[n][c] := Norm([seg[2][c], e], [1, -1]);
-      else
-        X := RMul(d[n-1][parent[n+1][c]], seg[n+1][c]);
-        Hv := HVec(n-2, X);
-        keys := Concatenation([(parent[n+1][c] - 1)*ord + seg[n+1][c]], Hv[1]);
-        cfs := Concatenation([1], -Hv[2]);
-        d[n][c] := Norm(keys, cfs);
-      fi;
+  ## ---- the differentials, made on first use ---------------------------------
+  ## from the kernel function's output DC when given (degrees 1..Length(DC)),
+  ## otherwise by  d_{n+1}(c . t) = c (x) t - h( d_n(c) . t )
+  Dget := function(n, c)
+    local X, Hv, keys, cfs, t;
+    if IsBound(d[n][c]) then return d[n][c]; fi;
+    if DC <> fail and n <= Length(DC) then
+      keys := []; cfs := [];
+      for t in DC[n][c] do
+        Add(keys, (t[1] - 1)*ord + inv[t[2]]); Add(cfs, t[3]);
+      od;
+      SortParallel(keys, cfs);
+      d[n][c] := [keys, cfs];
+    elif n = 1 then
+      d[n][c] := Norm([seg[2][c], e], [1, -1]);
+    else
+      X := RMul(Dget(n-1, parent[n+1][c]), seg[n+1][c]);
+      Hv := HVec(n-2, X);
+      keys := Concatenation([(parent[n+1][c] - 1)*ord + seg[n+1][c]], Hv[1]);
+      cfs := Concatenation([1], -Hv[2]);
+      d[n][c] := Norm(keys, cfs);
+    fi;
+    return d[n][c];
+  end;
+  ## without DC, build d_1..d_N now, as before (d_{N+1} only if h_N is used)
+  if DC = fail then
+    for n in [1..N] do
+      for c in [1..nchains(n)] do Dget(n, c); od;
     od;
-  od;
+  fi;
 
   ## ---- HAP interface (left modules: c(x)g  <->  g^-1 e_c) ------------------
   ToWord := function(v)
@@ -211,7 +243,7 @@ function(arg)
   boundary := function(n, j)
     if n = 0 then return []; fi;
     if j < 0 then return NegateWord(boundary(n, -j)); fi;
-    if not IsBound(wordRec[n][j]) then wordRec[n][j] := ToWord(d[n][j]); fi;
+    if not IsBound(wordRec[n][j]) then wordRec[n][j] := ToWord(Dget(n, j)); fi;
     return wordRec[n][j];
   end;
 
@@ -220,14 +252,14 @@ function(arg)
   ## [i, g] at most once, c <> 0, sorted lexicographically; cached
   sortedRec := List([1..N+1], n -> []);
   boundarySorted := function(n, j)
-    local v, i, key;
+    local v, i, key, dv;
     if n = 0 then return []; fi;
     if j < 0 then return List(boundarySorted(n, -j), x -> [x[1], x[2], -x[3]]); fi;
     if not IsBound(sortedRec[n][j]) then
-      v := [];
-      for i in [1..Length(d[n][j][1])] do
-        key := d[n][j][1][i] - 1;
-        Add(v, [QuoInt(key, ord) + 1, inv[RemInt(key, ord) + 1], d[n][j][2][i]]);
+      v := []; dv := Dget(n, j);
+      for i in [1..Length(dv[1])] do
+        key := dv[1][i] - 1;
+        Add(v, [QuoInt(key, ord) + 1, inv[RemInt(key, ord) + 1], dv[2][i]]);
       od;
       Sort(v);
       sortedRec[n][j] := v;
@@ -235,12 +267,15 @@ function(arg)
     return sortedRec[n][j];
   end;
   ## homotopy as HAP words, built once per value and cached (like boundary)
+  ## homRec[n+1][c][g]: kept per chain, like memo
   homRec := List([0..N], i -> []);
   homotopy := function(n, x)                 # image of elts[x[2]] * e_{x[1]}
-    local key, h;
-    key := (AbsInt(x[1]) - 1)*ord + inv[x[2]];
-    if not IsBound(homRec[n+1][key]) then homRec[n+1][key] := ToWord(H(n, key)); fi;
-    h := homRec[n+1][key];
+    local c, g, row, h;
+    c := AbsInt(x[1]); g := inv[x[2]];
+    if IsBound(homRec[n+1][c]) then row := homRec[n+1][c];
+    else row := []; homRec[n+1][c] := row; fi;
+    if not IsBound(row[g]) then row[g] := ToWord(H(n, (c - 1)*ord + g)); fi;
+    h := row[g];
     if x[1] < 0 then return NegateWord(h); fi;
     return h;
   end;
@@ -280,8 +315,9 @@ end);
 ##  With the kernel function, the boundaries are computed in C and stored as
 ##  R!.boundarySorted (triples [i, g, c] meaning c * elts[g] * e_i); the HAP
 ##  words R!.boundary(n,j) are made from them on first use and cached; the
-##  contracting homotopy is computed in GAP, by ResolutionAnickGAP, on its
-##  first use.
+##  contracting homotopy is computed in GAP, by ResolutionAnickGAP, value by
+##  value as it is asked for, from the boundaries already made in C (none is
+##  recomputed).
 ##
 #############################################################################
 InstallGlobalFunction(ResolutionAnick,
@@ -349,7 +385,7 @@ fi;
 
   slow := fail;
   homotopy := function(n, x)
-    if slow = fail then slow := ResolutionAnickGAP(G, N, p, pcgs); fi;
+    if slow = fail then slow := ResolutionAnickGAP(G, N, p, pcgs, D); fi;
     return slow!.homotopy(n, x);
   end;
 

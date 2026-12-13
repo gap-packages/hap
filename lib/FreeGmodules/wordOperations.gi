@@ -29,8 +29,11 @@ end);
 
 #####################################################################
 InstallGlobalFunction(HAPAlgRedIntKeys,
-function(w)
-local n, M, x, keys, coeffs, out, i, j, k, s, a, t, r;
+function(arg)
+local w,p,n, M, x, keys, coeffs, out, i, j, k, s, a, t, r;
+w:=arg[1];
+if Length(arg)>1 then p:=arg[2]; else p:=0;
+fi;
 n:=Length(w);
 M:=0;
 for x in w do if x[2]>M then M:=x[2]; fi; od;
@@ -42,6 +45,9 @@ i:=1;
 while i<=n do
    k:=keys[i]; s:=coeffs[i]; j:=i+1;
    while j<=n and keys[j]=k do s:=s+coeffs[j]; j:=j+1; od;
+if p>0 then s:=s mod p; 
+   if 2*s>p then s:=s-p; fi;
+fi;
    if s<>0 then
       a:=QuoInt(k-1,M)+1;
       if s>0 then t:=[a,k-(a-1)*M];
@@ -99,6 +105,9 @@ return ww;
 #######################################
 fi;
 
+if Length(w)>0 and Length(w[1])=2 and IsPosInt(w[1][2]) then
+   return HAPAlgRedIntKeys(w,p);
+fi;
         v:=Collected(w);
         Apply(v,x->[x[1],x[2] mod p]);
         Apply(v, x->MultiplyWord(x[2],[x[1]]));

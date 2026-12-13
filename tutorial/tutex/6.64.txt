@@ -1,0 +1,17 @@
+gap> G:=AlternatingGroup(5);; 
+gap> R:=ResolutionFiniteGroup(G,20 : strategy := "newest");
+Resolution of length 20 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5) 
+ ]) . 
+
+gap> List([0..20],R!.dimension);
+[ 1, 2, 4, 6, 7, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20, 23, 26, 26, 24, 24, 
+  25 ]
+
+gap> G:=SmallGroup(64,138);; 
+gap> R:=ResolutionFiniteGroup(MinimalGeneratingSet(G),20 : modulus := 2 , strategy := "newest");
+Resolution of length 20 in characteristic 2 for &lt;pc group of size 64 with 
+3 generators> .
+
+gap> List([0..20],R!.dimension);
+[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 144, 179, 223, 274, 322, 369, 
+  421, 482, 550, 626 ]

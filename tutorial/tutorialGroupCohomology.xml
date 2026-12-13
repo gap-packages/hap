@@ -70,9 +70,75 @@ For a non-cyclic finite monoid/group the least number of generators in degree <M
 	This variation does not actually have linear growth because some stabilizers are dihedral of order <M>10</M> and the default <Code>ResolutionGenericGroup</Code> does not achieve a periodic resolution even though this dihedral group admits a periodic resolution.
 
 
+		<P/> Resolution algorithms depend on chosen generating sets for groups and the  order in which a group lists its elements.
+                Consequently,  the boundaries and homotopies obtained by one algorithm applied to isomorphic copies of a group can differ. This is illustrated in the following commands which compute the size of boundaries in each degree (i.e. the number of degree <M>n-1</M> generator translates in the boundary of a degree <M>n</M> generator summed over all degree <M>n</M> generators). On a computationally difficult example user experimentation can ensure that unnecessarily large resolutions with large boundaries and homotopies are avoided.
+
+        <Example>
+<#Include SYSTEM "tutex/6.63.txt">
+</Example>
+
+	For the resolution algorithm <Code>ResolutionFiniteGroup()</Code> there are a number of options and features  which we now list.
+<List>
+	<Item>
+		<Code>R:=ResolutionFiniteGroup(G,n)</Code> with <M>G</M> a finite group and <M>n\ge 0</M> is a default call for building  a free <M>\mathbb ZG</M>-resolution of <M>\mathbb Z</M> up to degree <M>n</M>. The function is meant for small groups, currently hard wired in the code at <M>|G|\lt 5096</M>, and uses the multiplication table. (One number in the source code would need to be altered to change this hard wiring.) For larger groups no multiplication table is constructed and the function is much slower. The default call chooses generators. It takes <Code>MinimalGeneratingSet(G)</Code> if <M>G</M> is solvable and <Code>SmallGeneratingSet(G)</Code> otherwise.
+</Item>
+<Item>
+	<Code>R:=ResolutionFiniteGroup(gens,n)</Code> with <M>gens</M> a generating set for a finite group <M>G</M> and <M>n\ge 0</M> is also a default call for building  a free <M>\mathbb ZG</M>-resolution of <M>\mathbb Z</M> up to degree <M>n</M>. The supplied generating set is used instead of default choices.
+		Typically one chooses <M>gens</M> to be a minimal or small generating set for <M>G</M>. In the subsequent description we use <M>G</M> to refer to either a finite group or a generating set for a finite group.
+</Item>
+
+<Item>
+<Code>R:=ResolutionFiniteGroup(G,n : tietze := true)</Code> applies Tietze reduction to the boundaries. (This seems not to be too useful in general but has been preserved as an option for legacy reasons.)
+</Item>
+<Item>
+	<Code>R:=ResolutionFiniteGroup(G,n : modulus := p)</Code> builds a resolution over GF(p). 
+</Item>
+<Item>
+	<Code>R:=ResolutionFiniteGroup(G,n : saveMemory := true)</Code> saves memory by freeing cached contractions.  The  contracting homotopy is still available, just recomputed when needed, so it's slower. 
+</Item>
+<Item>
+<Code>R:=ResolutionFiniteGroup(G,n : extendible := true)</Code> provides a 
+	function  <Code>R!.extend</Code> which, when run, extends the resolution by one degree. 
+</Item>
+<Item>
+<Code>R:=ResolutionFiniteGroup(G,n : strategy := "fifo")</Code> applies a first-in-first-out strategy to choosing where to 'place' a new generator in the resolution.
+</Item>
+<Item>
+<Code>R:=ResolutionFiniteGroup(G,n : strategy := "newest")</Code> applies  a 
+most-recently-found strategy to choosing where to 'place' a new generator in the resolution.
+</Item>
+	<Item>
+		<Code>R:=ResolutionFiniteGroup(G,n : strategy := "best")</Code>
+			builds two resolutions, one using strategy "fifo" and one using strategy "newest". It compares total rank, then number of boundary terms, and abandons the newest run if it takes more than twice as long as the fifo run. It returns the smaller of the two resolutions, or the 'fifo' resolution if the 'newest' run was abandoned.  The strategy "best" is the default strategy used when no strategy is supplied by the user. [In essence a strategy chooses the order in which equally cheap collapses are made: first in, first out, or in favour of translates of the most recently added generator. The collapses determine where each new generator is placed and what its boundary is, as well as the contracting homotopy. Neither strategy is better for every group.]
+
+</Item>
+
+<Item>
+<Code>R:=ResolutionFiniteGroup(G,n : wordOrder := false)</Code>. 
+		By default the elements are ordered by word length in the generators, which usually, but not always, gives a smaller resolution; "wordOrder := false" uses the order of <Code>Elements(G)</Code> instead.
+</Item>
+
+</List>
+
+	The following illustrates some of this list.
+
+	<Example>
+<#Include SYSTEM "tutex/6.64.txt">
+</Example>
+
+	Finally, we mention that even for finite <M>p</M>-groups, where the Anick resolution performs well, it tends to produce a resolution with more generators than  <Code>ResolutionFiniteGroup(G,n)</Code>. The following example illustrates this by computing <M>30</M> terms of an Anick resolution and <M>40</M> terms
+		of a finite gorup resolution. 
+
+	<P/>The examples uses the function <Code>GeneratorsForResolutionFiniteGroup(G, k, deg)</Code> to try to produce a 'good' generating set. 
+		It tries the default generators and k random generating sets of the same size, each with "fifo" and "newest", up to the given degree. A trial is abandoned if it takes more than three times as long as the fastest trial so far, with a minimum of 1 s. The default's trials and the three best other trials are built two degrees further. Each of these runs has a time limit too. The smallest total rank, then the fewest boundary terms, at degree+2 wins, and a tie goes to the default generators. If every look-ahead run is abandoned, it returns the default generators with strategy "best" and r.found = false. Options such as modulus are passed on to the trials. To repeat a search, start with <Code>Reset(GlobalMersenneTwister, s)</Code>.
+
+		 <Example>
+<#Include SYSTEM "tutex/6.65.txt">
+</Example>
+
 
 </Subsection>
-<Subsection><Heading>Homology computation via Sylow subgroups</Heading> 
+<Subsection Label="secSylow"><Heading>Homology computation via Sylow subgroups</Heading> 
 
 	<P/> The following example
  only uses resolutions of Sylow subgroups together with the Cartan-Eilenberg  stable elements formula. (Brief details can be found in 
@@ -91,13 +157,12 @@ For a non-cyclic finite monoid/group the least number of generators in degree <M
 </Example>
 
 	<P/>The command <Code>GroupHomology(G,n)</Code>
-        is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <M>G</M> you would almost certainly be better off using the more basic functions directly and making  choices yourself!
-	<P/> For instance,  resolution algorithms depend on chosen generating sets for groups and the  order in which a group lists its elements. 
-		Consequently,  the boundaries and homotopies obtained by one algorithm applied to isomorphic copies of a group can differ. This is illustrated in the following commands which compute the size of boundaries in each degree (i.e. the number of degree <M>n-1</M> generator translates in the boundary of a degree <M>n</M> generator summed over all degree <M>n</M> generators). On a computationally difficult example user experimentation can ensure that unnecessarily large resolutions with large boundaries and homotopies are avoided. 
+		is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. For a particular group <M>G</M> you would almost certainly be better off using the more basic functions directly and making  choices yourself! The following illustrates  user-guided choices to the computation of the <M>2</M>-part <M>H_7(M_{23},\mathbb Z)_{(2)} =\mathbb Z_{16}</M> of the integral homology and the computation of the mod-<M>2</M> homology <M>H_{10}(M_{23},\mathbb Z_2)=\mathbb Z_2</M>, <M>H_{13}(M_{23},\mathbb Z_2)=\mathbb Z_2\oplus \mathbb Z_2</M>.
 
-	<Example>
-<#Include SYSTEM "tutex/6.63.txt">
+			<Example>
+<#Include SYSTEM "tutex/6.66.txt">
 </Example>
+
 </Subsection>
 
 <Subsection><Heading>Computation of an induced homology homomorphism</Heading>
@@ -329,10 +394,11 @@ For the ideal <M>I</M> in the ring of integers
         <#Include SYSTEM "tutex/6.39.txt">
 </Example>
 
-	For <M>\nu</M> the virtual cohomological dimension of <M>G=SL_n(\mathbb Z)</M> there is an isomorphism
-	<P/><M>H^{\nu-k}(SL_n(\mathbb Z),\mathbb Z) \cong H_k(SL_n(\mathbb Z),St_n \otimes_{\mathbb Z} \mathbb Z)</M>
+	For <M>\nu = n(n-1)/2</M> the virtual cohomological dimension of <M>G=SL_n(\mathbb Z)</M> there is an isomorphism
+	<P/><M>H^{\nu-k}(SL_n(\mathbb Z),D) \cong H_k(SL_n(\mathbb Z),St_n \otimes_{\mathbb Z} D)</M>
 	<P/>
-		where <M>St_n=St_n(\mathbb Q)</M> is the Steinberg module for <M>G</M>. This means that computations on the cohomology of <M>G</M> can be performed using a resolution <M>V_\ast</M> of the <M>\mathbb ZG</M>-module <M>St_n</M>. 
+		where <M>St_n=St_n(\mathbb Q) = \tilde{H}_{n-2}({\mathcal T}_n(\mathbb Q); \mathbb Z)</M> is the integral Steinberg module of the rational Tits buildng for <M>G</M> and where <M>D=\mathbb Q</M> or, more generally,
+		<M>D=\mathbb Z[S^{-1}]</M> is the ring of integers localized at the set <M>S</M> of primes dividing the order of some finite subgroup of <M>SL_n(\mathbb Z) </M> . This means that computations on the cohomology of <M>G</M> over <M>D</M> can be performed using a projective <M>DG</M>-resolution <M>V_\ast</M> of the <M>DG</M>-module <M>St_n \otimes_{\mathbb Z} D</M>. 
 
 
 		<P/>
@@ -340,12 +406,12 @@ For the ideal <M>I</M> in the ring of integers
 				said to be a duality group, of dimension <M>n\ge 0</M>, with respect to a right <M>G</M>-module <M>S</M> if there is an element <M>e\in H_n(G,S)</M> such that the cap-product with <M>e</M> induces isomorphisms
 				<M>H^k(G,A) \cong H_{n-k}(G,S\otimes A)</M> for all integers <M>k</M> and all left <M>G</M>-modules <M>A</M>.
 					A group <M>G</M> has a dualizing module <M>S</M> if <M>\mathbb Z</M>  admits a finite length projective <M>\mathbb ZG</M>- resolution <M>R_\ast</M>
-						and two sufficient conditions hold: (a) <M>H^k(G,\mathbb ZG)=0</M> for <M>k\ne n</M>; (b) <M>H^n(G,\mathbb ZG)</M> is torsion free. Then <M>S\cong H^n(G,\mathbb ZG)</M> as <M>G</M>-modules. A resolution for <M>S</M> is given by <M>V_\ast =Hom_{\mathbb ZG}(R_\ast,\mathbb ZG)</M>.
+						and two sufficient conditions hold: (a) <M>H^k(G,\mathbb ZG)=0</M> for <M>k\ne n</M>; (b) <M>H^n(G,\mathbb ZG)</M> is torsion free. Then <M>S\cong H^n(G,\mathbb ZG)</M> as <M>G</M>-modules. A resolution for <M>S</M> is given by <M>V_\ast =Hom_{\mathbb ZG}(R_\ast,\mathbb ZG)</M>. These statements extend to <M>G=SL_n(\mathbb Z)</M> with <M>\mathbb Z</M>  replaced by <M>D=\mathbb Z[S^{-1}]</M> from the preceeding paragraph <Cite Key="bieri"/>.
 
 				<P/>
-					If one is interested in computing only the rational cohomology   
-					 of finite index subgoups of <M>SL_n(\mathbb Z)</M> 
-						then  it suffices to use the non free chain complex <M>V_\ast = {\rm Hom}^c_{\mathbb Z}(C_\ast(K),\mathbb Z)</M> where
+					If one is interested in computing  cohomology   
+					of finite index subgoups of <M>SL_n(\mathbb Z)</M> with coefficients in <M>D=\mathbb Q</M> or <M>D=\mathbb Z[S^{-1}]</M> 
+						then  it suffices to use the non free chain complex <M>V_\ast = {\rm Hom}_{DG}(C_\ast(K),DG) \cong {\rm Hom}^c_{\mathbb Z}(C_\ast(K),\mathbb Z) \otimes_{\mathbb Z} D</M> where
 						<M>K</M> is 
 							a well-rounded retract and <M>C_\ast(K)</M> its cellular chain complex and <M>{\rm Hom}^c_{\mathbb Z}(C_n(K),\mathbb Z)</M> is the group of those <M>\mathbb Z</M>-linear homomorphisms <M>C_n(K) \rightarrow \mathbb Z</M> having finite support (i.e. trivial on all but finitely many basis elements).
 				<P/>
@@ -465,7 +531,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 	</Subsection>
 		<Subsection Label="SteinbergGens"><Heading>Generators and relators for the Steinberg module <M>St_3(\mathbb Q)</M></Heading>
 
-				The following rather inelegant  variant of the <M>n=3</M> case of Theorem B in <Cite Key="churchputnam"/> is proved using the commands below.
+			The following rather inelegant  variant of the <M>n=3</M> case of a theorem of V A  Bykovskii <Cite Key="bykovskii"/> (stated as  Theorem B in <Cite Key="churchputnam"/>) is proved using the commands below.
 
 
 				<P/><B>Theorem.</B> <E>The Steinberg module</E> <M>St_3(\mathbb Q)</M> <E>is the abelian group with generators</E> <M>[v_1,v_2,v_3]</M><E>, one for each ordered basis</E> <M>\{v_1,v_2,v_3\}</M><E> of</E> <M>\mathbb Z^3</M> <E>of determinant</E> <M>+1</M><E>, subject to the following 
@@ -473,7 +539,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 			<P/> <M>[v_1,v_2,v_3]=-[-v_1,-v_1-v_2+2v_3,-v_1+v_3],</M>
 			<P/> <M>[v_1,v_2,v_3]=[v_1+v_2-2v_3,v_1,v_1-v_3],</M>
 			<P/> <M>[v_1,v_2,v_3]=[v_1-2v_3,-v_2,-v_3],</M>
-			<P/> <M>[v_1,v_2,v_3]=-[2v_2-v_3,-v_1+2v_2,v_3]+[2v_1-v_3,v_2,v_1] + [v_1+v_2,v_1+v_3,v_1],</M>
+			<P/> <M>[v_1,v_2,v_3]=-[2v_2-v_3,-v_1+2v_2,v_2]+[2v_1-v_3,v_2,v_1] + [v_1+v_2,v_1+v_3,v_1],</M>
 			<P/> <M>[v_1,v_2,v_3] = [v_1+v_2-v_3,2v_2-v_3,v_2] + [v_2+v_3,v_1+v_2-v_3,v_2].</M>
 		
 
@@ -481,7 +547,34 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 			<Example>
         <#Include SYSTEM "tutex/6.46.txt">
 </Example>
-				
+
+	Defining 
+<M>\langle v_1 , v_2 , v_3 \rangle  =
+	[ v_1 + v_3 , v_2 + v_3 , v_3 ]</M>
+		gives a bijection on bases of determinant <M>+1</M> and
+<List>
+<Item>
+		relation	(1) becomes <M>\langle a, b, c\rangle = 
+			-\langle -c, -b, -a\rangle</M>;
+</Item>
+<Item>
+		relation (2)  becomes <M>\langle a, b, c\rangle = \langle b, c, a\rangle</M>;
+	</Item>
+<Item>
+                relation (3) becomes <M>\langle a, b, c\rangle = \langle a, -b, -c\rangle</M>;
+</Item>
+<Item>
+		relation (5) becomes <M>\langle a, b, c\rangle = \langle a, b, b + c\rangle + \langle c, a, b + c\rangle</M>;
+	</Item>
+</List>
+	and relation (4) is a consequence of the others.  The GAP output  can
+	thus be restated in the form of the <M>n=3</M> case of V A Bykovskii's theorem (stated as Theorem B in <Cite Key="churchputnam"/>).
+
+		<P/><B>Theorem.</B> <E>The Steinberg module</E> <M>St_3(\mathbb Q)</M> <E>is the abelian group with generators</E> <M>\langle a,b,c\rangle</M><E>, one for each ordered basis</E> <M>\{a,b,c\}</M><E> of</E> <M>\mathbb Z^3</M> <E>of determinant</E> <M>+1</M><E>, subject to the following
+                                        three families of relations:</E>
+				<P/> <M>\langle a , b , c \rangle = \langle b , c , a \rangle</M>;
+				<P/> <M>\langle a , b , c \rangle = -\langle b , a , -c \rangle</M>;
+				<P/><M> \langle a , b , c \rangle = \langle a + b , b , c \rangle + \langle a , a + b , c\rangle</M>.
 </Subsection>
 
 
