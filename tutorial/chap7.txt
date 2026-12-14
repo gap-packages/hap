@@ -383,8 +383,7 @@
   [33X[0;0Y[22XH_5(M_24, Z) = Z_14[122X[133X
   
   [33X[0;0Yof  the Mathieu groups [22XM_23[122X and [22XM_24[122X. (Warning: the computation of [22XH_7(M_23,
-  Z)[122X takes a couple of hours to run and the computation for [22XH_5(M_24, Z)[122X takes
-  an hour to run.)[133X
+  Z)[122X and the computation of [22XH_5(M_24, Z)[122X take many minutes to run.)[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XGroupHomology(MathieuGroup(23),7);[127X[104X
@@ -400,32 +399,45 @@
   
   [33X[0;0YThe  command  [10XGroupHomology(G,n)[110X  is  a  composite of several more basic HAP
   functions  and  attempts,  in a fairly crude way, to make reasonable choices
-  for  a  number  of  parameters  in  the calculation of group homology. For a
-  particular  group  [22XG[122X you would almost certainly be better off using the more
-  basic   functions  directly  and  making  choices  yourself!  The  following
-  illustrates  user-guided  choices to the computation of the [22X2[122X-part [22XH_7(M_23,
-  Z)_(2)  =  Z_16[122X  of  the  integral homology and the computation of the mod-[22X2[122X
-  homology [22XH_10(M_23, Z_2)= Z_2[122X, [22XH_13(M_23, Z_2)= Z_2⊕ Z_2[122X.[133X
+  for a number of parameters in the calculation of group homology. The choices
+  are influenced by various features of groups -- such as [10XGeneratorsOfGroup(G)[110X
+  and  the  order  in  which  [10XElements(G)[110X  lists  elements  --  that depend on
+  pseudorandom  seeds.  For  a particular group [22XG[122X the user is almost certainly
+  better off experimenting and using the more basic functions directly to make
+  choices themselves![133X
+  
+  [33X[0;0YThe  following  relative  timings (ms) illustrate the pseudorandom nature of
+  the   [10XGroupHomology()[110X   function   and   the   relative   stability  of  the
+  [10XResolutionAnick()[110X function.[133X
   
   [4X[32X  Example  [32X[104X
-    [4X[25Xgap>[125X [27XG:=MathieuGroup(23);;[127X[104X
-    [4X[25Xgap>[125X [27XP:=SylowSubgroup(G,2);;[127X[104X
+    [4X[25Xgap>[125X [27Xtiming:=Runtime();;[127X[104X
+    [4X[25Xgap>[125X [27XG:=SmallGroup(64,138);;[127X[104X
+    [4X[25Xgap>[125X [27XR:=ResolutionAnick(G,9);;[127X[104X
+    [4X[25Xgap>[125X [27XC:=TensorWithIntegers(R);;[127X[104X
+    [4X[25Xgap>[125X [27XH:=List([0..8],n->Homology(C,n));; #compute homology to degree 8[127X[104X
+    [4X[25Xgap>[125X [27Xtiming:=Runtime()-timing;[127X[104X
+    [4X[28X387[128X[104X
     [4X[28X[128X[104X
-    [4X[25Xgap>[125X [27Xr:=GeneratorsForResolutionFiniteGroup(P,40,7);;[127X[104X
-    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(r.generators, 8 : strategy:=r.strategy);[127X[104X
-    [4X[25Xgap>[125X [27Xn:=7;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);[127X[104X
-    [4X[28X[ 16 ][128X[104X
+    [4X[25Xgap>[125X [27Xtiming:=Runtime();;[127X[104X
+    [4X[25Xgap>[125X [27XG:=SmallGroup(64,138);;[127X[104X
+    [4X[25Xgap>[125X [27XR:=ResolutionAnick(G,9);;[127X[104X
+    [4X[25Xgap>[125X [27XC:=TensorWithIntegers(R);;[127X[104X
+    [4X[25Xgap>[125X [27XH:=List([0..8],n->Homology(C,n));; #compute homology to degree 8[127X[104X
+    [4X[25Xgap>[125X [27Xtiming:=Runtime()-timing;[127X[104X
+    [4X[28X384[128X[104X
     [4X[28X[128X[104X
-    [4X[25Xgap>[125X [27XF:=function(R); return TensorWithIntegersModP(R,2); end;;[127X[104X
+    [4X[25Xgap>[125X [27XGroupHomology(MathieuGroup(12),6);; time; #compute degree-6 homology[127X[104X
+    [4X[28X1752[128X[104X
+    [4X[25Xgap>[125X [27X[127X[104X
+    [4X[25Xgap>[125X [27XGroupHomology(MathieuGroup(12),6);; time; #compute degree-6 homology[127X[104X
+    [4X[28X4187[128X[104X
     [4X[28X[128X[104X
-    [4X[25Xgap>[125X [27Xr:=GeneratorsForResolutionFiniteGroup(P,40,7 : modulus:=2);;[127X[104X
-    [4X[25Xgap>[125X [27XR:=ResolutionFiniteGroup(r.generators, 11 : strategy:=r.strategy,modulus:=2);;[127X[104X
-    [4X[25Xgap>[125X [27Xn:=10;;PrimePartDerivedFunctor(G,R,F,n);[127X[104X
-    [4X[28X[ 2 ][128X[104X
+    [4X[25Xgap>[125X [27XGroupHomology(MathieuGroup(12),6,2);; time; #compute degree-8 mod-2 homology[127X[104X
+    [4X[28X684[128X[104X
     [4X[28X[128X[104X
-    [4X[25Xgap>[125X [27XR:=ResolutionPrimePowerGroup(Group(r.generators),15);;[127X[104X
-    [4X[25Xgap>[125X [27Xn:=13;;PrimePartDerivedFunctor(G,R,F,n);[127X[104X
-    [4X[28X[ 2, 2 ][128X[104X
+    [4X[25Xgap>[125X [27XGroupHomology(MathieuGroup(12),6,2);; time; #compute degree-8 mod-2 homology[127X[104X
+    [4X[28X1469[128X[104X
     [4X[28X[128X[104X
   [4X[32X[104X
   
