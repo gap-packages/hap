@@ -9,7 +9,7 @@ Print(" HAP is free software; you can redistribute it and/or modify it under\n t
 
 Print(" HAP is released in the hope that it will be useful, but WITHOUT ANY\n WARRANTY; without even the implied warranty of MERCHANTABILITY or\n FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License\n for more details.\n\n"); 
 
-Print(" For a copy of the GNU General Public License write to the Free\n Software Foundation, Inc., 59 Temple Place, Suite 330, Boston,\n MA 02111-1307 USA\n\n");
+Print(" For a copy of the GNU General Public License, see\n <https://www.gnu.org/licenses/>.\n\n");
 
 Print(" For more details, see http://www.fsf.org/licenses/gpl.html.\n\n");
 
