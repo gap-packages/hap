@@ -423,36 +423,37 @@ Resolution of length 30 in characteristic
 
 <p>The command <code class="code">GroupHomology(G,n)</code> is a composite of several more basic HAP functions and attempts, in a fairly crude way, to make reasonable choices for a number of parameters in the calculation of group homology. The choices are influenced by various features of groups -- such as <code class="code">GeneratorsOfGroup(G)</code> and the order in which <code class="code">Elements(G)</code> lists elements -- that depend on pseudorandom seeds. For a particular group <span class="SimpleMath">\(G\)</span> the user is almost certainly better off experimenting and using the more basic functions directly to make choices themselves!</p>
 
-<p>The following relative timings (ms) illustrate the pseudorandom nature of the <code class="code">GroupHomology()</code> function and the relative stability of the <code class="code">ResolutionAnick()</code> function.</p>
+<p>The following relative timings (ms) illustrate the pseudorandom nature of the <code class="code">GroupHomology()</code> function and the <code class="code">ResolutionAnick()</code> function.</p>
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">timing:=Runtime();;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(64,138);;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionAnick(G,9);;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C:=TensorWithIntegers(R);;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H:=List([0..8],n-&gt;Homology(C,n));; #compute homology to degree 8</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">timing:=Runtime()-timing;</span>
-387
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GG:=Image(IsomorphismPermGroup(G),G);;</span>
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">timing:=Runtime();;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(64,138);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionAnick(GG,9);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C:=TensorWithIntegers(R);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H:=List([0..8],n-&gt;Homology(C,n));; #compute homology to degree 8</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">timing:=Runtime()-timing;</span>
+130
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">timing:=Runtime();;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionAnick(G,9);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C:=TensorWithIntegers(R);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H:=List([0..8],n-&gt;Homology(C,n));; #compute homology to degree 8</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">timing:=Runtime()-timing;</span>
-384
+476
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(12),6);; time; #compute degree-6 homology</span>
 1752
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"></span>
+
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(12),6);; time; #compute degree-6 homology</span>
 4187
 
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(12),6,2);; time; #compute degree-8 mod-2 homology</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(12),6,2);; time; #compute degree-6 mod-2 homology</span>
 684
 
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(12),6,2);; time; #compute degree-8 mod-2 homology</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupHomology(MathieuGroup(12),6,2);; time; #compute degree-6 mod-2 homology</span>
 1469
 
 </pre></div>
