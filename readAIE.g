@@ -276,6 +276,7 @@ ReadPackageHap( "lib/Homology/lefschetz.gi");
 ReadPackageHap( "libAIE/Homology/modularHomologyAIE.gi");
 #ReadPackageHap( "lib/Homology/modularHomologyVectSpace.gi");
 ReadPackageHap( "libAIE/Homology/modularHomologyVectSpaceAIE.gi");
+ReadPackageHap( "libAIE/Homology/homologyModQAIE.gi");   # December 2026
 ReadPackageHap( "lib/Homology/homology.gi");
 ReadPackageHap( "lib/Homology/cat1homology.gi");
 ReadPackageHap( "lib/Homology/groupHomology.gi");
@@ -288,7 +289,8 @@ ReadPackageHap( "lib/Homology/isSuperperfect.gi");
 #ReadPackageHap( "lib/Homology/modularCohomology.gi");
 ReadPackageHap( "libAIE/Homology/modularCohomologyAIE.gi");
 ReadPackageHap( "lib/Homology/solutionsMat.gi");
-ReadPackageHap( "lib/Homology/groupCohomology.gi");
+#ReadPackageHap( "lib/Homology/groupCohomology.gi");
+ReadPackageHap( "libAIE/Homology/groupCohomologyAIE.gi");
 ReadPackageHap( "lib/Homology/integralHomologyObj.gi");
 ReadPackageHap( "lib/Homology/integralCohomologyObj.gi");
 ReadPackageHap( "lib/Homology/persistent.gi");

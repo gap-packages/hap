@@ -11,6 +11,13 @@ function(X,N)
 if EvaluateProperty(X,"characteristic")=0 then
 return IntegralHomology(X,N); fi;
 
+## December 2026: characteristic q = p^r with r >= 2: homology with
+## coefficients in Z/qZ
+if IsPosInt(EvaluateProperty(X,"characteristic"))
+   and not IsPrimeInt(EvaluateProperty(X,"characteristic"))
+   and IsPrimePowerInt(EvaluateProperty(X,"characteristic")) then
+return HomologyModQ(X,N); fi;
+
 if 	IsPrimeInt(EvaluateProperty(X,"characteristic"))
 	or (EvaluateProperty(X,"characteristic")=-1/2
 	    and 

@@ -140,7 +140,11 @@ local A, MyExponents;
 #######
 MyExponents:=function(w)
 local e;
-e:=Exponents(w);
+if IsPcpElement(w) then e:=Exponents(w);
+## December 2026: homology groups may be pc groups, whose generators are
+## recorded as IndependentGeneratorsOfAbelianGroup
+else e:=IndependentGeneratorExponents(Range(t),w);
+fi;
 if e=[] then e:=[0]; fi;
 return e;
 end;

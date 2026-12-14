@@ -18,7 +18,7 @@ Loggedpng:=Filename(tmpDir,"Logged.png");
 
 W:=CoxeterDiagramFpCoxeterGroup(D);
 W:=W[1]/W[2];
-W:=Image(IsomorphismPermGroup(W));
+W:=Image(IsomorphismPermGroup(W),W);
 S:=GeneratorsOfGroup(W);
 
 T:=[];

@@ -387,6 +387,11 @@ DeclareOperation("SolutionsMatDestructive",
 DeclareGlobalFunction("HomologyPb");
 DeclareGlobalFunction("HomologyPbs");
 DeclareGlobalFunction("HomologyPrimePart");
+DeclareGlobalFunction("HomologyModQ");               # December 2026
+DeclareGlobalFunction("TensorWithIntegersModQ");     # December 2026
+DeclareGlobalFunction("HAP_SmithModPrimePowerRows"); # December 2026
+DeclareGlobalFunction("HAP_HomologyModQAsAbelian");  # December 2026
+DeclareGlobalFunction("HAP_AbelianGroupForHomology");  # December 2026
 DeclareGlobalFunction("CohomologyPrimePart");
 DeclareGlobalFunction("GroupCohomology");
 DeclareGlobalFunction("IntegralHomologyOfChainComplex");#<Homology

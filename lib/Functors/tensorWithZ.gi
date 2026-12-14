@@ -346,7 +346,7 @@ function(C)
 local Boundary,zero, char;
 
 char:=EvaluateProperty(C,"characteristic");
-if char<=0 then zero:=0; else zero:=Zero(GF(char)); fi;
+if char<=0 or not IsPrimeInt(char) then zero:=0; else zero:=Zero(GF(char)); fi;
 
 ########################################
 Boundary:=function(n,k)

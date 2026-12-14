@@ -16,7 +16,7 @@ if N <0 then return [ ]; fi;
 if C!.dimension(N)=0 then return []; fi; #ADDED FEB 2014
 
 ###########for finite cohomology with known exponent bound##
-if IsBound(C!.homologyExponent) then
+if IsBound(C!.homologyExponent) and N>0 then   # H^0 is not finite
 exp:=Factors(C!.homologyExponent);
 sexp:=Set(exp);
 H:=[];

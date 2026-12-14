@@ -111,7 +111,8 @@ if Length(arg)=2 then deg:=Minimum(5,arg[2]); else deg:=5; fi;
 pcgss:=[];
 sizes:=[];
 
-for k in [1,3,6,10,10] do
+#for k in [1,3,6,10,10] do
+for k in [1,3,6] do
 Q:=HAPPcgs(P,k);
 R:=ResolutionAnick(Q, deg);
 Add(pcgss,Pcgs(Q));

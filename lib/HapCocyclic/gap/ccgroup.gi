@@ -156,7 +156,7 @@ InstallMethod
    0,
 
    function( Cc )
-       return IdGroup( Image(IsomorphismPermGroup(Cc)) );
+       return IdGroup( Image(IsomorphismPermGroup(Cc), Cc) );
    end
 );
 

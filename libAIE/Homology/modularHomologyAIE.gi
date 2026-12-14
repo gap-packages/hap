@@ -344,7 +344,7 @@ Dimension:=C!.dimension;
 Boundary:=C!.boundary;
 
 if n<0 or Dimension(n)=0 then
-   H:=AbelianPcpGroup(0,[]);
+   H:=HAP_AbelianGroupForHomology([]);   # December 2026: pc group
    C!.abModHom[idx]:=rec(group:=H, cycles:=[], element:=z->One(H));
    return C!.abModHom[idx];
 fi;
@@ -360,7 +360,7 @@ else
    M1:=0;
 fi;
 if Length(K)=0 then
-   H:=AbelianPcpGroup(0,[]);
+   H:=HAP_AbelianGroupForHomology([]);   # December 2026: pc group
    C!.abModHom[idx]:=rec(group:=H, cycles:=[], element:=z->One(H));
    return C!.abModHom[idx];
 fi;
@@ -384,7 +384,7 @@ for i in [1..Length(Ksem.heads)] do
    h:=Ksem.heads[i];
    if h<>0 and not isBhead[i] then Add(cycles,Ksem.vectors[h]); fi;
 od;
-H:=AbelianPcpGroup(Length(cycles),ListWithIdenticalEntries(Length(cycles),prime));
+H:=HAP_AbelianGroupForHomology(ListWithIdenticalEntries(Length(cycles),prime));   # December 2026: pc group
 Hgens:=GeneratorsOfGroup(H);
 
 ## the rows of B and the cycles, indexed by their head column

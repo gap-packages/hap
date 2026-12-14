@@ -280,7 +280,7 @@ fi;
 k:=Length(K);
 
 if k=0 then
-   H:=AbelianPcpGroup(0,[]);
+   H:=HAP_AbelianGroupForHomology([]);   # December 2026: pc group if finite
    C!.abIntHom[idx]:=rec(group:=H, cycles:=[], element:=z->One(H));
    return C!.abIntHom[idx];
 fi;
@@ -299,7 +299,7 @@ fi;
 Kp:=Inverse(Q)*K;                   # Q is unimodular
 keep:=Filtered([1..k],i->d[i]<>1);
 orders:=d{keep};
-H:=AbelianPcpGroup(Length(keep),orders);
+H:=HAP_AbelianGroupForHomology(orders);   # December 2026: pc group if finite
 Hgens:=GeneratorsOfGroup(H);
 
 sem:=SemiEchelonMatTransformation(K);

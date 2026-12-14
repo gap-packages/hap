@@ -916,7 +916,7 @@ function(G)
 local p,S;
 if Order(G)=1 then return true; fi;
 for p in SSortedList(Factors(Order(G))) do
-S:=Image(IsomorphismPermGroup(G)); S:=SylowSubgroup(S,p);
+S:=Image(IsomorphismPermGroup(G),G); S:=SylowSubgroup(S,p);
 if not (IsCyclic(S) or IsQuaternionGroup(S))  then return false; fi;
 od;
 return true;

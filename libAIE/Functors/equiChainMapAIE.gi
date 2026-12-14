@@ -50,7 +50,7 @@ local
 	QisFinite,
 	Multmat,
         IDEL,
-	N,m,i,j,g,AlgRed;
+	N,m,i,j,g,AlgRed,BalancedMod;
 
 R:=arg[1];
 S:=arg[2];
@@ -130,7 +130,28 @@ fi;
 Charact:=Maximum(EvaluateProperty(R,"characteristic"),
                  EvaluateProperty(S,"characteristic"));
 
-if not IsPrime(Charact) then AlgRed:=AlgebraicReduction;
+## December 2026: option modulus := q (a prime power) lifts the chain map
+## mod q, i.e. a chain map Z/q (x) R --> Z/q (x) S, with coefficients kept
+## mod q by AlgebraicReduction(w,q). Allowed when R and S have
+## characteristic 0 or a multiple of q. Any two lifts are chain homotopic,
+## so the maps induced on homology with Z/q coefficients are the same.
+if IsPosInt(ValueOption("modulus")) and ValueOption("modulus")>1 then
+  if ForAll([R,S], X->EvaluateProperty(X,"characteristic")=0 or
+       EvaluateProperty(X,"characteristic") mod ValueOption("modulus")=0) then
+    Charact:=ValueOption("modulus");
+  fi;
+fi;
+
+## a coefficient c mod Charact, as -Charact/2 < c <= Charact/2, so that
+## MultiplyWord makes as few copies as possible (for -1 one copy, not
+## Charact-1)
+BalancedMod:=function(c)
+  c:=c mod Charact;
+  if 2*c>Charact then c:=c-Charact; fi;
+  return c;
+end;
+
+if Charact=0 then AlgRed:=AlgebraicReduction;      # was: not IsPrime(Charact)
 else
 AlgRed:=function(v) return AlgebraicReduction(v,Charact); end;
 fi;
@@ -175,7 +196,7 @@ List(HomotopyS(m-1,a[1]), t->[t[1],Mult(GhomQ(x[2]),t[2])])
       od;
 else
       for a in Collected(z) do
-      Append(u,MultiplyWord(a[2] mod Charact,
+      Append(u,MultiplyWord(BalancedMod(a[2]),
 List(HomotopyS(m-1,a[1]), t->[t[1],Mult(GhomQ(x[2]),t[2])])
 ));
       od;
@@ -201,7 +222,7 @@ v:=Collected(w);
 if Charact=0 then
 Apply(v,x->MultiplyWord(x[2],  mapgens(x[1],m)));
 else
-Apply(v,x->MultiplyWord(x[2] mod Charact,  mapgens(x[1],m)));
+Apply(v,x->MultiplyWord(BalancedMod(x[2]),  mapgens(x[1],m)));
 fi;
 v:= Concatenation(v);
 return AlgRed(v);

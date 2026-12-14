@@ -1,6 +1,6 @@
 #(C) Graham Ellis, 2005-2006
 
-if false then 
+if false then #This function is incorrect
 ######################################################
 ######################################################
 InstallGlobalFunction(HAP_SylowConjugatedHomomorphism,
@@ -122,8 +122,9 @@ fi;
 if Length(arg)>2 then p:=arg[3]; 
 else p:=0; 
 fi;
-if not (p=0 or IsPrimeInt(p)) then 
-Print("ERROR: third variable should be a prime integer. \n");
+#if not (p=0 or IsPrimeInt(p)) then 
+if not (p=0 or IsPrimePowerInt(p)) then
+Print("ERROR: third variable should be a prime power integer. \n");
 return fail;
 fi;
 
@@ -134,16 +135,23 @@ if N=0 and p>0 and not IsGroupHomomorphism(arg[1]) then return [p]; fi;
 
 if IsPrime(p) then
    Functor:=function(R) return TensorWithIntegersModP(R,p); end;
-else
-#For p=0 we must ensure that the Functor applies only to objects 
+else if IsPrimePowerInt(p) then
+#For p=0 or prime-power we must ensure that the functor applies only to objects
+   Functor:=function(R) return ContractedComplex(TensorWithIntegersModQ(R,p)); 
+   end;
+else 
    Functor:=function(R) return ContractedComplex(TensorWithIntegers(R)); end;
+fi;
 fi;
 
 #Functor2 can apply to arrows too
 if IsPrime(p) then
    Functor2:=function(R) return TensorWithIntegersModP(R,p); end;
+else if IsPrimePowerInt(p) then
+   Functor2:=function(R) return TensorWithIntegersModQ(R,p); end;
 else
    Functor2:=TensorWithIntegers;
+fi;
 fi;
 
 #####################################################################
@@ -250,7 +258,8 @@ HomologyPrimePowerGroup:=function()
 local
 		R, C;
 
-R:=ResolutionAnick(G,N+1);   #MyBestPcgs
+R:=ResolutionAnick(G,N+1);   #MyBestPcgs does not help
+#R:=ResolutionAnick(HAPSylowSubgroup(G,PrimePGroup(G),6),N+1);
 C:=Functor(R);
 return Homology(C,N);
 
@@ -289,24 +298,29 @@ fi;
 if N=1 and IsPrimeInt(p) then
 S:=AbelianInvariants(G);
 S:=Filtered(S,k->not Gcd(p,k)=1);
-return List([1..Length(S)],k->p);
+return List(S,k->Gcd(k,p));
 fi;
 ##################################
 
-if IsPrime(p) then
-S:=HAPSylowSubgroup(G,p,N);
-if not p in Set(Factors(Order(G))) then return []; fi;
-if Set(Factors(Order(G)))=[p] then
-R:=ResolutionAnick(S,N+1,p);
+if IsPrimePowerInt(p) then
+if not PrimeBase(p) in Set(Factors(Order(G))) then return []; fi;
+S:=SylowSubgroup(G,PrimeBase(p));
+#S:=HAPBestPcgs(SylowSubgroup(G,PrimeBase(p)),N);
+if Set(Factors(Order(G)))=[PrimeBase(p)] then
+R:=ResolutionAnick(S,N+1,p);   #This line is never reached!!!
 C:=Functor(R);
 #C:=Target(ChainComplexEquivalenceOfChainComplex(C,p)[1]);
+if IsPrime(p) then
 return List([1..Homology(C,N)],i->p);
+else
+return Homology(C,N);
+fi;
 fi;
 
 #R:=ResolutionPrimePowerGroup(S,N+1);
 R:=ResolutionAnick(S,N+1);
 #return PrimePartDerivedFunctorViaSubgroupChain(G,R,Functor2,N);
-return PrimePartDerivedFunctor(G,R,Functor2,N);
+return PrimePartDerivedFunctor(G,R,Functor2,N : modulus:=p);
 fi;
 
 
@@ -316,7 +330,8 @@ primes:= SSortedList(Factors(Order(G)));
 t:=Runtime();
 for q in primes do
 
-S:=HAPSylowSubgroup(G,q,N);
+#S:=HAPSylowSubgroup(G,q,N);
+S:=SylowSubgroup(G,q);
 
 ##################Need to experiment to find a reasonable general choice here!!
 #R:=ResolutionNormalSeries(LowerCentralSeries(S),N+1);
@@ -326,17 +341,19 @@ S:=HAPSylowSubgroup(G,q,N);
 R:=AnickResolutionOfSylow(G,q,N+1);
 ##################
 #R:=TietzeReducedResolution(R);
-H:=Homology(Functor(R),N);
-if IsInt(H) then
-	if H=0 then H:=[]; else H:=[H]; fi;
-fi;
 
 if Order(Centralizer(G,S))=Order(Center(S))*Order(G)/Order(S) then
-   C:=Functor(R);
+
+H:=Homology(Functor(R),N);
+if IsInt(H) then
+        if H=0 then H:=[]; else H:=[H]; fi;
+fi;
+
+   #C:=Functor(R);
    #H:=Homology(ChainComplexEquivalence(C)[1]!.target,N);   # small complex
-   if IsInt(H) then
-           if H=0 then H:=[]; else H:=[H]; fi;
-   fi;
+   #if IsInt(H) then
+   #        if H=0 then H:=[]; else H:=[H]; fi;
+   #fi;
    Append(TorsionCoeffs,H);
 else
    Append(TorsionCoeffs,
@@ -388,9 +405,10 @@ end;
 HomologyNilpotentPcpGroup:=function()
 local R, C;
 
-if IsFinite(R!.group) then
+if IsFinite(G) then
    #R:=ResolutionAnick(G,N+1);
-   return HomologyGenericGroup();
+   #return HomologyGenericGroup();
+   return GroupHomology(Image(IsomorphismPcGroup(G)),N,p);
 else
    R:=ResolutionNilpotentGroup(G,N+1);;
    C:=Functor(R);
@@ -437,7 +455,7 @@ return HomologySpaceGroup(); fi;
 
 if IsFinite(G) then
 
-   if p>0 and not p in Factors(Order(G)) then return []; 
+   if p>0 and not PrimeBase(p) in Factors(Order(G)) then return []; 
    fi;
 
    if IsAbelian(G) then

@@ -10,7 +10,7 @@ local
 if n <0 then return false; fi;
 
 ###########for finite homology of known exponent##
-if IsBound(C!.homologyExponent) then
+if IsBound(C!.homologyExponent) and n>0 then   # H_0 is not finite
 exp:=Factors(C!.homologyExponent);
 sexp:=Set(exp);
 H:=[];
