@@ -1,0 +1,41 @@
+
+gap> K:=ContractibleGcomplex("SL(6,Z)");;
+gap> C:=TensorWithIntegers(K);;
+Warning: returned chain complex omits 2-torsion summands.
+gap> List([0..15],C!.dimension);
+[ 7, 14, 27, 114, 434, 970, 1270, 1132, 815, 460, 169, 43, 18, 10, 3, 0 ]
+
+gap> C1:=ContractedComplex(C);;
+gap> List([0..15],C1!.dimension);
+[ 1, 0, 2, 12, 57, 114, 118, 137, 173, 118, 45, 23, 13, 7, 2, 0 ]
+
+gap> C2:=C;;
+gap> for r in [2,4,8,16,32,64] do
+> C2:=ContractedComplex(C2,r);;
+> od;
+gap> List([0..15],C2!.dimension);
+[ 1, 0, 0, 1, 3, 27, 72, 113, 130, 78, 16, 6, 8, 7, 2, 0 ]
+
+gap> C3:=ContractedComplex(C,infinity);;
+gap> List([0..15],C3!.dimension);
+[ 1, 0, 0, 1, 23, 61, 109, 134, 125, 71, 12, 6, 8, 7, 2, 0 ]
+
+gap> D1:=DualComplex(C);;
+gap> D1:=ContractedComplex(D1);;
+gap> D1:=DualComplex(D1);;
+gap> List([0..15],D1!.dimension);
+[ 1, 0, 0, 1, 12, 61, 70, 58, 87, 79, 39, 14, 9, 7, 2, 0 ]
+
+gap> D2:=DualComplex(C);;
+gap> for r in [2,4,8,16,32,64] do
+> D2:=ContractedComplex(D2,r);
+> od;;
+gap> D2:=DualComplex(D2);;
+gap> List([0..15],D2!.dimension);
+[ 1, 0, 0, 3, 71, 207, 227, 156, 91, 31, 10, 6, 8, 7, 2, 0 ]
+
+gap> D3:=DualComplex(C);;
+gap> D3:=ContractedComplex(D3,infinity);;
+gap> D3:=DualComplex(D3);;
+gap> List([0..15],D3!.dimension);
+[ 1, 0, 0, 3, 24, 78, 133, 128, 114, 76, 16, 6, 8, 7, 2, 0 ]

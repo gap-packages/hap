@@ -1,0 +1,28 @@
+gap> G:=SmallGroup(64,138);;
+gap> GG:=Image(IsomorphismPermGroup(G),G);;
+
+gap> timing:=Runtime();;
+gap> R:=ResolutionAnick(GG,9);;
+gap> C:=TensorWithIntegers(R);;
+gap> H:=List([0..8],n->Homology(C,n));; #compute homology to degree 8
+gap> timing:=Runtime()-timing;
+130
+
+gap> timing:=Runtime();;
+gap> R:=ResolutionAnick(G,9);;
+gap> C:=TensorWithIntegers(R);;
+gap> H:=List([0..8],n->Homology(C,n));; #compute homology to degree 8
+gap> timing:=Runtime()-timing;
+476
+
+gap> GroupHomology(MathieuGroup(12),6);; time; #compute degree-6 homology
+1752
+
+gap> GroupHomology(MathieuGroup(12),6);; time; #compute degree-6 homology
+4187
+
+gap> GroupHomology(MathieuGroup(12),6,2);; time; #compute degree-6 mod-2 homology
+684
+
+gap> GroupHomology(MathieuGroup(12),6,2);; time; #compute degree-6 mod-2 homology
+1469

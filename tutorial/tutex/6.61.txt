@@ -1,0 +1,15 @@
+
+gap> a:=(2,7,3,9,5)(4,10,6,11,8);;
+gap> b:=(1,2,3)(4,7,10)(5,9,11)(6,8,12);;
+gap> G:=Group(a,b);;
+gap> StructureDescription(G);
+"A5"
+
+gap> K:=PolytopalComplex(G,[1,0,0,0,0,0,0,0,0,0,0,0]);;
+gap> R:=FreeGResolution(K,10);;
+gap> List([0..10],R!.dimension);
+[ 1, 4, 10, 21, 33, 46, 54, 57, 62, 67, 74 ]
+
+gap> R:=FreeGResolution(K,10);;
+gap> Homology(TensorWithIntegers(R),8);
+[ 2, 2 ]

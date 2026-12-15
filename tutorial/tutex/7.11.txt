@@ -1,0 +1,42 @@
+gap> G:=SmallGroup(64,138);;
+gap> GG:=Image(IsomorphismPermGroup(G));;
+
+gap> R1:=ResolutionFiniteGroup(GG,15) mod 2;
+Resolution of length 15 in characteristic 2 for Group(
+[ (3,7), (3,7)(5,8), (1,2)(3,5)(4,6)(7,8), (1,3)(2,5)(4,7)(6,8), (1,4)(3,7), 
+  (1,4)(2,6)(3,7)(5,8) ]) . 
+
+gap> R1_a:=ResolutionFiniteGroup(GG,15,false,2);; #same algorithm as R1 but working mod 2 throughout
+
+gap> R2:=ResolutionAnick(G,15,2);
+Resolution of length 15 in characteristic 2 for &lt;pc group of size 64 with 
+6 generators> . 
+
+gap> R3:=ResolutionPrimePowerGroup(G,15);
+Resolution of length 15 in characteristic 2 for &lt;pc group of size 64 with 
+6 generators> . 
+
+gap> R4:=ResolutionPrimePowerGroup(G,15 : engine := "groebner"); #calls Green-King C code
+Resolution of length 15 in characteristic 2 for &lt;pc group of size 64 with 
+6 generators> . 
+
+gap> List([0..15],R1!.dimension);
+[ 1, 5, 11, 19, 30, 45, 64, 84, 106, 135, 182, 253, 342, 438, 537, 648 ]
+gap> List([0..15],R1_a!.dimension);
+[ 1, 5, 11, 19, 32, 50, 70, 90, 114, 144, 185, 245, 319, 387, 448, 583 ]
+gap> List([0..15],R2!.dimension);
+[ 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, 
+  11628, 15504 ]
+gap> List([0..15],R3!.dimension);
+[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 142, 173, 208, 248, 292 ]
+gap> List([0..15],R4!.dimension);
+[ 1, 3, 7, 12, 19, 28, 40, 54, 71, 91, 115, 142, 173, 208, 248, 292 ]
+
+gap> A:=ModPCohomologyRing(R1);
+&lt;algebra of dimension 1212 over GF(2)>
+gap> A:=ModPCohomologyRing(R2);
+&lt;algebra of dimension 1212 over GF(2)>
+gap> A:=ModPCohomologyRing(R4);
+&lt;algebra of dimension 1504 over GF(2)>
+gap> 1504 - Length(Filtered(Basis(A),x->A!.degree(x)=15));
+1212

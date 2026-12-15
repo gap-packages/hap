@@ -1,0 +1,20 @@
+gap> G:=MathieuGroup(12);;
+gap> GroupHomology(G,6);time;
+[ 2, 2, 2 ]
+3988
+
+gap> G:=MathieuGroup(12);;
+gap> P:=SylowSubgroup(G,2);;tm:=time;
+9
+gap> R:=ResolutionAnick(HAPBestPcgs(P),7);;tm:=tm+time;
+107
+gap> PrimePartDerivedFunctor(G,R,TensorWithIntegers,6,false);tm:=tm+time;
+[ 2, 2, 2 ]
+3006
+gap> P:=SylowSubgroup(G,3);;tm:=tm+time;
+3014
+gap> R:=ResolutionAnick(HAPBestPcgs(P),7);;tm:=tm+time;
+3073
+gap> PrimePartDerivedFunctor(G,R,TensorWithIntegers,6,false);tm:=tm+time;
+[  ]
+3117
