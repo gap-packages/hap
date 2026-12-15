@@ -8,5 +8,6 @@ ReadPackageHap( "lib/Orru/sl4methods.gi");
 ReadPackageHap( "lib/Orru/slnmethods.gi");
 ReadPackageHap( "lib/Orru/SparseSNF.gi");
 ReadPackageHap( "lib/Orru/heckesl3.gi");
+ReadPackageHap( "lib/Orru/quadraticIntegers.gi");
 
 
