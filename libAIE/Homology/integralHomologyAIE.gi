@@ -1,6 +1,48 @@
 #(C) Graham Ellis, 2005-2006
 
 #####################################################################
+#####################################################################
+## December 2026.
+## HAP_SmithColumnTransform(Rels): [d, Q] with Q unimodular (k x k) such that
+## Rels*Q is row-equivalent (by unimodular row operations) to the k-column
+## matrix with d[j] in position (j,j) and zeros elsewhere (d[j]=0: free).
+BindGlobal("HAP_SmithColumnTransform",
+function(Rels)
+local k, H, piv, unit, other, T, i, Q1, M, S, snf, C, Q, d, j, t, rows;
+k:=Length(Rels[1]);
+H:=HermiteNormalFormIntegerMat(Rels);
+H:=Filtered(H,r->not IsZero(r));
+piv:=List(H,r->PositionNonZero(r));
+unit:=Filtered([1..Length(H)],i->H[i][piv[i]]=1);
+## T: rows piv[i] (i unit) replaced by H[i]; unitriangular, so unimodular
+T:=IdentityMat(k);
+for i in unit do T[piv[i]]:=ShallowCopy(H[i]); od;
+Q1:=Inverse(T);
+rows:=Filtered([1..Length(H)],i->not i in unit);
+other:=Difference([1..k],piv{unit});
+d:=ListWithIdenticalEntries(k,0);
+for i in unit do d[piv[i]]:=1; od;
+Q:=Q1;
+if Length(other)>0 then
+  if Length(rows)>0 then
+    S:=List(rows,i->(H[i]*Q1){other});
+    snf:=SmithNormalFormIntegerMatTransforms(S);
+    C:=snf.coltrans;
+    for t in [1..Minimum(Length(rows),Length(other))] do
+      d[other[t]]:=AbsInt(snf.normal[t][t]);
+    od;
+    ## apply C to the columns 'other' of Q1
+    M:=List(Q1,r->r{other}*C);
+    Q:=MutableCopyMat(Q1);
+    for j in [1..k] do Q[j]{other}:=M[j]; od;
+  fi;
+fi;
+return [d,Q];
+end);
+#####################################################################
+#####################################################################
+
+#####################################################################
 InstallGlobalFunction(IntegralHomology,
 function(X,n)
 local
@@ -288,13 +330,13 @@ fi;
 if Length(Rels)=0 then
    Q:=IdentityMat(k); d:=ListWithIdenticalEntries(k,0);
 else
-   ## Smith form of the transpose with row transforms only, which is
-   ## much faster than asking for column transforms: P*Rels^T = D,
-   ## so Rels*Q = D^T with Q = P^T unimodular.
-   snf:=NormalFormIntMat(TransposedMat(Rels),2+4);
-   Q:=TransposedMat(snf.rowtrans);
-   d:=List([1..k],i->0);
-   for i in [1..snf.rank] do d[i]:=AbsInt(snf.normal[i][i]); od;
+   ## December 2026 fix: this used NormalFormIntMat(TransposedMat(Rels),2+4),
+   ## which is the Hermite form (the Smith bit is 1), not the Smith form,
+   ## and gave e.g. the wrong H_3(W(E8)). A Smith form with transforms of
+   ## the whole matrix is very slow, so HAP_SmithColumnTransform takes the
+   ## Hermite form, uses its unit pivots, and takes a Smith form of the rest.
+   snf:=HAP_SmithColumnTransform(Rels);
+   d:=snf[1]; Q:=snf[2];
 fi;
 Kp:=Inverse(Q)*K;                   # Q is unimodular
 keep:=Filtered([1..k],i->d[i]<>1);
