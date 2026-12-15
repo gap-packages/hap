@@ -455,6 +455,31 @@ Resolution of length 30 in characteristic
 
 </pre></div>
 
+<p>The following commands illustrate user guided choices in the computation of the <span class="SimpleMath">2</span>-part <span class="SimpleMath">H_n(M_23, Z)_(2)</span> of the integral homology and the mod-<span class="SimpleMath">2</span> homology <span class="SimpleMath">H_n(M_23, Z_2)</span> of the Mathieu group <span class="SimpleMath">M_23</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=MathieuGroup(23);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=SylowSubgroup(G,2);;</span>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r:=GeneratorsForResolutionFiniteGroup(P,40,7);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(r.generators, 8 : strategy:=r.strategy);</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=7;;PrimePartDerivedFunctor(G,R,TensorWithIntegers,n);</span>
+[ 16 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F:=function(R); return TensorWithIntegersModP(R,2); end;;</span>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r:=GeneratorsForResolutionFiniteGroup(P,40,7 : modulus:=2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(r.generators, 11 : strategy:=r.strategy,modulus:=2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=10;;PrimePartDerivedFunctor(G,R,F,n);</span>
+[ 2 ]
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionPrimePowerGroup(Group(r.generators),15);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n:=13;;PrimePartDerivedFunctor(G,R,F,n);</span>
+[ 2, 2 ]
+
+</pre></div>
+
 <p><a id="X842E93467AD09EC1" name="X842E93467AD09EC1"></a></p>
 
 <h5>7.1-4 <span class="Heading">Computation of an induced homology homomorphism</span></h5>
