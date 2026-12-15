@@ -1,37 +1,56 @@
 #!/bin/sh
+# Generate HAP's Makefile from Makefile.in.
+#
+#   ./configure                         GAP two directories up, else gac on PATH
+#   ./configure path/to/gap             GAP in path/to/gap
+#   ./configure --with-gaproot=PATH     the same (used by GAP CI)
+#
+# gac is needed only for the optional C code of ResolutionAnick. If it is
+# not found, a Makefile is still written, so that gk/install-groebner.sh
+# (which needs only a C compiler) can be used; "make" then reports that gac
+# is missing.
 
 GAPROOT=""
 
-# Parse arguments (specifically --with-gaproot=PATH used by GAP CI)
 for option in "$@"; do
     case "$option" in
-        --with-gaproot=*)
-            GAPROOT="${option#--with-gaproot=}"
-            ;;
+        --with-gaproot=*) GAPROOT="${option#--with-gaproot=}" ;;
+        -*) ;;
+        *) GAPROOT="$option" ;;
     esac
 done
 
-# Locate gac using GAPROOT if provided, otherwise check PATH
+# Default: GAP two directories up, as for most GAP packages
+if [ -z "$GAPROOT" ] && { [ -x ../../gac ] || [ -x ../../bin/gac.sh ]; }; then
+    GAPROOT=../..
+fi
+
+GAC_PATH=""
 if [ -n "$GAPROOT" ]; then
     if [ -x "$GAPROOT/gac" ]; then
         GAC_PATH="$GAPROOT/gac"
     elif [ -x "$GAPROOT/bin/gac.sh" ]; then
         GAC_PATH="$GAPROOT/bin/gac.sh"
     else
-        echo "Error: gac compiler not found in GAPROOT ($GAPROOT)." >&2
-        exit 1
+        echo "Warning: gac compiler not found in GAPROOT ($GAPROOT)." >&2
     fi
 else
     GAC_PATH=$(command -v gac)
     if [ -z "$GAC_PATH" ]; then
-        echo "Error: gac compiler not found in PATH. Try --with-gaproot=PATH." >&2
-        exit 1
+        echo "Warning: gac compiler not found in ../.. or on PATH." >&2
     fi
 fi
 
-echo "Found gac at $GAC_PATH"
+if [ -n "$GAC_PATH" ]; then
+    # absolute path, so the Makefile still works if GAPROOT was relative
+    GAC_PATH="$(cd "$(dirname "$GAC_PATH")" && pwd)/$(basename "$GAC_PATH")"
+    echo "Found gac at $GAC_PATH"
+else
+    echo "  The C code for ResolutionAnick cannot be compiled until you run" >&2
+    echo "  ./configure path/to/gap  (the directory containing GAP's gac)." >&2
+    echo "  The Groebner option (sh gk/install-groebner.sh) does not need gac." >&2
+    GAC_PATH="sh -c 'echo \"HAP: gac not found; run ./configure path/to/gap first.\" >\\/dev\\/stderr; exit 1' gac"
+fi
 
-# Generate Makefile from Makefile.in
 sed "s|@GAC@|$GAC_PATH|g" Makefile.in > Makefile
 echo "Makefile generated successfully."
-

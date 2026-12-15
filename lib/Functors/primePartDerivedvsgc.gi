@@ -31,12 +31,16 @@ fi;
 
 charac:=EvaluateProperty(F(R),"characteristic");
 if charac=0 then
-x:=IntegralHomology("HomologyAsFpGroup",n);       #Modified December 2024
+if Length(Homology(C,n))=0 then return []; fi;        #added Dec 2026 to
+ HP:=Range(Homology(F(EquivariantChainMap(R,R,        #be complient with
+         GroupHomomorphismByFunction(P,P,x->x))),n)); #AIE
+#x:=IntegralHomology("HomologyAsFpGroup",n);       #Modified December 2024
 else
 x:=ModularHomology("HomologyAsFpGroup",n);       #Modified December 2024
-fi;
+
 HP:=x(F(R),n);
 HP:=HP.fpgroup;
+fi;
 if Length(AbelianInvariants(HP))=0 then return []; fi;
 HPrels:=[Identity(HP)];
 ####################################

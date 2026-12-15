@@ -342,12 +342,10 @@ R:=AnickResolutionOfSylow(G,q,N+1);
 ##################
 #R:=TietzeReducedResolution(R);
 
-if Order(Centralizer(G,S))=Order(Center(S))*Order(G)/Order(S) then
 
 H:=Homology(Functor(R),N);
-if IsInt(H) then
-        if H=0 then H:=[]; else H:=[H]; fi;
-fi;
+if IsInt(H) then if H=0 then H:=[]; else H:=[H]; fi;fi;
+if Order(Centralizer(G,S))=Order(Center(S))*Order(G)/Order(S) or Length(H)=0 then
 
    #C:=Functor(R);
    #H:=Homology(ChainComplexEquivalence(C)[1]!.target,N);   # small complex
@@ -356,9 +354,16 @@ fi;
    #fi;
    Append(TorsionCoeffs,H);
 else
-   Append(TorsionCoeffs,
-   #PrimePartDerivedFunctorViaSubgroupChain(G,R,Functor2,N));
-   PrimePartDerivedFunctor(G,R,Functor2,N));
+   if (not IsAbelian(S)) and Index(G,Normalizer(G,S))> 5000  
+                                                      #Dec 2026: need to figure 
+   then                                               #if 5000 is the optimal 
+                                                      #setting 
+      Append(TorsionCoeffs,
+      PrimePartDerivedFunctorViaSubgroupChain(G,R,Functor2,N));
+   else
+      Append(TorsionCoeffs,
+      PrimePartDerivedFunctor(G,R,Functor2,N)); 
+   fi;
 fi;
 #Print("q=", q, "  |S|=", Size(S), "  ", Runtime()-t, " ms\n");
 od;

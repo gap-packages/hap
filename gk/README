@@ -1,0 +1,48 @@
+Optional Groebner engine for HAP
+================================
+
+This directory is used by the option
+
+    ResolutionPrimePowerGroup(G, n : engine := "groebner");
+
+which computes minimal mod-p resolutions of a p-group G with the Groebner
+basis method of David J. Green, using C code by David Green and Simon King.
+Without it, ResolutionPrimePowerGroup works as usual, with its default
+linear-algebra method. The HAP tutorial has an example of the option.
+
+The C code is not part of HAP. It is downloaded from
+
+    https://github.com/simon-king-jena/SharedMeatAxe        (version v1.0.3)
+    https://github.com/sagemath/modular_resolution          (version 1.1)
+
+Both are released under the GNU General Public License, version 2 or later.
+Please credit David Green and Simon King when you use this option.
+
+Installing
+----------
+
+You need an internet connection, git, a C compiler, make, autoconf,
+automake and libtool. In the HAP directory type
+
+    ./configure
+    sh gk/install-groebner.sh
+
+(If ./configure has already been run, only the second line is needed.)
+The script downloads the two repositories into this directory, compiles
+them and installs the programs into gk/install/bin. It takes about a
+minute. It can be run again at any time; it reuses the downloads.
+
+To try newer versions than the ones tested with HAP:
+
+    SMA_VERSION=master MODRES_VERSION=master sh gk/install-groebner.sh
+
+Files
+-----
+
+    install-groebner.sh   downloads and builds the C code
+    resdriver.c           HAP's small driver program (hap_resdriver),
+                          compiled against the two libraries
+    install/              created by the build; can be deleted with
+                          "make groebner-clean" in the HAP directory
+
+If the build fails, the output is in gk/build.log.
