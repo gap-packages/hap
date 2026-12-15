@@ -10,8 +10,9 @@
   [10XResolutionPrimePowerGroup(G,n)[110X.  The  default  computation uses GAP's linear
   algebra  routines which are fine for small groups in low degrees. The option
   [10X  engine  :=  "groebner"  [110X calls the much faster Groebner basis C library of
-  David  Green and Simon King [GK22]. For difficult groups it is better to use
-  the full C implementation directly via its SageMath interface [GK18].[133X
+  David  Green  and  Simon  King  [GK22].  (See this README ([7X../gk/README[107X) for
+  installation  instructions.)  For  difficult  groups it is better to use the
+  full C implementation directly via its SageMath interface [GK18].[133X
   
   [33X[0;0YThe following example computes resolutions for [22XG=SmallGroup(64,138)[122X and uses
   them  to  repeatedly  calculate  the first few degrees of the algebra [22XH^∗(G,
@@ -25,6 +26,8 @@
     [4X[28XResolution of length 15 in characteristic 2 for Group([128X[104X
     [4X[28X[ (3,7), (3,7)(5,8), (1,2)(3,5)(4,6)(7,8), (1,3)(2,5)(4,7)(6,8), (1,4)(3,7), [128X[104X
     [4X[28X  (1,4)(2,6)(3,7)(5,8) ]) . [128X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27XR1_a:=ResolutionFiniteGroup(GG,15,false,2);; #same algorithm as R1 but working mod 2 throughout[127X[104X
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XR2:=ResolutionAnick(G,15,2);[127X[104X
     [4X[28XResolution of length 15 in characteristic 2 for <pc group of size 64 with [128X[104X
@@ -40,6 +43,8 @@
     [4X[28X[128X[104X
     [4X[25Xgap>[125X [27XList([0..15],R1!.dimension);[127X[104X
     [4X[28X[ 1, 5, 11, 19, 30, 45, 64, 84, 106, 135, 182, 253, 342, 438, 537, 648 ][128X[104X
+    [4X[25Xgap>[125X [27XList([0..15],R1_a!.dimension);[127X[104X
+    [4X[28X[ 1, 5, 11, 19, 32, 50, 70, 90, 114, 144, 185, 245, 319, 387, 448, 583 ][128X[104X
     [4X[25Xgap>[125X [27XList([0..15],R2!.dimension);[127X[104X
     [4X[28X[ 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, [128X[104X
     [4X[28X  11628, 15504 ][128X[104X

@@ -69,7 +69,7 @@
 
 <h4>8.1 <span class="Heading">Mod-<span class="SimpleMath">p</span> resolutions for finite <span class="SimpleMath">p</span>-groups</span></h4>
 
-<p>Any <span class="SimpleMath">ZG</span>-resolution <span class="SimpleMath">R</span> can be converted to an <span class="SimpleMath">F_pG</span>-resolution <span class="SimpleMath">S</span> with <span class="SimpleMath">F_p</span> the field of <span class="SimpleMath">p</span> elements by using the command <code class="code">S := R mod p</code>. For a finite <span class="SimpleMath">p</span>-group <span class="SimpleMath">G</span> one can compute a minimal <span class="SimpleMath">F_pG</span>-resolution using the command <code class="code">ResolutionPrimePowerGroup(G,n)</code>. The default computation uses GAP's linear algebra routines which are fine for small groups in low degrees. The option <code class="code"> engine := "groebner" </code> calls the much faster Groebner basis C library of David Green and Simon King <a href="chapBib.html#biBgreenking2">[GK22]</a>. For difficult groups it is better to use the full C implementation directly via its SageMath interface <a href="chapBib.html#biBgreenking">[GK18]</a>.</p>
+<p>Any <span class="SimpleMath">ZG</span>-resolution <span class="SimpleMath">R</span> can be converted to an <span class="SimpleMath">F_pG</span>-resolution <span class="SimpleMath">S</span> with <span class="SimpleMath">F_p</span> the field of <span class="SimpleMath">p</span> elements by using the command <code class="code">S := R mod p</code>. For a finite <span class="SimpleMath">p</span>-group <span class="SimpleMath">G</span> one can compute a minimal <span class="SimpleMath">F_pG</span>-resolution using the command <code class="code">ResolutionPrimePowerGroup(G,n)</code>. The default computation uses GAP's linear algebra routines which are fine for small groups in low degrees. The option <code class="code"> engine := "groebner" </code> calls the much faster Groebner basis C library of David Green and Simon King <a href="chapBib.html#biBgreenking2">[GK22]</a>. (See this <span class="URL"><a href="../gk/README">README</a></span> for installation instructions.) For difficult groups it is better to use the full C implementation directly via its SageMath interface <a href="chapBib.html#biBgreenking">[GK18]</a>.</p>
 
 <p>The following example computes resolutions for <span class="SimpleMath">G=SmallGroup(64,138)</span> and uses them to repeatedly calculate the first few degrees of the algebra <span class="SimpleMath">H^∗(G, F_2)</span>.</p>
 
@@ -82,6 +82,8 @@
 Resolution of length 15 in characteristic 2 for Group(
 [ (3,7), (3,7)(5,8), (1,2)(3,5)(4,6)(7,8), (1,3)(2,5)(4,7)(6,8), (1,4)(3,7), 
   (1,4)(2,6)(3,7)(5,8) ]) . 
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R1_a:=ResolutionFiniteGroup(GG,15,false,2);; #same algorithm as R1 but working mod 2 throughout</span>
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R2:=ResolutionAnick(G,15,2);</span>
 Resolution of length 15 in characteristic 2 for &lt;pc group of size 64 with 
@@ -97,6 +99,8 @@ Resolution of length 15 in characteristic 2 for &lt;pc group of size 64 with
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],R1!.dimension);</span>
 [ 1, 5, 11, 19, 30, 45, 64, 84, 106, 135, 182, 253, 342, 438, 537, 648 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],R1_a!.dimension);</span>
+[ 1, 5, 11, 19, 32, 50, 70, 90, 114, 144, 185, 245, 319, 387, 448, 583 ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..15],R2!.dimension);</span>
 [ 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, 
   11628, 15504 ]
