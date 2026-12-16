@@ -6,7 +6,7 @@ InstallGlobalFunction(CR_ChainMapFromCocycle,
 function(R,f,p,n)
 local 
 	DimensionR,BoundaryR, HomotopyR, EltsG, Mult,
-	map, mapgens, ChainMap, mapgensRec, IDEN, m,i,g;
+	map, mapgens, ChainMap, mapgensRec, IDEN, m,i;
 
 DimensionR:=R!.dimension;
 BoundaryR:=R!.boundary;
@@ -22,10 +22,7 @@ mapgensRec:=[];
 for m in [0..n] do
 mapgensRec[m+1]:=[];
 for i in [1..DimensionR(p+m)] do
-mapgensRec[m+1][i]:=[];
-for g in [1..Length(EltsG)] do
-mapgensRec[m+1][i][g]:=0;
-od;
+mapgensRec[m+1][i]:=[];   #Dec 2026: filled on demand; EltsG can grow or be infinite
 od;
 od;
 
@@ -42,7 +39,7 @@ end;
 mapgens:=function(x,m)		#R_{p+m}-->R{m} for m>=0.
 local z,u,a,y;
 
-if mapgensRec[m+1][AbsoluteValue(x[1])][x[2]]=0 then
+if not IsBound(mapgensRec[m+1][AbsoluteValue(x[1])][x[2]]) then
 
 if not x[2]=IDEN then 
 z:=ShallowCopy(mapgens([x[1],IDEN],m));   #Changed August 2014

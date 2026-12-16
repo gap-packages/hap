@@ -123,6 +123,7 @@ fi;
 CycleToClass:=function(v)
 local u, i;
 
+if Length(TorsionCoefficients)=0 then return []; fi; #Dec 2026
 u:=SolutionMat(BasisKerd1,v);
 u:=ColMat*u;
 u:=RemoveRowsMat*u;
@@ -138,9 +139,10 @@ end;
 #####################################################################
 
 #####################################################################
-ClassToCycle:=function(u)
-local v,w, i, temp;
+ClassToCycle:=function(uu)
+local u,v,w, i, temp;
 
+u:=ShallowCopy(uu);	#Dec 2026: do not change the caller's vector
 for i in [1..Length(u)] do
 if TorsionCoefficients[i]>0 then
 u[i]:=u[i] mod TorsionCoefficients[i];     
@@ -157,7 +159,7 @@ v[i] := u[ temp ];
 fi;
 od;
 
-v:=InvColMat*v;
+if Length(v)>0 then v:=InvColMat*v; fi;	#Dec 2026: H^n can be 0
 
 w:=[];
 for i in [1..Dimension(n)] do
@@ -190,6 +192,8 @@ InstallGlobalFunction(CR_IntegralCohomology,
 function(R,n)
 local A, i, Smith, TorsionCoefficients;
 
+if n<0 then return []; fi;	#Dec 2026
+if n=0 then return [0]; fi;	#Dec 2026
 A:=CR_CocyclesAndCoboundaries(R,n);
 Smith:= SmithNormalFormIntegerMat(A.boundariesCoefficients);
 

@@ -1,10 +1,10 @@
-<Chapter><Heading>Cohomology rings and Steenrod operations for groups</Heading>
+<Chapter Label="secSteenrod"><Heading>Cohomology rings and Steenrod operations for groups</Heading>
 
 	<Section><Heading>Mod-<M>p</M> resolutions for finite <M>p</M>-groups</Heading>
 
 		Any <M>\mathbb ZG</M>-resolution <M>R</M> can be converted 
 			to an <M>\mathbb F_pG</M>-resolution <M>S</M> with <M>\mathbb F_p</M> the field of 
-			<M>p</M> elements by using the command <Code>S := R mod p</Code>. For a finite <M>p</M>-group <M>G</M> one can compute a minimal <M>\mathbb F_pG</M>-resolution using the command <Code>ResolutionPrimePowerGroup(G,n)</Code>. The default computation uses GAP's linear algebra routines which are fine for small groups in low degrees. The option <Code> engine := "groebner" </Code>  calls the much faster Groebner basis  C library  of David Green and Simon King <Cite Key="greenking2"/>. For difficult groups it is better to use the full C implementation directly  via its SageMath interface <Cite Key="greenking"/>.
+			<M>p</M> elements by using the command <Code>S := R mod p</Code>. For a finite <M>p</M>-group <M>G</M> one can compute a minimal <M>\mathbb F_pG</M>-resolution using the command <Code>ResolutionPrimePowerGroup(G,n)</Code>. The default computation uses GAP's linear algebra routines which are fine for small groups in low degrees. The option <Code> engine := "groebner" </Code>  calls the much faster Groebner basis  C library  of David Green and Simon King <Cite Key="greenking2"/>. (See this <URL><Link>../gk/README</Link><LinkText>README</LinkText></URL> for installation instructions.) For difficult groups it is better to use the full C implementation directly  via its SageMath interface <Cite Key="greenking"/>.
 
 			<P/>The following example computes resolutions for
 			<M>G=SmallGroup(64,138)</M> and uses them to repeatedly calculate the first few degrees of the algebra <M>H^\ast(G,\mathbb F_2)</M>.

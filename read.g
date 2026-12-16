@@ -327,10 +327,13 @@ ReadPackageHap( "lib/ArtinCoxeter/noncrossing.gi");
 
 
 #################### COHOMOLOGY RINGS ###############################
-ReadPackageHap( "lib/Rings/intCoh.gi");
-ReadPackageHap( "lib/Rings/cocycleChainMap.gi");
+#ReadPackageHap( "lib/Rings/intCoh.gi");
+ReadPackageHap( "libAIE/Rings/intCohAIE.gi");
+#ReadPackageHap( "lib/Rings/cocycleChainMap.gi");
+ReadPackageHap( "libAIE/Rings/cocycleChainMapAIE.gi");
 ReadPackageHap( "lib/Rings/cupProduct.gi");
-ReadPackageHap( "lib/Rings/integralGens.gi");
+#ReadPackageHap( "lib/Rings/integralGens.gi");
+ReadPackageHap( "libAIE/Rings/integralGensAIE.gi");
 
 ################### POLYMAKE #######################################
 ReadPackageHap( "lib/Polymake/aspherical.gi");

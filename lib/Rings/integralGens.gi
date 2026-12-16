@@ -4,12 +4,16 @@
 InstallGlobalFunction(IntegralRingGenerators,
 function(R,n)
 local
-		Gens, Cups, cupProd, CB, CohomologyBasis, TR, 
+		Gens, Cups, cupProd, CB, CohomologyBasis, InvCol,
 		BasisP, BasisQ, SmithRecord,
 		i, p, q, u, v, ln;
 
-TR:=HomToIntegers(R);
-if Length(Cohomology(TR,n))=0 then return []; fi;
+if n<0 then return []; fi;
+if n=0 then return [[1]]; fi;
+
+CB:=[];
+CB[n]:=CR_CocyclesAndCoboundaries(R,n,true);
+if Length(CB[n].torsionCoefficients)=0 then return []; fi;
 
 #####################################################################
 CohomologyBasis:=function(Torsion)
@@ -24,18 +28,19 @@ return Basis;
 end;
 #####################################################################
 
-Cups:=CohomologyBasis(Cohomology(TR,n));
+#Dec 2026: coordinates are those of CB[n]. Cohomology(HomToIntegers(R),n) 
+#now lists prime-power coefficients, which is a different basis.
+Cups:=CohomologyBasis(CB[n].torsionCoefficients);
 
-CB:=[];
-for p in [1..n] do
+for p in [1..n-1] do
 CB[p]:=CR_CocyclesAndCoboundaries(R,p,true);
 od;
 
 for p in [1..(n-1)] do
 q:=n-p;
-ln:=Length(Cohomology(TR,p));
+ln:=Length(CB[p].torsionCoefficients);
 BasisP:=CohomologyBasis(List([1..ln],i->1));
-ln:=Length(Cohomology(TR,q));
+ln:=Length(CB[q].torsionCoefficients);
 BasisQ:=CohomologyBasis(List([1..ln],i->1));
 
 for u in BasisP do
@@ -50,13 +55,14 @@ od;
 
 SmithRecord:=SmithNormalFormIntegerMatTransforms(Cups);
 
+#If rowtrans*Cups*coltrans=normal then x->x*coltrans maps Z^k/<Cups> to
+#Z^k/<normal>, so the i-th generator is row i of coltrans^-1.
+InvCol:=Inverse(SmithRecord.coltrans);
+
 Gens:=[];
-for i in [1..Length(Cohomology(TR,n))] do
-v:= SmithRecord.normal[i];
-if v[i]>1 or v[i]=0 then 
-v[i]:=1;
-u:=TransposedMat(SmithRecord.coltrans)*v;
-Append(Gens,[u]); fi;
+for i in [1..Length(CB[n].torsionCoefficients)] do
+if not SmithRecord.normal[i][i]=1 then 
+Add(Gens,ShallowCopy(InvCol[i])); fi;
 
 od;
 

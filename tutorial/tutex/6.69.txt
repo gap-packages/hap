@@ -1,0 +1,52 @@
+gap> G:=AlternatingGroup(5);;
+gap> R:=ResolutionFiniteGroup(G,20 : strategy := "newest");;
+gap> for n in [1..19] do
+> gns:=IntegralRingGenerators(R,n);;
+> Print("Number of minimal generators of degree ",n," = ",Size(gns),"\n");
+> od;
+Number of minimal generators of degree 1 = 0
+Number of minimal generators of degree 2 = 0
+Number of minimal generators of degree 3 = 1
+Number of minimal generators of degree 4 = 1
+Number of minimal generators of degree 5 = 0
+Number of minimal generators of degree 6 = 1
+Number of minimal generators of degree 7 = 0
+Number of minimal generators of degree 8 = 0
+Number of minimal generators of degree 9 = 0
+Number of minimal generators of degree 10 = 0
+Number of minimal generators of degree 11 = 0
+Number of minimal generators of degree 12 = 0
+Number of minimal generators of degree 13 = 0
+Number of minimal generators of degree 14 = 0
+Number of minimal generators of degree 15 = 0
+Number of minimal generators of degree 16 = 0
+Number of minimal generators of degree 17 = 0
+Number of minimal generators of degree 18 = 0
+Number of minimal generators of degree 19 = 0
+
+
+gap> G:=SmallGroup(64,138);;
+gap> G:=Image(IsomorphismPermGroup(G),G);;
+gap> r:=GeneratorsForResolutionFiniteGroup(G,20,5);;
+gap> R:=ResolutionFiniteGroup(r.generators,18 :strategy:=r.strategy);;
+gap> for n in [1..17] do
+> gns:=IntegralRingGenerators(R,n);;
+> Print("Number of minimal generators of degree ",n," = ",Size(gns),"\n");
+> od;
+Number of minimal generators of degree 1 = 0
+Number of minimal generators of degree 2 = 3
+Number of minimal generators of degree 3 = 4
+Number of minimal generators of degree 4 = 4
+Number of minimal generators of degree 5 = 3
+Number of minimal generators of degree 6 = 2
+Number of minimal generators of degree 7 = 4
+Number of minimal generators of degree 8 = 1
+Number of minimal generators of degree 9 = 2
+Number of minimal generators of degree 10 = 0
+Number of minimal generators of degree 11 = 0
+Number of minimal generators of degree 12 = 0
+Number of minimal generators of degree 13 = 0
+Number of minimal generators of degree 14 = 0
+Number of minimal generators of degree 15 = 0
+Number of minimal generators of degree 16 = 0
+Number of minimal generators of degree 17 = 0

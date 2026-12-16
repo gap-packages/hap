@@ -13,7 +13,7 @@ gap> TR:=TensorWithIntegers(R);;
 gap> H4:=Homology(TR,4);
 [ 2, 2, 2, 2, 2, 2, 2 ]
 gap> H4a:=IntegralRingGenerators(R,4);
-[ [ 0, 0, 1, 1, 0, -4, -4 ], [ 0, 0, 0, 0, 0, 1, 0 ], [ 0, 0, 0, 0, 0, 0, 1 ] 
+[ [ 0, 0, -1, -1, 1, 0, 0 ], [ 0, 0, 0, 0, 0, 1, 0 ], [ 0, 0, 0, 0, 0, 0, 1 ] 
  ]
 gap> Tensor:=ThirdHomotopyGroupOfSuspensionB(SymmetricGroup(3));
 [ 2 ]
