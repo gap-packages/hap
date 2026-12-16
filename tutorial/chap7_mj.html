@@ -34,9 +34,11 @@
 </span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7C3D2D3C7A754F76">7.1-3 <span class="Heading">Homology computation via Sylow subgroups</span></a>
 </span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X842E93467AD09EC1">7.1-4 <span class="Heading">Computation of an induced homology homomorphism</span></a>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X823FA6A9828FF473">7.1-4 <span class="Heading">Cup products</span></a>
 </span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X8754D2937E6FD7CE">7.1-5 <span class="Heading">Some other finite group homology computations</span></a>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X842E93467AD09EC1">7.1-5 <span class="Heading">Computation of an induced homology homomorphism</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X8754D2937E6FD7CE">7.1-6 <span class="Heading">Some other finite group homology computations</span></a>
 </span>
 </div></div>
 <div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X8463EF6A821FFB69">7.2 <span class="Heading">Nilpotent groups</span></a>
@@ -483,9 +485,45 @@ Resolution of length 30 in characteristic
 
 </pre></div>
 
+<p><a id="X823FA6A9828FF473" name="X823FA6A9828FF473"></a></p>
+
+<h5>7.1-4 <span class="Heading">Cup products</span></h5>
+
+<p>Mod-<span class="SimpleMath">\(p\)</span> cohomology rings are discussed in Section <a href="chap8_mj.html#X7ED29A58858AAAF2"><span class="RefLink">8</span></a>. Integral cup products can also be computed. For example, the following commands show that the integral cohomology ring of the alternating group <span class="SimpleMath">\(A_5\)</span> has a minimal generating set with one element in degree <span class="SimpleMath">\(3\)</span>, one element in degree <span class="SimpleMath">\(4\)</span>, one element in degree <span class="SimpleMath">\(5\)</span> and no other generators in degrees <span class="SimpleMath">\(\lt 20\)</span>. (It can be shown by hand that there are indeed no generators needed in degrees <span class="SimpleMath">\(\gt 6\)</span>.)</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=AlternatingGroup(5);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(G,20 : strategy := "newest");;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for n in [1..19] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">gns:=IntegralRingGenerators(R,n);;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">Print("Number of minimal generators of degree ",n," = ",Size(gns),"\n");</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+Number of minimal generators of degree 1 = 0
+Number of minimal generators of degree 2 = 0
+Number of minimal generators of degree 3 = 1
+Number of minimal generators of degree 4 = 1
+Number of minimal generators of degree 5 = 0
+Number of minimal generators of degree 6 = 1
+Number of minimal generators of degree 7 = 0
+Number of minimal generators of degree 8 = 0
+Number of minimal generators of degree 9 = 0
+Number of minimal generators of degree 10 = 0
+Number of minimal generators of degree 11 = 0
+Number of minimal generators of degree 12 = 0
+Number of minimal generators of degree 13 = 0
+Number of minimal generators of degree 14 = 0
+Number of minimal generators of degree 15 = 0
+Number of minimal generators of degree 16 = 0
+Number of minimal generators of degree 17 = 0
+Number of minimal generators of degree 18 = 0
+Number of minimal generators of degree 19 = 0
+
+</pre></div>
+
 <p><a id="X842E93467AD09EC1" name="X842E93467AD09EC1"></a></p>
 
-<h5>7.1-4 <span class="Heading">Computation of an induced homology homomorphism</span></h5>
+<h5>7.1-5 <span class="Heading">Computation of an induced homology homomorphism</span></h5>
 
 <p>The following example computes the cokernel</p>
 
@@ -512,7 +550,7 @@ MappingByFunction( Pcp-group with orders [ 4, 3 ], Pcp-group with orders
 
 <p><a id="X8754D2937E6FD7CE" name="X8754D2937E6FD7CE"></a></p>
 
-<h5>7.1-5 <span class="Heading">Some other finite group homology computations</span></h5>
+<h5>7.1-6 <span class="Heading">Some other finite group homology computations</span></h5>
 
 <p>The following example computes the third integral homology of the Weyl group <span class="SimpleMath">\(W=Weyl(E_8)\)</span>, a group of order <span class="SimpleMath">\(696729600\)</span>.</p>
 
