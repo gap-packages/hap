@@ -489,7 +489,7 @@ Resolution of length 30 in characteristic
 
 <h5>7.1-4 <span class="Heading">Cup products</span></h5>
 
-<p>Mod-<span class="SimpleMath">\(p\)</span> cohomology rings are discussed in Section <a href="chap8_mj.html#X7ED29A58858AAAF2"><span class="RefLink">8</span></a>. Integral cup products can also be computed. For example, the following commands show that the integral cohomology ring of the alternating group <span class="SimpleMath">\(A_5\)</span> has a minimal generating set with one element in degree <span class="SimpleMath">\(3\)</span>, one element in degree <span class="SimpleMath">\(4\)</span>, one element in degree <span class="SimpleMath">\(5\)</span> and no other generators in degrees <span class="SimpleMath">\(\lt 20\)</span>. (It can be shown by hand that there are indeed no generators needed in degrees <span class="SimpleMath">\(\gt 6\)</span>.)</p>
+<p>Mod-<span class="SimpleMath">\(p\)</span> cohomology rings are discussed in Section <a href="chap8_mj.html#X7ED29A58858AAAF2"><span class="RefLink">8</span></a>. Integral cup products can also be computed. For example, the following commands begin by showing that the integral cohomology ring of the alternating group <span class="SimpleMath">\(A_5\)</span> has a minimal generating set with one element in degree <span class="SimpleMath">\(3\)</span>, one element in degree <span class="SimpleMath">\(4\)</span>, one element in degree <span class="SimpleMath">\(5\)</span> and no other generators in degrees <span class="SimpleMath">\(\lt 20\)</span>. (It can be shown by hand that there are indeed no generators needed in degrees <span class="SimpleMath">\(\gt 6\)</span>.) Then it is shown that the integral cohomology ring of SmallGroup(64,138) has a minimal generating set with <span class="SimpleMath">\(23\)</span> generators in degrees <span class="SimpleMath">\(\le 9\)</span> and no generators in degrees <span class="SimpleMath">\(10 - 17\)</span>. Degrees higher than <span class="SimpleMath">\(17\)</span> are not considered.</p>
 
 
 <div class="example"><pre>
@@ -518,6 +518,33 @@ Number of minimal generators of degree 16 = 0
 Number of minimal generators of degree 17 = 0
 Number of minimal generators of degree 18 = 0
 Number of minimal generators of degree 19 = 0
+
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(64,138);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=Image(IsomorphismPermGroup(G),G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r:=GeneratorsForResolutionFiniteGroup(G,20,5);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(r.generators,18 :strategy:=r.strategy);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for n in [1..17] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">gns:=IntegralRingGenerators(R,n);;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">Print("Number of minimal generators of degree ",n," = ",Size(gns),"\n");</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+Number of minimal generators of degree 1 = 0
+Number of minimal generators of degree 2 = 3
+Number of minimal generators of degree 3 = 4
+Number of minimal generators of degree 4 = 4
+Number of minimal generators of degree 5 = 3
+Number of minimal generators of degree 6 = 2
+Number of minimal generators of degree 7 = 4
+Number of minimal generators of degree 8 = 1
+Number of minimal generators of degree 9 = 2
+Number of minimal generators of degree 10 = 0
+Number of minimal generators of degree 11 = 0
+Number of minimal generators of degree 12 = 0
+Number of minimal generators of degree 13 = 0
+Number of minimal generators of degree 14 = 0
+Number of minimal generators of degree 15 = 0
+Number of minimal generators of degree 16 = 0
+Number of minimal generators of degree 17 = 0
 
 </pre></div>
 
