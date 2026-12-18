@@ -22,3 +22,18 @@ DeclareGlobalFunction("RestrictNonFreeResolution");
 
 DeclareAttribute("NonFreeConjugationData", IsGroup);
 DeclareGlobalFunction("ConjugateNonFreeResolution");
+
+# Projective resolutions for SL(n,Z[1/p]).
+DeclareAttribute("PerfectDualCoefficientDenominator",IsRing);
+DeclareAttribute("PerfectDualSLnLocalizationPrime",IsGroup);
+DeclareAttribute("PerfectDualFlagDivisors",IsGroup);
+DeclareGlobalFunction("SLnZ1pExecutable");
+DeclareGlobalFunction("SLnZ1pWriteChain");
+DeclareGlobalFunction("PerfectDualTangentOrientations");
+DeclareGlobalFunction("PerfectDualMatrixIndex");
+DeclareGlobalFunction("SLnZ1pCycleLift");
+DeclareGlobalFunction("PerfectDualPrimeToPart");
+DeclareGlobalFunction("PerfectDualSLnStabilizerModels");
+DeclareGlobalFunction("SLnZ1pProjectiveResolution");
+DeclareGlobalFunction("PerfectDualPrimeToSixPart");
+DeclareGlobalFunction("SL3Z1pProjectiveResolution");

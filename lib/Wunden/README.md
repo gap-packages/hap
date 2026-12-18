@@ -76,3 +76,9 @@ is not loaded as part of the package implementation. The tests assign global
 names and are currently run manually rather than through HAP's test runner.
 Do not also read the original standalone implementation scripts in the same
 session: their global assignments conflict with the package declarations.
+
+## Projective resolutions for SL(n, Z[1/p])
+
+See [installation and examples](SLNZ1P.md) for the optional Linux helper,
+a quick installation check and a first homology calculation with
+`SLnZ1pProjectiveResolution(3,2)`.
