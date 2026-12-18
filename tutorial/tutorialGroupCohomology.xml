@@ -80,7 +80,7 @@ For a non-cyclic finite monoid/group the least number of generators in degree <M
 	For the resolution algorithm <Code>ResolutionFiniteGroup()</Code> there are a number of options and features  which we now list.
 <List>
 	<Item>
-		<Code>R:=ResolutionFiniteGroup(G,n)</Code> with <M>G</M> a finite group and <M>n\ge 0</M> is a default call for building  a free <M>\mathbb ZG</M>-resolution of <M>\mathbb Z</M> up to degree <M>n</M>. The function is meant for small groups, currently hard wired in the code at <M>|G|\lt 5096</M>, and uses the multiplication table. (One number in the source code would need to be altered to change this hard wiring.) For larger groups no multiplication table is constructed and the function is much slower. The default call chooses generators. It takes <Code>MinimalGeneratingSet(G)</Code> if <M>G</M> is solvable and <Code>SmallGeneratingSet(G)</Code> otherwise.
+		<Code>R:=ResolutionFiniteGroup(G,n)</Code> with <M>G</M> a finite group and <M>n\ge 0</M> is a default call for building  a free <M>\mathbb ZG</M>-resolution of <M>\mathbb Z</M> up to degree <M>n</M>. The function is meant for small groups, currently hard wired in the code at <M>|G|&lt; 5096</M>, and uses the multiplication table. (One number in the source code would need to be altered to change this hard wiring.) For larger groups no multiplication table is constructed and the function is much slower. The default call chooses generators. It takes <Code>MinimalGeneratingSet(G)</Code> if <M>G</M> is solvable and <Code>SmallGeneratingSet(G)</Code> otherwise.
 </Item>
 <Item>
 	<Code>R:=ResolutionFiniteGroup(gens,n)</Code> with <M>gens</M> a generating set for a finite group <M>G</M> and <M>n\ge 0</M> is also a default call for building  a free <M>\mathbb ZG</M>-resolution of <M>\mathbb Z</M> up to degree <M>n</M>. The supplied generating set is used instead of default choices.
@@ -176,7 +176,7 @@ most-recently-found strategy to choosing where to 'place' a new generator in the
 <Subsection><Heading>Cup products</Heading>
 		Mod-<M>p</M> cohomology rings are discussed in Section <Ref Sect="secSteenrod"/>. Integral cup products can also be computed. For example, the following commands begin by showing that the integral cohomology ring of the 
 			alternating group <M>A_5</M> has a minimal generating set with  
-				one element in degree <M>3</M>, one element in degree <M>4</M>, one element in degree <M>5</M> and no other generators in degrees <M>\lt 20</M>. (It can be shown by hand that there are indeed no generators needed in degrees <M>\gt 6</M>.) Then it is shown that the integral cohomology ring of SmallGroup(64,138) has a minimal generating set with <M>23</M> generators in degrees <M>\le 9</M> and no generators in degrees <M>10 - 17</M>. Degrees higher than <M>17</M> are not considered. 
+				one element in degree <M>3</M>, one element in degree <M>4</M>, one element in degree <M>5</M> and no other generators in degrees <M>&lt; 20</M>. (It can be shown by hand that there are indeed no generators needed in degrees <M>&gt; 6</M>.) Then it is shown that the integral cohomology ring of SmallGroup(64,138) has a minimal generating set with <M>23</M> generators in degrees <M>\le 9</M> and no generators in degrees <M>10 - 17</M>. Degrees higher than <M>17</M> are not considered. 
 					<Example>
 <#Include SYSTEM "tutex/6.69.txt">
 </Example>

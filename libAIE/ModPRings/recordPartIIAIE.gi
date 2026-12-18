@@ -5,8 +5,9 @@
 #  output. For algebras with a component gensSupport (the "low" option of
 #  ModPCohomologyRing) the original algorithm is used, unchanged apart from
 #  the variable one, which was not assigned (so that route always stopped
-#  with an error). Since that algorithm reorders monomials without signs,
-#  it is now allowed only for p=2, where it agrees with "medium".
+#  with an error). 
+#   
+#  NEW: Corrected the "low" option 16 Dec 2026.
 
 #####################################################################
 #####################################################################
@@ -171,11 +172,12 @@ end;
 #####################################################################
 ##  The original algorithm (Graham Ellis, 2008), used for the "low"
 ##  option. The only change: one:=bas[1] (it was never assigned).
+#  NEW: Corrected the "low" option 16 Dec 2026.
 #####################################################################
 PartTwoOriginal:=function(A)
 local
 	PowGens,
-	NiceBas,
+	NiceBas, NiceBasLow,
 	B,dim,one,zero,degree,bas,nicbas,SCT,gens,gens1,gens2,i,j,Compose;
 
 ######################################
@@ -214,11 +216,41 @@ return powgens;
 end;
 ######################################
 
+################### new block Dec 2026 ################
+NiceBasLow:=function(A)  #Dec 2026, for the "low" option
+# Returns monomials [value,word] that span A. In each word the letters of
+# degree 1 come first, then the letters in gensSupport. This way only
+# products that are correct in the table of A are used.
+local bas,gens,V,list,new,letters,x,y,z;
+bas:=Basis(A);
+gens:=ModPRingGenerators(A);
+list:=[[bas[1],[bas[1]]]];
+V:=MutableBasis(LeftActingDomain(A),[bas[1]]);
+for letters in [Filtered(gens,x->A!.degree(x)>1),
+                Filtered(gens,x->A!.degree(x)=1)] do
+new:=ShallowCopy(list);
+while Length(new)>0 do
+y:=Remove(new,1);
+for x in letters do
+z:=x*y[1];
+if not IsZero(z) and not IsContainedInSpan(V,z) then
+CloseMutableBasis(V,z);
+Add(list,[z,Concatenation([x],y[2])]);
+Add(new,list[Length(list)]);
+fi;
+od;
+od;
+od;
+return list;
+end;
+#######################################################
+################### end new block #####################
 
 #######################################################
 NiceBas:=function(A)
 local n,basA,basAcoeffs,nicbas,nicbas1Mat,nicbas1, gens,Coeff;;
 
+if false then ################# replace block Dec 2026 ########
 n:=20;
 nicbas:=[];
 gens:=ModPRingGenerators(A);
@@ -227,6 +259,21 @@ while Length(nicbas)<Dimension(A) do
 n:=n+1;
 nicbas:=PowGens(A,gens,n);
 od;
+fi;  ######################### end replaced block #############
+
+###################### new block Dec 2026 #####################
+gens:=ModPRingGenerators(A);
+if "gensSupport" in NamesOfComponents(A) then
+nicbas:=NiceBasLow(A);   #Dec 2026
+else
+n:=20;
+nicbas:=[];
+while Length(nicbas)<Dimension(A) do
+n:=n+1;
+nicbas:=PowGens(A,gens,n);
+od;
+fi;
+###################### end new block ##########################
 
 nicbas1:=BasisNC(A,List(nicbas,x->x[1]));
 basA:=Basis(A);
@@ -242,13 +289,13 @@ return [Coeff,nicbas];
 end;
 ########################################################
 
-if "gensSupport" in NamesOfComponents(A)
-   and Characteristic(LeftActingDomain(A)) <> 2 then
+#if "gensSupport" in NamesOfComponents(A)
+#   and Characteristic(LeftActingDomain(A)) <> 2 then
   #December 2026: Compose below reorders the letters of a monomial
   #without signs, which is only valid in characteristic 2. Before this
   #version the "low" route always stopped (one was not assigned).
-  Error("the \"low\" option of ModPCohomologyRing needs p=2; use \"high\" or \"medium\"");
-fi;
+#  Error("the \"low\" option of ModPCohomologyRing needs p=2; use \"high\" or \"medium\"");
+#fi;
 dim:=Dimension(A);
 zero:=Zero(A);
 bas:=Basis(A);
@@ -284,6 +331,8 @@ od;
 ans:=zero;
 for x in a do
 for y in b do
+
+if false then ############## replace block Dec 2026 ######################
 c:=Concatenation(
 Filtered(x,t->t in A!.gensSupport),
 Filtered(y,t->t in A!.gensSupport),
@@ -294,6 +343,27 @@ d:=one;
 for z in c do
 d:=bas[z]*d;
 od;
+fi; ####################### end replaced block ############################
+
+##################### new block Dec 2026 ##################################
+#Dec 2026: letters of degree 1 first, then those in gensSupport. The
+#product is formed from the right, and has the sign of the reordering.
+c:=Concatenation(
+Filtered(x,t->not t in A!.gensSupport),
+Filtered(y,t->not t in A!.gensSupport),
+Filtered(x,t->t in A!.gensSupport),
+Filtered(y,t->t in A!.gensSupport)
+);
+d:=one;
+for z in Reversed(c) do
+d:=bas[z]*d;
+od;
+if IsOddInt(Number(x,t->t in A!.gensSupport and IsOddInt(A!.degree(bas[t])))
+           *Number(y,t->t>1 and not t in A!.gensSupport)) then
+d:=-d;
+fi;
+##################### end new block #######################################
+#
 ans:=ans+d;
 od;
 od;

@@ -44,7 +44,7 @@ local
 	RngGens,
 	NiceBas,
 	bastmp,
-	gensSupport,
+	gensSupport, done, prd,
 	LstWIE,LstWIEWW,
 	EltMats,
 	M,n,i,j,k,g,mm,
@@ -848,6 +848,8 @@ if Length(RngGens)=Dimension(R)(1)+1 then
 return A; fi;
 
 RngGens:=RngGens{[Dimension(R)(1)+2..Length(RngGens)]};
+
+if false then ########## replace this block ##################
 bastmp:=Basis(Subalgebra(A,RngGens));
 #bastmp:=Basis(Ideal(A,RngGens)); #There is a mathematical problem here.
 				  #The resulting algebra is NOT associative
@@ -881,6 +883,28 @@ SetEntrySCTable(SCT,i,j,ComposeGensAugmented(i,j));
 SetEntrySCTable(SCT,j,i,ComposeGensAugmented(j,i));
 od;
 od;
+fi;  ################# end of replacedblock ###################
+
+################## new block Dec 2026 #########################
+# Corrected Dec 2026. gensSupport is the set of classes of degree >1 needed
+# for RngGens, closed under products: if a product involves a class not in
+# gensSupport then that class is added and lifted too.
+gensSupport:=SSortedList(Concatenation(List(RngGens,v->
+Filtered([1..Dimension(A)],x->not IsZero(Coefficients(Basis(A),v)[x])))));
+done:=[];
+while Length(done)<Length(gensSupport) do
+k:=First(gensSupport,x->not x in done);
+n:=IntToPair(k-1);
+Lift(n[1],n[2],Minimum(Length(R)-n[1],Int(Length(R)/2),n[1]));
+AddSet(done,k);
+for j in ShallowCopy(done) do
+prd:=ComposeGensAugmented(k,j);
+SetEntrySCTable(SCT,k,j,prd);
+SetEntrySCTable(SCT,j,k,ComposeGensAugmented(j,k));
+UniteSet(gensSupport,prd{[2,4..Length(prd)]});
+od;
+od;
+################## end new block ##############################
 
 A:=AlgebraByStructureConstants(GF(prime),SCT);
 A!.degree:=Degree;

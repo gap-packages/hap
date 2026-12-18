@@ -62,7 +62,9 @@ return [1*l[1],pos];
 end;
 #####################################################################
 
-if (not IsMutable(R!.elts)) or false then   #if set to true then memory is saved on infinite groups but the searching takes time
+#if (not IsMutable(R!.elts)) or false then   #if set to true then memory is saved on infinite groups but the searching takes time.  Commented out Dec 2026
+
+if (not IsMutable(R!.elts)) or not R!.homotopy=fail then  #Dec 2026
 #####################################################################
 action:=function(g,l)
 local pos, h;
@@ -248,13 +250,19 @@ end;
 if not R!.homotopy=fail then
 ####################################################
 HomotopyNplus1:=function(x)
-local ans, bnd, w, h;
+local ans, bnd, w, h, pos;
 ans:= 1*R!.homotopy(N+1,[ SignInt(x[1])*modNplus1[AbsInt(x[1])], x[2] ]);
 bnd:=R!.boundary(N+1, SignInt(x[1])*modNplus1[AbsInt(x[1])]);
 
 for w in bnd do
 if AbsInt(w[1])=e then 
-h:=R!.homotopy(N+1, [-SignInt(w[1])*trp3, Position(R!.elts,R!.elts[x[2]]*R!.elts[w[2]]*R!.elts[gg]^-1)   ]);
+#h:=R!.homotopy(N+1, [-SignInt(w[1])*trp3, Position(R!.elts,R!.elts[x[2]]*R!.elts[w[2]]*R!.elts[gg]^-1)   ]);  #Dec 2026
+
+h:=R!.elts[x[2]]*R!.elts[w[2]]*R!.elts[gg]^-1;              #Dec 2026
+pos:=Position(R!.elts,h);                                   #
+if pos=fail then Add(R!.elts,h); pos:=Length(R!.elts); fi;  #
+h:=R!.homotopy(N+1, [-SignInt(w[1])*trp3, pos]);            #
+
 Append(ans,h);
 fi;
 od;
@@ -385,9 +393,15 @@ CR:=Objectify(HapResolution,
                     ["type","resolution"],
                     ["characteristic",EvaluateProperty(R,"characteristic")]  ]));
 
-if R!.homotopy=fail then
-Unbind(R);
-fi;
+#if R!.homotopy=fail then   Dec 2026
+#Unbind(R);
+#fi;
+
+if R!.homotopy=fail then #
+Unbind(R);               #
+else                     #
+CR!.elts:=R!.elts;       #Dec 2026: the homotopy adds to this list
+fi;                      #
 
 return CR;
 

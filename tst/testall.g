@@ -16,6 +16,12 @@ if GAPInfo.BytesPerVariable >= 8 then
     Add(dirs, DirectoriesPackageLibrary( "hap", "tst/testallV11" ));
     Add(dirs, DirectoriesPackageLibrary( "hap", "tst/testslow" ));
     Add(dirs, DirectoriesPackageLibrary( "hap", "tst/testveryslow" ));
+    Add(dirs, DirectoriesPackageLibrary( "hap", "tst/test180" ));
+    if StartlineFunc(TensorWithIntegersModQ)=fail then   # readOriginal.g
+        Add(dirs, DirectoriesPackageLibrary( "hap", "tst/testOriginal" ));
+    else                                                 # readAIE.g
+        Add(dirs, DirectoriesPackageLibrary( "hap", "tst/testAIE" ));
+    fi;
   fi;
 fi;
 
