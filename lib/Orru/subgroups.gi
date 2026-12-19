@@ -166,9 +166,8 @@ function(n,m)
     G!.ambientGenerators:=[S,S*U];
     G!.transversal:=List([1..Length(ProjLine.Reps)],i->CosetOfInt(i)^-1);
 
-    G := ObjectifyWithAttributes(G, TypeObj(G),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     return G;
 end);
@@ -286,9 +285,8 @@ function(n,m)
     G!.ambientGenerators:=[S,S*U];
     G!.transversal:=List([1..Length(ProjLine)],i->CosetOfInt(i)^-1);
 
-    G := ObjectifyWithAttributes(G, TypeObj(G),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     return G;
 end);
@@ -440,9 +438,8 @@ function(n,m)
     G!.ambientGroup:=sl;
     G!.transversal:=List([1..Length(ProjPlane.Reps)],i->CosetOfInt(i)^-1);
 
-    G := ObjectifyWithAttributes(G, TypeObj(G),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     return G;
 end);
@@ -503,9 +500,8 @@ function(H,g)
     G!.ambientGroup:= H!.ambientGroup;
     G!.transversal:= fail;
 
-    G := ObjectifyWithAttributes(G, TypeObj(H),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     HAP_TransversalCongruenceSubgroupInAmbientGroupSlow(G!.ambientGroup,G);
 
