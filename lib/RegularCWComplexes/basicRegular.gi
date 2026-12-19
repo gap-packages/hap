@@ -1377,7 +1377,10 @@ od;
 
 ###############################
 Dimension:=function(n)
+if IsBound(basis[n+1]) then
 return Length(basis[n+1]);
+else
+return 0; fi;
 end;
 ###############################
 
