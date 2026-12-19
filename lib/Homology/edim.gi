@@ -196,3 +196,6 @@ return Smith;
 end);
 #####################################################################
 
+# This file is only read if EDIM is loaded. Callers of HomologyPrimePart and
+# CohomologyPrimePart check this flag, since both are declared in any case.
+BindGlobal("HAP_PrimePartsInstalled", true);
