@@ -16,7 +16,8 @@ if N <0 then return [ ]; fi;
 if C!.dimension(N)=0 then return []; fi; #ADDED FEB 2014
 
 ###########for finite cohomology with known exponent bound##
-if IsBound(C!.homologyExponent) and N>0 then   # H^0 is not finite
+if IsBound(C!.homologyExponent) and N>0        # H^0 is not finite
+   and IsBoundGlobal("HAP_PrimePartsInstalled") then
 exp:=Factors(C!.homologyExponent);
 sexp:=Set(exp);
 H:=[];
@@ -63,7 +64,15 @@ for i in [1..DimKerd1] do
 	fi;
 od;
 
-return Filtered(TorsionCoefficients, i-> not (i=1));
+TorsionCoefficients:=Filtered(TorsionCoefficients, i-> not (i=1));
+
+# Without EDIM, return the same prime powers in the same order as with it.
+if IsBound(C!.homologyExponent) and N>0 then
+   TorsionCoefficients:=ShallowCopy(AbelianInvariantsOfList(TorsionCoefficients));
+   SortBy(TorsionCoefficients, q->[SmallestRootInt(q),q]);
+fi;
+
+return TorsionCoefficients;
 
 end);
 #####################################################################

@@ -10,7 +10,8 @@ local
 if n <0 then return false; fi;
 
 ###########for finite homology of known exponent##
-if IsBound(C!.homologyExponent) and n>0 then   # H_0 is not finite
+if IsBound(C!.homologyExponent) and n>0        # H_0 is not finite
+   and IsBoundGlobal("HAP_PrimePartsInstalled") then
 exp:=Factors(C!.homologyExponent);
 sexp:=Set(exp);
 H:=[];
@@ -74,7 +75,15 @@ for i in [1..DimKerd1] do
 	fi;
 od;
 
-return Filtered(TorsionCoefficients, i-> not (i=1)) ;
+TorsionCoefficients:=Filtered(TorsionCoefficients, i-> not (i=1));
+
+# Without EDIM, return the same prime powers in the same order as with it.
+if IsBound(C!.homologyExponent) and n>0 then
+   TorsionCoefficients:=ShallowCopy(AbelianInvariantsOfList(TorsionCoefficients));
+   SortBy(TorsionCoefficients, q->[SmallestRootInt(q),q]);
+fi;
+
+return TorsionCoefficients;
 
 end);
 #####################################################################
