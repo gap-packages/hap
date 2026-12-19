@@ -10,6 +10,8 @@ This file describes changes in the HAP package.
   `FiniteProjectivePlane_alt` of finite projective planes
 - Fix `ContractedComplex(C,r)` for sparse chain complexes: it modified `C`, and
   returned wrong homology if a boundary listed a generator twice
+- Fix `UniversalCover`, `ChainComplexOfUniversalCover` and `FundamentalGroup` of
+  maps for simply connected regular CW-complexes, which raised an error
 - Update the method for congruence subgroups of SL(2,Z) of composite level
   (#160)
 - Require the congruence package
