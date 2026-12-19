@@ -620,7 +620,7 @@ InstallOtherMethod(\+,
 [IsHapFPGModuleHomomorphism,IsHapFPGModuleHomomorphism],
 function(x,y)
 if not (Source(x)=Source(y) and Target(x)=Target(y)) then return fail; fi;
-return FpGModuleHomomorphismNC(x!.source,x!.target,x!.matrix + x!.matrix);
+return FpGModuleHomomorphismNC(x!.source,x!.target,x!.matrix + y!.matrix);
 end);
 #####################################################################
 #####################################################################
@@ -659,7 +659,7 @@ InstallOtherMethod(SumOp,
 [IsHapFPGModuleHomomorphism,IsHapFPGModuleHomomorphism],
 function(x,y)
 if not (Source(x)=Source(y) and Target(x)=Target(y)) then return fail; fi;
-return FpGModuleHomomorphismNC(x!.source,x!.target,x!.matrix + x!.matrix);
+return FpGModuleHomomorphismNC(x!.source,x!.target,x!.matrix + y!.matrix);
 end);
 #####################################################################
 #####################################################################
