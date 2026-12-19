@@ -12,8 +12,10 @@ local
 	RN,
 	RG,
 	RE,
-	T;
+	T, oldInfoLevel, oldConstant;
 
+oldInfoLevel:=InfoLevel(InfoWarning);
+oldConstant:=HAPconstant;
 SetInfoLevel(InfoWarning,0);
 HAPconstant:=5;              #THIS CAUSES PROBLEMS !!!
 EE:=arg[1];
@@ -22,10 +24,13 @@ if Length(arg)>2 then Test:=arg[3]; else Test:="NoTest"; fi;
 if IsAbelian(EE) then 
 ###                return ResolutionAbelianGroup(EE,K);
 if IsPcpGroup(EE) then 
-		return ResolutionAbelianPcpGroup(EE,K);
+		T:=ResolutionAbelianPcpGroup(EE,K);
 	else
-		return ResolutionAbelianGroup_alt(EE,K);
+		T:=ResolutionAbelianGroup_alt(EE,K);
 	fi;
+HAPconstant:=oldConstant;
+SetInfoLevel(InfoWarning,oldInfoLevel);
+return T;
 fi;
 
 N:=Center(EE);
@@ -47,8 +52,8 @@ RG:=ResolutionNilpotentGroup(G,K);;
 
 
 T:= ResolutionExtension(EEhomGG,RN,RG,Test);
-HAPconstant:=2;
-SetInfoLevel(InfoWarning,1);
+HAPconstant:=oldConstant;
+SetInfoLevel(InfoWarning,oldInfoLevel);
 return T;
 end);
 #####################################################################
