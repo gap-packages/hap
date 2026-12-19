@@ -389,8 +389,8 @@ local M, row, col, Cols, Rows, Combs, C,R,G, dets, gen, A, i, j;
 
 gen:=LaurentPolynomialByCoefficients(FamilyObj(1),[1],1);
 
-if IsHapPureCubicalLink(GG) then
-if PathComponentOfPureCubicalComplex(GG,0)=1 then
+if IsHapPureCubicalComplex(GG) or IsHapPurePermutahedralComplex(GG) then
+if PathComponentOfPureComplex(GG,0)=1 then
 G:=KnotGroup(GG);
 else
 Print("The Alexander polynomial is implemented only for knots.\n");
