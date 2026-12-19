@@ -12,7 +12,7 @@ emphasis on integral coefficients. The focus has since broadened to include
 Steenrod algebras of finite groups, Bredon homology, cohomology of simplicial 
 groups, and general computations in algebraic topology relating to finite 
 CW-complexes, covering spaces, knots, knotted surfaces, and topics such as
- persitent homology arising in topological data analysis. A full description 
+ persistent homology arising in topological data analysis. A full description 
 of the library can be found at https://gap-packages.github.io/hap/ .
 
 HAP is written almost entirely in the GAP language. A few of HAP's (optional)
@@ -21,7 +21,7 @@ www.math.tu-berlin.de/polymake/) which should be installed so that it starts
 using the command "polymake" at the Linux prompt. A few (optional) 
 functions rely on Singular software (available from 
 https://www.singular.uni-kl.de/) which should be installed so that it starts 
-using the command "singular" at the Linux prompt. A few (oprional) functions
+using the command "singular" at the Linux prompt. A few (optional) functions
 rely on Graphviz software (available from http://www.graphviz.org/). A few
 (optional) functions rely on Asymptote software (available from 
 https://asymptote.sourceforge.io/) which should be installed so that it starts 
