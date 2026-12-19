@@ -44,7 +44,7 @@ n:=N+1;
 if n <0 then return false; fi;
 
 if n=0 then
-return List([1..R!.dimesnion(1)],x->0); fi;		
+return List([1..R!.dimension(0)],x->0); fi;		
 
 if M[n]=n then 
    Mt:=[];

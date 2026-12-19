@@ -14,7 +14,7 @@ InstallGlobalFunction(QuadraticNumberField_NC,
 function(d)
 local F;
 F:=Field(HAPSqrt(d));
-F!.Chatacteristic:=0;
+SetCharacteristic(F,0);
 F!.bianchiInteger:=d;
 Setter(IsQuadraticNumberField_NC)(F,true);
 SetName(F,Concatenation("Q(Sqrt(", String(d), "))"  ));
