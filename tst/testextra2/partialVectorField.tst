@@ -42,4 +42,14 @@ gap> Homology(Y,4);
 [ 0 ]
 gap> words=List([1..Y!.nrCells(1)],G!.edgeToWord);
 true
+
+# These functions build a complex from the stored vector field themselves.
+gap> Y:=DirectProduct(S(1),S(4));;
+gap> HAPRemoveVectorField(Y);; FundamentalGroup(Y);;
+gap> C:=Target(ChainComplexEquivalenceOfRegularCWComplex(Y)[1]);;
+gap> List([0..5],n->Homology(C,n));
+[ [ 0 ], [ 0 ], [  ], [  ], [ 0 ], [ 0 ] ]
+gap> HAPRemoveVectorField(Y);; FundamentalGroup(Y);;
+gap> Set([1..Y!.nrCells(5)],k->Sum(CriticalBoundaryCells(Y,5,k)));
+[ 0 ]
 gap> STOP_TEST( "tst.tst", 1000 );

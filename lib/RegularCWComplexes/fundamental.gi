@@ -487,6 +487,7 @@ local C, Deform, B, BB, j;
 
 if n<=0 then return []; fi;
 
+CriticalCells(Y);
 C:=ChainComplexOfRegularCWComplexWithVectorField(Y);
 Deform:=C!.deform;
 
