@@ -74,7 +74,7 @@ local
 #####################################################################
 GroupCohomologyOriginal:=function()
 	local
-		G, gensG, N, p, D, 
+		G, gensG, N, p, prime, D,
 		Functor,Functor2,
 		HomologyGraphOfGroups,
 		HomologyPrimePowerGroup,
@@ -127,6 +127,7 @@ if not (p=0 or IsPrimePowerInt(p)) then
 Print("ERROR: third variable should be a prime power integer. \n");
 return fail;
 fi;
+prime:=SmallestRootInt(p);   #p is a power of this prime, or p=prime=0
 
 if N=0 and p=0 and not IsGroupHomomorphism(arg[1]) then return [0]; fi;
 if N=0 and p>0 and not IsGroupHomomorphism(arg[1]) then return [p]; fi;
@@ -303,10 +304,10 @@ fi;
 ##################################
 
 if IsPrimePowerInt(p) then
-if not PrimeBase(p) in Set(Factors(Order(G))) then return []; fi;
-S:=SylowSubgroup(G,PrimeBase(p));
-#S:=HAPBestPcgs(SylowSubgroup(G,PrimeBase(p)),N);
-if Set(Factors(Order(G)))=[PrimeBase(p)] then
+if Order(G) mod prime <> 0 then return []; fi;
+S:=SylowSubgroup(G,prime);
+#S:=HAPBestPcgs(SylowSubgroup(G,prime),N);
+if PrimeDivisors(Order(G))=[prime] then
 R:=ResolutionAnick(S,N+1,p);   #This line is never reached!!!
 C:=Functor(R);
 #C:=Target(ChainComplexEquivalenceOfChainComplex(C,p)[1]);
@@ -460,7 +461,7 @@ return HomologySpaceGroup(); fi;
 
 if IsFinite(G) then
 
-   if IsPrimePowerInt(p) and (Order(G) mod SmallestRootInt(p)) <> 0 then return []; fi;
+   if IsPrimePowerInt(p) and (Order(G) mod prime) <> 0 then return []; fi;
 
    if IsAbelian(G) then
       return HomologyAbelianGroup(); 
