@@ -303,10 +303,10 @@ fi;
 ##################################
 
 if IsPrimePowerInt(p) then
-if not PrimeBase(p) in Set(Factors(Order(G))) then return []; fi;
-S:=SylowSubgroup(G,PrimeBase(p));
-#S:=HAPBestPcgs(SylowSubgroup(G,PrimeBase(p)),N);
-if Set(Factors(Order(G)))=[PrimeBase(p)] then
+if not SmallestRootInt(p) in Set(Factors(Order(G))) then return []; fi;
+S:=SylowSubgroup(G,SmallestRootInt(p));
+#S:=HAPBestPcgs(SylowSubgroup(G,SmallestRootInt(p)),N);
+if Set(Factors(Order(G)))=[SmallestRootInt(p)] then
 R:=ResolutionAnick(S,N+1,p);   #This line is never reached!!!
 C:=Functor(R);
 #C:=Target(ChainComplexEquivalenceOfChainComplex(C,p)[1]);
@@ -460,7 +460,7 @@ return HomologySpaceGroup(); fi;
 
 if IsFinite(G) then
 
-   if p>0 and not PrimeBase(p) in Factors(Order(G)) then return []; 
+   if p>0 and not SmallestRootInt(p) in Factors(Order(G)) then return []; 
    fi;
 
    if IsAbelian(G) then
