@@ -7,6 +7,8 @@ This file describes changes in the HAP package.
 - Update `AmbientPosition` and `AmbientTree` for SL(3,Z)
 - Add `FiniteProjectiveSpace3` and an alternative construction
   `FiniteProjectivePlane_alt` of finite projective planes
+- Fix `ContractedComplex(C,r)` for sparse chain complexes: it modified `C`, and
+  returned wrong homology if a boundary listed a generator twice
 - Update the method for congruence subgroups of SL(2,Z) of composite level
   (#160)
 - Require the congruence package
