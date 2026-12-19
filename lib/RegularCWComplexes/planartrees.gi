@@ -211,7 +211,7 @@ Exec(Concatenation("dot -Tpng ", treedot, " > ", treepng ));
 Exec(Concatenation(DISPLAY_PATH, " ", treepng));
 RemoveFile(treedot);
 RemoveFile(treepng);
-Print(RemoveDir(Filename(tmpDir,"")));
+RemoveDir(Filename(tmpDir,""));
 
 end);
 ############################################

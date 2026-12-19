@@ -465,8 +465,7 @@ local
             for w in bdr do
             s:=ConjugateGroup(C!.stabilizer(i-1,AbsInt(w[1])),
                                       C!.elts[w[2]]^-1); 
-            if not IsSubgroup(s,C!.stabilizer(i,j)) then Print([i,j],"\n");
- return false; fi;
+            if not IsSubgroup(s,C!.stabilizer(i,j)) then return false; fi;
             od;
         od;
         i:=i+1;
@@ -496,7 +495,6 @@ local
             L:=List(bdr,w->Elements(ConjugateGroup(C!.stabilizer(i-1,AbsInt(w[1])),C!.elts[w[2]])));
             intst:=Intersection(L);
             if not Elements(C!.stabilizer(i,j))=Elements(intst) then
-Print([i,j]);
                 return false;
             fi;
         od;
