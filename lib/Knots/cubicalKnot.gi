@@ -393,7 +393,7 @@ if IsHapPureCubicalLink(GG) then
 if PathComponentOfPureCubicalComplex(GG,0)=1 then
 G:=KnotGroup(GG);
 else
-Print("The alexander polynomial is implemented only for knots.\,");
+Print("The Alexander polynomial is implemented only for knots.\n");
 return fail;
 fi;
 fi;
@@ -816,7 +816,7 @@ local K,A, P, L,i, row, m, n;
 K:=arg[1];
 
 if Length(arg)=1 and not IsHapPureCubicalLink(K) then
-Print("This function applied only to pure cubical knots and links.\n");
+Print("This function applies only to pure cubical knots and links.\n");
 return fail;
 fi;
 
@@ -858,7 +858,7 @@ local L;
 
 if n<1 then Print(0,"\n"); fi;
 if n>19 then
-Print("Only the numberof prime knots up to 19 crossings is currently avaiable.\n");
+Print("Only the number of prime knots up to 19 crossings is currently available.\n");
 return fail;
 fi;
 

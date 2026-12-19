@@ -125,7 +125,7 @@ local
 		##
 		########## end of BarMap ####################################
 
-        ########## Compute the dimendion of K_n #####################
+        ########## Compute the dimension of K_n #####################
 		Dim:=[];
 		for i in [0..N] do
 			k:=0;
@@ -204,7 +204,7 @@ local
 		##
 		########## end of d0 ########################################
 		
-		########## Compute d_m(e_k) at the postion (i,j) ############
+		########## Compute d_m(e_k) at the position (i,j) ############
 		
 		ImageBasis:=[];				
 		for i in [1..N] do 
@@ -391,7 +391,7 @@ local
 		##
 		########## end of BarMapH ###################################
 	
-		########## Compute the dimendion of KH_n ####################
+		########## Compute the dimension of KH_n ####################
 		DimH:=[];
 		for i in [0..N] do
 			k:=0;
@@ -490,7 +490,7 @@ local
 		##
 		########## end of BarMapG ###################################
 		
-		########## Compute the dimendion of KG_n ####################
+		########## Compute the dimension of KG_n ####################
 		DimG:=[];
 		for i in [0..N] do
 			k:=0;
@@ -554,7 +554,7 @@ local
 		##
 		########## end of BarMapHG ##################################
 		
-		########## Compute d_m(e_k) at the postion (i,j) in BH ######
+		########## Compute d_m(e_k) at the position (i,j) in BH ######
 		ImageBasisH:=[];				
 		for i in [0..N] do 
 			ImageBasisH[i+1]:=[];              
@@ -590,7 +590,7 @@ local
 			od;
 		od;	
 		
-		########## Compute d_m(e_k) at the postion (i,j) from BH ->BG
+		########## Compute d_m(e_k) at the position (i,j) from BH ->BG
 		ImgG:=[];				
 		for i in [0..N] do 
 			ImgG[i+1]:=[];              
@@ -744,7 +744,7 @@ local
 	######################################################################
 	#1
 	#F	ChainComplexOf_Seq
-	##	Input:	A squence of simplicial maps L
+	##	Input:	A sequence of simplicial maps L
 	##	Output:	A chain complex of L
 	##
 	ChainComplexOf_Seq:=function(L)

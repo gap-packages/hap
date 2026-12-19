@@ -11,13 +11,13 @@ function(family,integer,ring,ideal)
 # The input "family" is a string such as "SL", "GL", Sp". In this code we
 # denote any such family by "SL".
 # 
-# Various components such as "membership, "tree", "cosetPos" will ineed to be 
+# Various components such as "membership, "tree", "cosetPos" will need to be 
 # implemented using a specific secondary function that depends on the specific 
 # family and ring.
 #
 # The *fast* method will use a formula to first implement "cosetPos" and then
 # compute the coset "tree", The *slow* method will use a general brute force 
-# algorithm to first comput the "tree" and then implement "cosetPos".
+# algorithm to first compute the "tree" and then implement "cosetPos".
 
     R := ring;
     n := integer;

@@ -9,8 +9,8 @@
 ##  congruence subgroup gamma 0 of level p.
 ##  Input:  A pair of positive integers (m,p)
 ##         
-##  Output: A G-equivarient CW-space where G is the free  
-##          product of two copiesof SL(1/m) amalgamated by 
+##  Output: A G-equivariant CW-space where G is the free  
+##          product of two copies of SL(1/m) amalgamated by 
 ##          its congruence group of level p  
 ##
 InstallGlobalFunction(SL2ZTree,
@@ -294,7 +294,7 @@ end);
 #F  TreeOfResolutionsToSL2Zcomplex
 ##  Input: A list of resolutions D and an arithmetic group G=SL2Z[1/m] 
 ##         
-##  Output: A G-equivarient CW-space 
+##  Output: A G-equivariant CW-space 
 ##             
 ##
 InstallGlobalFunction(TreeOfResolutionsToSL2Zcomplex,

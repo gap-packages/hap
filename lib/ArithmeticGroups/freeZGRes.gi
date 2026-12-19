@@ -400,7 +400,7 @@ local
     ##  generator [r,t,g] in "dimension" [q,s].
     ##  The output is an "r-word" in "dimension" [q,s+1]. 
     ##
-    ##  Input:  a free generato [r,t,g] in demension [q,s]
+    ##  Input:  a free generator [r,t,g] in dimension [q,s]
     ##  Output: an "r-word" in "dimension" [q,s+1]  
     ##
     HtpyGen:=function(q,s,r,t,g)

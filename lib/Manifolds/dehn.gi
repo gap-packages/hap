@@ -236,7 +236,7 @@ RegularCWComplex_AttachCellDestructive(Y,2,P);
 vertices:=10*vertices;
 edges:=10*edges;
 edges:=List(edges,x->SortedList(x));
-#faces stays uncganged
+#faces stays unchanged
 ############################
 
 loop:=[];
@@ -960,7 +960,7 @@ CDBA:=Concatenation(BL0,BL1);
 DCAB:=Concatenation(BR0,BR1);
 
 ##
-##The next peice of code is a continuation of the code at the beginning!  Sloppy!!
+##The next piece of code is a continuation of the code at the beginning!  Sloppy!!
 ##
 f:=ff;
 T:=TT;

@@ -14,7 +14,7 @@
 ##  ubiquitous and well-tested framework for relating different algebraic 
 ##  theories. Some categories (such as Vector Spaces or ZG-Modules or 
 ##  Abelian groups) are abelian and thus admit all of the general 
-##  constructions of homological algebra (such as chain complexs, mapping 
+##  constructions of homological algebra (such as chain complexes, mapping 
 ##  cones, spectral sequences and so forth). Other categories (such as 
 ##  Groups) are not abelian but do admit some important categorical 
 ##  properties (such as the existence of an initial object and  
@@ -78,7 +78,7 @@
 ##
 ##  #####################################################################
 ##  #####################################################################
-##  ##  Eilenberg-Mac Lane	##  Our GAP implememntation 
+##  ##  Eilenberg-Mac Lane	##  Our GAP implementation 
 ##  ##  concept			##
 ##  #####################################################################
 ##  #####################################################################

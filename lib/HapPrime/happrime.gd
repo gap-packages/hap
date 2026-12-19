@@ -40,7 +40,7 @@
 ##    <Item><C>0</C> print nothing (this is the default)</Item>
 ##    <Item><C>1</C> print some information, mainly progress information 
 ##    during computations that may take some time</Item>
-##    <Item><C>2</C> print more detailed information, incluing details of 
+##    <Item><C>2</C> print more detailed information, including details of 
 ##    internal calculations</Item>
 ##  </List>
 ##    </Description>

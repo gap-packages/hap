@@ -38,7 +38,7 @@ end);
 #####################################################
 #####################################################
 InstallOtherMethod(WedgeSum,
-"wedge of regulat CW complexes",
+"wedge of regular CW complexes",
 [IsHapRegularCWComplex,IsHapRegularCWComplex],
 function(K,L)
 return RegularCWComplex_WedgeSum(K,L,1,1);
@@ -49,7 +49,7 @@ end);
 #####################################################
 #####################################################
 InstallOtherMethod(WedgeSum,
-"wedge of regulat CW complexes",
+"wedge of regular CW complexes",
 [IsHapRegularCWComplex,IsHapRegularCWComplex,IsHapRegularCWComplex],
 function(K,L,M)
 return RegularCWComplex_WedgeSum(RegularCWComplex_WedgeSum(K,L,1,1),M,1,1);
@@ -479,7 +479,7 @@ end);
 #####################################################
 #####################################################
 InstallOtherMethod(CohomologyRing,
-"cohomology of a regular CW-complex complex over a field of p elements",
+"cohomology of a regular CW-complex over a field of p elements",
 [IsHapRegularCWComplex,IsInt],
 function(W,prime)
 local K;

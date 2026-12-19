@@ -237,7 +237,7 @@ if Length(arg)>3 then LL:=List(arg[4],x->1*x); else LL:=[]; fi;
 #LL is a list of all unimodular pairs of a neighbourhood of the rectangle 
 #up to a certain norm.
 if Length(arg)>4 then BOOL:=arg[5]; else BOOL:=false; fi;
-#BOOL=true means a slightly larger neighbourhood of the fundamental recangle is considered.
+#BOOL=true means a slightly larger neighbourhood of the fundamental rectangle is considered.
 
 
 L:=QuadraticIntegersByNorm(OQ,N);
@@ -307,7 +307,7 @@ local ca,cb,u,v,w,S,ra2,rb2,u2,lambda;
 #in the complex plane. It is assumed that the circles 
 #intersect. A pair [v,w] is returned where w is the 
 #direction vector of the radical axis and v is the point 
-#where the radical acis intersects the line joining 
+#where the radical axis intersects the line joining 
 #the centres of a and b. 
 
 S:=QuadraticNumber(0,1,-OQ!.bianchiInteger);
@@ -396,7 +396,7 @@ function(OQ,a,b)                                           #####
 local A, B, BI;                                        
 #Inputs a ring of integers OQ of an imaginary quadratic field
 #together with two unimodular pairs.
-#It returns true if the two circles in the commplex plane
+#It returns true if the two circles in the complex plane
 #corresponding to the unimodular pairs intersect.  
 
 BI:=AbsInt(OQ!.bianchiInteger);
@@ -417,7 +417,7 @@ function(OQ,a,b)                                           #####
 local A, B, BI;
 #Inputs a ring of integers OQ of an imaginary quadratic field
 #together with two unimodular pairs.
-#It returns true if the two circles in the commplex plane
+#It returns true if the two circles in the complex plane
 #corresponding to the unimodular pairs intersect.
 
 BI:=AbsInt(OQ!.bianchiInteger);
@@ -439,7 +439,7 @@ function(arg)                                               #####
 local OQ, a,b,c, Lab, Lac, Lbc, A, B, C, v, w;                
 #Inputs a ring of integers OQ of an imaginary quadratic field
 #together with three unimodular pairs that intersect pairwise.
-#It returns true if the three circles in the commplex plane
+#It returns true if the three circles in the complex plane
 #corresponding to the unimodular pairs have common region 
 #of overlap. The common intersections may be a point. 
 #Otherwise false is returned.
@@ -1196,7 +1196,7 @@ HAPRECORD:=[
 #[ 119, 25 ],
 [ 123, 123 ],[ 127, 121 ],[ 131, 100 ],[ 139, 100 ],[ 143, 576 ],[ 151, 110 ],[ 155, 155 ],[159,240],[ 163, 53 ],[167,384],[ 179, 144], [199,196]
 ];;
-                 #HAPRECORD contains some precomuted [d,r] for which Swan's
+                 #HAPRECORD contains some precomputed [d,r] for which Swan's
                  #criterion is satisfied for the given norm r.
 #HAPRECORD:=[];  #Uncomment this line to calculate HAPRECORD entries from 
                  #scratch.  

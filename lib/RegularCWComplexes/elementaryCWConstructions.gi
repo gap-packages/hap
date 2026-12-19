@@ -320,7 +320,7 @@ else
 fi;
 od;
 
-## The following removes any [ ...,k,-k, ...] occurences in gpath as
+## The following removes any [ ...,k,-k, ...] occurrences in gpath as
 ## these are not needed and their removal yields a minor efficiency gain.
 
 bool:=true;

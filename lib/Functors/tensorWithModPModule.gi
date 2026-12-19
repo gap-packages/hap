@@ -62,7 +62,7 @@ row:= [1..LA * R!.dimension(n-1)]*0;
 for x in R!.boundary(n,kq) do
 	i := AbsoluteValue(x[1]);
 
-	# range of generators of tensored complex which coresponds to generator i of resolution
+	# range of generators of tensored complex which corresponds to generator i of resolution
 	r := [ (i-1)*LA+1 .. i*LA ];
         v:=r*0; v[kr]:=1;
 

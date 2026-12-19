@@ -9,7 +9,7 @@ local phi, n, hom, R, G, A, B, K, CA, CB, CK, CAn, CAn1, CBn, CKn1,
       natK, natB, x, xtilde, FBA1, FBA, FAK, FAK1, CAnboundary; 
 
 # n is a nonnegative integer
-# phi is a surjective homomomorphism phi:A-->B of G-modules represented as G-outer groups
+# phi is a surjective homomorphism phi:A-->B of G-modules represented as G-outer groups
 # K = kernel(phi)
 # We will return the homomorphism hom:H^n(G,B)-->H^{n+1}(G,K) represented as G-outer groups
 

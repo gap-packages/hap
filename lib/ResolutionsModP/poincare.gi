@@ -204,7 +204,7 @@ local
 	Expansion;
 
 if not (IsRationalFunction(p) and IsInt(deg)) then
-Print("The input must be a rational function follwed by a positive integer. \n");
+Print("The input must be a rational function followed by a positive integer. \n");
 return fail;
 fi;
 

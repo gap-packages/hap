@@ -100,7 +100,7 @@ InstallGlobalFunction(MakeHAPprimeDoc,
       makeinternal := true;
       testexamples := true;
     else
-      Error("the argument to MakeHAPprimeDoc must one of \"all\", \"userguide\", \"datatypes\", \"internal\" or \"testexamples\".");
+      Error("the argument to MakeHAPprimeDoc must be one of \"all\", \"userguide\", \"datatypes\", \"internal\" or \"testexamples\".");
     fi;
 
     # First merge the include files

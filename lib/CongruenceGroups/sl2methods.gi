@@ -101,7 +101,7 @@ InstallMethod(ProjectiveSpace,
 ##
 ## AmbientRepresentation( <G> )
 ##
-## Returns a function cosetPos(g) giving a canonical rpresentative of the 
+## Returns a function cosetPos(g) giving a canonical representative of the 
 ## coset gG in the ambient group. 
      InstallMethod(AmbientRepresentation,
      "Returns cosetPos(g) function for the congruence subgroup G",

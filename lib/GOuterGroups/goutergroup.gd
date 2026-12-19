@@ -19,7 +19,7 @@ DeclareProperty("IsStandardNCocycle", IsComponentObjectRep);
 
 #############################################################################
 ##
-##  Tester operaton  to check if a group homomorphism is mathematically a 
+##  Tester operator  to check if a group homomorphism is mathematically a 
 ##  G-outer group homomorphisms.
 ##
 DeclareOperation("GOuterHomomorphismTester", 
@@ -69,7 +69,7 @@ DeclareOperation("StandardNCocycle",[]);
 #############################################################################
 ##
 ##  Constructor for G-outer group from abelian group A (module) and
-##  group G (assumed to act triviall on A.
+##  group G (assumed to act trivially on A.
 ##
 DeclareOperation("TrivialGModuleAsGOuterGroup", [IsGroup,IsGroup]);
 

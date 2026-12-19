@@ -42,7 +42,7 @@
 ##  <Ref Func="ModPCohomologyRing" BookName="HAP"/>.
 ##  The generators of the <K>GradedAlgebraPresentation</K> (as returned by
 ##  <Ref Func="IndeterminatesOfGradedAlgebraPresentation"/> are in
-##  one-to-one correspondance with the generators of <A>A</A> as returned by
+##  one-to-one correspondence with the generators of <A>A</A> as returned by
 ##  <Ref Func="ModPRingGenerators" BookName="HAP"/> (ignoring the first 
 ##  generator, which is in degree zero).
 ##  </Description>
@@ -95,7 +95,7 @@ fi;
     # What's the largest degree?
     degrees := List([1..dim], i->ElmDegree(A, basis[i]));
     maxdegree := Maximum(degrees);
-    # We want to index the basis elements of each degree seperately, i.e.
+    # We want to index the basis elements of each degree separately, i.e.
     # the first element of degree n, the second element of degree n and so on
     # Make a list mapping total basis number to number in that degree
     # How many elements of each degree are there in degree n-1? (These are the 
@@ -152,7 +152,7 @@ fi;
           # We only want multiples which give us the current degree
           if x[1] + y[1] = d then  
 
-            # Multiply the indeterminants
+            # Multiply the indeterminates
             xy := x[2]*y[2];
             # Have we already considered this one?
             if not xy in done_xy then
@@ -253,7 +253,7 @@ end
 ##  <P/>
 ##  If the only argument is a <M>p</M>-group <A>G</A> then this function 
 ##  computes and returns the provably-correct cohomology ring presentation. This 
-##  version first computes the Lyndon-Hoschild-Serre Spectral Sequence until 
+##  version first computes the Lyndon-Hochschild-Serre Spectral Sequence until 
 ##  convergence to find the additive structure of the cohomology ring, and then 
 ##  computes the cohomology ring up to and including the maximum necessary 
 ##  generator or relation, using the <C>(G, n)</C> method described below.
@@ -381,16 +381,16 @@ InstallMethod(Mod2CohomologyRingPresentation,
 ##    <K>GradedAlgebraPresentation</K> or list
 ##  </Returns>
 ##  <Description>
-##  Computes the Lyndon-Hoschild-Serre spectral sequence for the group 
+##  Computes the Lyndon-Hochschild-Serre spectral sequence for the group 
 ##  extension <M>N \to G \to G/N</M>. 
-##  If a normal suggroup <A>N</A> is not provided, then the largest central 
+##  If a normal subgroup <A>N</A> is not provided, then the largest central 
 ##  subgroup of <M>G</M> is used, or (if the order of the centre is larger
 ##  than <M>\sqrt{|G|}</M>) then the
 ##  central subgroup that leads to the smallest initial sheet size is chosen.
 ##  <P/>
 ##  The function <Ref Oper="LHSSpectralSequence"/> returns the first <A>n</A> 
 ##  sheets of the spectral sequence, or all of the sequence up to convergence,
-##  if that occurs before the <M>(n+1)</M>th sheet. The Lyndon-Hoschild-Serre
+##  if that occurs before the <M>(n+1)</M>th sheet. The Lyndon-Hochschild-Serre
 ##  spectral sequence starts at the <M>E_2</M> sheet, so the first element in
 ##  returned list will always be empty. If <A>n</A> is set to 
 ##  <K>infinity</K> then the length of the returned list equals the number of 
@@ -452,7 +452,7 @@ InstallOtherMethod(LHSSpectralSequence,
 #    if Order(N)*Order(N) > Order(G) then 
     # TODO: Small subgroups of the centre don't seem to work. Work out why
     # For the moment, only do this if N = G (in which case we shouldn't be
-    # using the LHS for the cohomology anyway, since the answer is seperable
+    # using the LHS for the cohomology anyway, since the answer is separable
 #Graham    if N = G then
 #Graham      N := BestCentralSubgroupForResolutionFiniteExtension(G);
 #Graham    fi;
@@ -500,7 +500,7 @@ InstallOtherMethod(LHSSpectralSequence,
 #    if Order(N)*Order(N) > Order(G) then 
     # TODO: Small subgroups of the centre don't seem to work. Work out why
     # For the moment, only do this if N = G (in which case we shouldn't be
-    # using the LHS for the cohomology anyway, since the answer is seperable
+    # using the LHS for the cohomology anyway, since the answer is separable
 #Graham    if N = G then
 #Graham      N := BestCentralSubgroupForResolutionFiniteExtension(G);
 #Graham    fi;
@@ -547,7 +547,7 @@ InstallOtherMethod(LHSSpectralSequenceLastSheet,
 #    if Order(N)*Order(N) > Order(G) then 
     # TODO: Small subgroups of the centre don't seem to work. Work out why
     # For the moment, only do this if N = G (in which case we shouldn't be
-    # using the LHS for the cohomology anyway, since the answer is seperable
+    # using the LHS for the cohomology anyway, since the answer is separable
 #Graham    if N = G then
 #Graham      N := BestCentralSubgroupForResolutionFiniteExtension(G);
 #Graham    fi;
@@ -748,7 +748,7 @@ HAPPRIME_LastLHSBicomplexSize := 0;
 ##  <Description>
 ##  This function is called by both <Ref Func="LHSSpectralSequence"/> and
 ##  <Ref Func="LHSSpectralSequenceLastSheet"/> and does the actual work 
-##  of computing the Lyndon-Hoschild-Serre spectral sequence for the group 
+##  of computing the Lyndon-Hochschild-Serre spectral sequence for the group 
 ##  extension <M>N \to G \to G/N</M>. See the documentation for those functions 
 ##  for the main details, including options that are passed through to this
 ##  function.
@@ -888,7 +888,7 @@ InstallGlobalFunction(HAPPRIME_LHSSpectralSequence,
     # TODO this won't be needed once HAP is fixed
     ModPRingBasisAsPolynomials(AN);
     RN := RN[1];
-    # Convert the ring for N to avoid the indeterminants in Q
+    # Convert the ring for N to avoid the indeterminates in Q
     ringN := HAPPRIME_GradedAlgebraPresentationAvoidingIndeterminates(
       ringN, IndeterminatesOfGradedAlgebraPresentation(ringQ));
       Info(InfoHAPprime, 2, "Found mapping between presentation and algebra basis");
@@ -1062,10 +1062,10 @@ if(DegreeOfPolynomial(poly)+1) > Length(RG) then
     # and work out the derivations of the generators.
 
     k := 2;
-    # Store the field of the ring seperately
+    # Store the field of the ring separately
     field := CoefficientsRing(ringQ);
 
-    # Create our current estimage for the ring of G, but first we'll
+    # Create our current estimate for the ring of G, but first we'll
     # print out where we're starting from
     if InfoLevel(InfoHAPprime) >= 1 then
       message := Concatenation("E_2 = ", String(field),
@@ -1169,7 +1169,7 @@ if(DegreeOfPolynomial(poly)+1) > Length(RG) then
         if display then
           Info(InfoHAPprime, 1, "Renaming indeterminates and sorting into increasing degree");
         fi;
-        # Rephrase the result in a new ring with indeterminants 
+        # Rephrase the result in a new ring with indeterminates 
         # [x_1, x_2, ... x_n]
         ring := PolynomialRing(field, Length(EkCurrent.gens));
         degrees := ShallowCopy(EkCurrent.degrees);
@@ -1272,7 +1272,7 @@ if(DegreeOfPolynomial(poly)+1) > Length(RG) then
           else
             message := Concatenation(message, String(D[k+1]));
   
-            # Now see what this ends up as in the new current indeterminants
+            # Now see what this ends up as in the new current indeterminates
             # and modulo the ideal
             d := PolynomialModIdeal(D[k+1]);
             if IsZero(d[1]) and not IsZero(D[k+1]) then
@@ -1335,7 +1335,7 @@ if(DegreeOfPolynomial(poly)+1) > Length(RG) then
           Ideal(EkCurrent.ring, H[2]));
 
         # The last element of H gives the mapping between the homology in terms
-        # of the original ring indeterminants and the previous ones
+        # of the original ring indeterminates and the previous ones
         # We want a mapping between the original ring and the new one, so
         # combine this with the previous one.
         if EkOriginalToCurrentMap = false then
@@ -1347,7 +1347,7 @@ if(DegreeOfPolynomial(poly)+1) > Length(RG) then
           # back to the original current.
           # Also map the source relations of H[3] (which may have relations
           # which are lost at the image of H[3]), and map those all the way
-          # back to the orginal ring. Yet more may have been lost earlier, so
+          # back to the original ring. Yet more may have been lost earlier, so
           # we always concatenate these with the original relations.
 
 #####
@@ -1500,7 +1500,7 @@ InstallGlobalFunction(HAPPRIME_CohomologyRingWithoutResolution,
 ##  If <A>ringA</A> is not provided, it is recovered using the attribute
 ##  <Ref Attr="PresentationOfGradedStructureConstantAlgebra"/>. The 
 ##  <A>ringA</A> argument is provided to allow cases where the ring and 
-##  polynomial use different (but isomorphic) indeterminants from those
+##  polynomial use different (but isomorphic) indeterminates from those
 ##  provided by <Ref Attr="PresentationOfGradedStructureConstantAlgebra"/> 
 ##  (as is the case in <Ref Func="HAPPRIME_LHSSpectralSequence"/>).
 ##  </Description>

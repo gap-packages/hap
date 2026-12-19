@@ -52,7 +52,7 @@ phi:=arg[1];
 n:=arg[2];
 
 # n is a nonnegative integer
-# phi is a homomomorphism phi:A-->B of G-modules represented as G-outer groups
+# phi is a homomorphism phi:A-->B of G-modules represented as G-outer groups
 # We will return the homomorphism hom:H^n(G,A)-->H^n(G,B) represented as G-outer groups
 
 

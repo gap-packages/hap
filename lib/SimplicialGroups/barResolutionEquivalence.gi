@@ -81,7 +81,7 @@ local
 	#F	BarBoundary
 	##	Input:	A word w =[[m_1,h_1,g_11,...,g_1n],...,[m_k,h_k,g_k1,...,g_kn]]
 	##				and number n
-	##	Output:	The image of w under the boudary d_n:B_n->B_{n-1} 
+	##	Output:	The image of w under the boundary d_n:B_n->B_{n-1} 
 	##
 	BarBoundary:=function(n,w)
 	local i,j,tmp,x,Rew;

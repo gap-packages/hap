@@ -896,7 +896,7 @@ end);
 ##########################################################
 ##########################################################
 InstallOtherMethod(ExpandedComplex,
-"Homotopy expanded  pure peermutahedral complex",
+"Homotopy expanded  pure permutahedral complex",
 [IsHapPurePermutahedralComplex,IsHapPurePermutahedralComplex],
 function(M,S)
 local A;
@@ -1756,7 +1756,7 @@ end);
 ##########################################################
 ##########################################################
 InstallMethod(RegularCWComplex,
-"List of boundaries to regular CW-omplex",
+"List of boundaries to regular CW-complex",
 [IsList],
 function(S)
 return HAPRegularCWComplex(S);
@@ -1767,7 +1767,7 @@ end);
 ##########################################################
 ##########################################################
 InstallOtherMethod(RegularCWComplex,
-"List of boundaries to regular CW-omplex",
+"List of boundaries to regular CW-complex",
 [IsList,IsList],
 function(S,T)
 return HAPRegularCWComplex(S,T);
@@ -1778,7 +1778,7 @@ end);
 ##########################################################
 ##########################################################
 InstallOtherMethod(RegularCWComplex,
-"List of boundaries to regular CW-omplex",
+"List of boundaries to regular CW-complex",
 [IsList,IsPseudoList],
 function(S,T)
 return HAPRegularCWComplex(S,T);

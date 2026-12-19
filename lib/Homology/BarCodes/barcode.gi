@@ -12,7 +12,7 @@ d:=arg[3];
 if not str in
 ["DerivedSeries", "LowerCentralSeries", "UpperCentralSeries", "PCentralSeries",
 "PUpperCentralSeries"] then 
-Print("The first argument must be a string equal to one of \"DerivedSeries\", \"LowerCentralSeries\", \"UpperCentralSeries\", \"PCentralseries\", \"PUpperCentralSeries\" \n");
+Print("The first argument must be a string equal to one of \"DerivedSeries\", \"LowerCentralSeries\", \"UpperCentralSeries\", \"PCentralSeries\", \"PUpperCentralSeries\" \n");
 return fail;
 fi;
 

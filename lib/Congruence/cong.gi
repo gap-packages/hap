@@ -165,7 +165,7 @@ end);
 ###########################################################
 ###########################################################
 InstallOtherMethod(PositionCanonical,
-"for HapRightTransversals of subrougs in SL(2,Z) or SL(2,O)",
+"for HapRightTransversals of subgroups in SL(2,Z) or SL(2,O)",
 [IsHapRightTransversalSLnZSubgroup,IsObject],
 function(R,x)
 return R!.poscan(x);

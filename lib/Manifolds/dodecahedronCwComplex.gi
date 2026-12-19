@@ -9,7 +9,7 @@ local A, G, L, M, N, P, Q,R,S,Y, B, F, data, NF, NFF, Vertices, Edges, Faces,
       nV,nE,nF,X, K, KK, DD,SD,TD,x, cnt,pos, C,v,n;
 
 #######################################
-#Y is the 3-dimensional octhedron as a regular CW-complex.
+#Y is the 3-dimensional dodecahedron as a regular CW-complex.
 B:=[];
 B[1]:=List([1..20],i->[1,0]);
 B[2]:=[[2,1,2],[2,2,3],[2,3,4],[2,4,5],[2,1,5],

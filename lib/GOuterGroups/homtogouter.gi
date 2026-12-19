@@ -266,7 +266,7 @@ R:=C!.resolution;
 	  #############################################
 	  fi;
 
-##  Finishished speeding things up.
+##  Finished speeding things up.
 ##  
 ##
 
@@ -432,7 +432,7 @@ InstallMethod(CohomologyClass,
 function(H,f)
 local cls,A,R, C, P, G, F, FhomG, K, u,v,k, L, r, x, e, i, j, gensF, nat;
 
-#H is the seconfd cohomology
+#H is the second cohomology
 #f is a standard cocycle
 
 C:=H!.cocomplex;

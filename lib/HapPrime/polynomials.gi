@@ -322,7 +322,7 @@ InstallMethod(ReduceIdeal,
 ##  ring, returns a list <C>[S, J]</C> representing a polynomial quotient ring 
 ##  <M>S/J</M> which is isomorphic to the ring <M>R/I</M>, but which involves 
 ##  the minimal number of ring indeterminates. The indeterminates in <C>S</C>
-##  will be distinct from thise in <A>R</A>, and an optional argument 
+##  will be distinct from those in <A>R</A>, and an optional argument 
 ##  <A>avoid</A> can be used to give a list of further indeterminates to avoid 
 ##  when creating the ring <C>S</C>.
 ##  <P/>
@@ -530,7 +530,7 @@ InstallMethod(ReducedPolynomialRingPresentationMap,
               elif t[1] in newring then
                 Add(poly[2], t[1]*t[2]);
               else
-                Error("Relation is not seperable when creating map. Please consult the package maintainer.");
+                Error("Relation is not separable when creating map. Please consult the package maintainer.");
               fi;
             od;
             if IsEmpty(poly[2]) then
@@ -680,10 +680,10 @@ InstallGlobalFunction(HAPPRIME_MapPolynomialIndeterminates,
     
     onepoly := false;
     if not IsHomogeneousList(old) then
-      Error("<old> must a list of polynomials");
+      Error("<old> must be a list of polynomials");
     fi;
     if not IsHomogeneousList(new) then
-      Error("<new> must a list of polynomials");
+      Error("<new> must be a list of polynomials");
     fi;
     if Length(old) <> Length(new) then
       Error("<old> and <new> must both be the same length");
@@ -890,7 +890,7 @@ end);
 ##  This function uses the Gröbner basis implementation 
 ##  from &singular;, for preference, if available 
 ##  (<Ref Func="GroebnerBasis" BookName="singular"/>), and if so it also 
-##  manuipulates the result to fix a bug in &singular; where the returned 
+##  manipulates the result to fix a bug in &singular; where the returned 
 ##  polynomials are not necessarily returned with a value external 
 ##  representation (see 
 ##  <Ref Sect="The Defining Attributes of Rational Functions" BookName="ref"/>).

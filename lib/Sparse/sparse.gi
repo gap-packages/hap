@@ -5,7 +5,7 @@
 InstallGlobalFunction(SparseMattoMat,
 function(M)
 local A,i, x;
-#Inputs a soarse matrix M and returns a  matrix
+#Inputs a sparse matrix M and returns a  matrix
 
 A:=NullMat(M!.rows,M!.cols);
 

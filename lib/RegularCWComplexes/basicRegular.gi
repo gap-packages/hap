@@ -610,7 +610,7 @@ function(Y)
 local C, n, k, chainHomotopy;
 
 #Inputs a regular CW complex Y. It creates a discrete vector field on Y.
-#Let Y' be the homotopy equivalent space with cells correponding to the
+#Let Y' be the homotopy equivalent space with cells corresponding to the
 #critical cells of Y. It outputs the chain complex C=C(Y') with a component
 #C!.chainHomotopy which is a chain homotopy on the bigger chain complex C(Y)
 #corresponding to the homotopy equivalence C(Y) -->C(Y').
@@ -2864,7 +2864,7 @@ W:=EquivariantCWComplexToRegularCWComplex(R,Group(One(G)));
 CriticalCells(W);
 for i in [1..n-1] do
 if not Homology(W,i)=[] then
-Print("This function is currently unable to construct a regular CW classyfying space for that group. You could try entering an isomorphic copy of the group whose elements are listed in a different order.\n");
+Print("This function is currently unable to construct a regular CW classifying space for that group. You could try entering an isomorphic copy of the group whose elements are listed in a different order.\n");
 return fail; fi;
 od;
 return SimplifiedComplex(Y);

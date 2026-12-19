@@ -361,7 +361,7 @@ end);
 #F  AverageInnerProduct
 ##  Input: An affine group G and 2 vector u,v   
 ##          
-##  Output: the avarage inner product of u and v. 
+##  Output: the average inner product of u and v. 
 ##             
 InstallGlobalFunction(AverageInnerProduct,
 function(G,u,v)

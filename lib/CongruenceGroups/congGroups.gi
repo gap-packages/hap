@@ -77,7 +77,7 @@ InstallMethod( CongruenceSubgroupGamma0, "for integer matrix group and positive 
     AmbientPosition(G); #A generic method will be used to construct the
     AmbientRepresentation(G); #these two functions except for cases with a
                          #bespoke implementation.
-                         #cosetPos and poscan are used interchangably.
+                         #cosetPos and poscan are used interchangeably.
 
     return G;
         end);
@@ -154,7 +154,7 @@ InstallMethod( PrincipalCongruenceSubgroup,
     AmbientPosition(G); #A generic method will be used to construct the
     AmbientRepresentation(G); #these two functions except for cases with a
                          #bespoke implementation.
-                         #cosetPos and poscan are used interchangably.
+                         #cosetPos and poscan are used interchangeably.
 
     return G;
         end);
@@ -680,7 +680,7 @@ InstallMethod( IsSubset,
 ##########################################################################
 ##
      InstallOtherMethod(PositionCanonical,
-     "for HapRightTransversals of subrougs ",
+     "for HapRightTransversals of subgroups ",
      [IsHAPRightTransversalCongruenceSubgroup,IsObject],
      function(R,x)
      return R!.poscan(x);
@@ -819,7 +819,7 @@ function(H,K)
 local  type, G, membership, ambientMembership;
 
     if DimensionOfMatrixGroup(H)<>DimensionOfMatrixGroup(K) then
-        Print("The matrix groups be be of the same dimension.");
+        Print("The matrix groups must be of the same dimension.");
         return fail;
     fi; 
 

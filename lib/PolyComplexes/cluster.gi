@@ -288,7 +288,7 @@ if n=0 then
 return G!.bettiZero;
 fi;
 if n>G!.bettiZero then
-Print("The are not so many path components!\n");
+Print("There are not so many path components!\n");
 return fail;
 fi;
 if n<=Length(G!.singletons) then return

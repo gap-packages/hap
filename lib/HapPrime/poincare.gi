@@ -43,7 +43,7 @@
 ##  <M>H_k(G, \mathbb{F}_p)</M> for all <M>k</M> in the range <M>k=1</M> to 
 ##  <M>k=n</M>. 
 ##  <P/>
-##  This function computes a Lyndon-Hoschild-Serre spectral sequence for 
+##  This function computes a Lyndon-Hochschild-Serre spectral sequence for 
 ##  the &p;-group &G;. The last sheet of
 ##  this sequence will have the same additive structure as the mod-<M>p</M> 
 ##  group cohomology ring of &G;, and thus the same Poincaré

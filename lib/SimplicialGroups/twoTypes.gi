@@ -15,7 +15,7 @@
 InstallGlobalFunction(NumberSmallQuasiCatOneGroups, function(n)
 	
 	if (n > QUASICATONEGROUP_DATA_SIZE) or (n in QUASICATONEGROUP_DATA_NOT) then
-		Print("This function only apply for order < ",QUASICATONEGROUP_DATA_SIZE+1);
+		Print("This function only applies for order < ",QUASICATONEGROUP_DATA_SIZE+1);
 		Print(" and not in ",QUASICATONEGROUP_DATA_NOT,"\n");
 		return fail;
 	fi;
@@ -32,13 +32,13 @@ InstallGlobalFunction(SmallQuasiCatOneGroup, function(n,k)
 local m,x;
 
 	if (n > QUASICATONEGROUP_DATA_SIZE) or (n in QUASICATONEGROUP_DATA_NOT) then
-		Print("This function only apply for order < ",QUASICATONEGROUP_DATA_SIZE+1);
+		Print("This function only applies for order < ",QUASICATONEGROUP_DATA_SIZE+1);
 		Print(" and not in ",QUASICATONEGROUP_DATA_NOT,"\n");
 		return fail;
 	fi;
 	m:=Length(SMALLQUASICATONEGROUP_DATA[n]);
 	if k> m then
-		Print("This function only apply for order < ",QUASICATONEGROUP_DATA_SIZE+1);
+		Print("This function only applies for order < ",QUASICATONEGROUP_DATA_SIZE+1);
 		Print(" and not in ",QUASICATONEGROUP_DATA_NOT,"\n");
 		return fail;
 	fi;
@@ -58,7 +58,7 @@ local D,x;
 	D:=QuasiIsomorph(C);
 	x:=IdCatOneGroup(D);
 	if (x[1] > QUASICATONEGROUP_DATA_SIZE) or (x[1] in QUASICATONEGROUP_DATA_NOT) then
-		Print("This function only apply for order < ",QUASICATONEGROUP_DATA_SIZE+1);
+		Print("This function only applies for order < ",QUASICATONEGROUP_DATA_SIZE+1);
 		Print(" and not in ",QUASICATONEGROUP_DATA_NOT,"\n");
 		return fail;
 	fi;
@@ -74,7 +74,7 @@ end);
 InstallGlobalFunction(NumberSmallQuasiCrossedModules, function(n)
 	
 	if (n > QUASICATONEGROUP_DATA_SIZE) or (n in QUASICATONEGROUP_DATA_NOT) then
-		Print("This function only apply for order < ",QUASICATONEGROUP_DATA_SIZE+1);
+		Print("This function only applies for order < ",QUASICATONEGROUP_DATA_SIZE+1);
 		Print(" and not in ",QUASICATONEGROUP_DATA_NOT,"\n");
 		return fail;
 	fi;
@@ -91,7 +91,7 @@ InstallGlobalFunction(SmallQuasiCrossedModule, function(n,k)
 local m,x;
 
 	if (n > QUASICATONEGROUP_DATA_SIZE) or (n in QUASICATONEGROUP_DATA_NOT) then
-		Print("This function only apply for order < ",QUASICATONEGROUP_DATA_SIZE+1);
+		Print("This function only applies for order < ",QUASICATONEGROUP_DATA_SIZE+1);
 		Print(" and not in ",QUASICATONEGROUP_DATA_NOT,"\n");
 		return fail;
 	fi;
@@ -116,7 +116,7 @@ local C,x;
 	C:=QuasiIsomorph(CatOneGroupByCrossedModule(X));
 	x:=IdCatOneGroup(C);
 	if (x[1] > QUASICATONEGROUP_DATA_SIZE) or (x[1] in QUASICATONEGROUP_DATA_NOT) then
-		Print("This function only apply for order < ",QUASICATONEGROUP_DATA_SIZE+1);
+		Print("This function only applies for order < ",QUASICATONEGROUP_DATA_SIZE+1);
 		Print(" and not in ",QUASICATONEGROUP_DATA_NOT,"\n");
 		return fail;
 	fi;
