@@ -383,23 +383,21 @@ function(arg)
 local Y,ContractSpace,cells,dim,c,pos,ppos,  b,x, bbooll;
 
 Y:=arg[1];
-if not Y!.criticalCells=fail then
-return Y!.criticalCells;
-fi;
-
 if Dimension(Y)=0 then 
 Y!.criticalCells:=List([1..Y!.nrCells(0)],i->[0,i]);
 return Y!.criticalCells;
 fi;
 
-##############################
 if Length(arg)>1 then 
-cells:=CocriticalCellsOfRegularCWComplex(Y,arg[2]);
-if arg[2]<EvaluateProperty(Y,"dimension") then 
-Y!.criticalCells:=fail;  fi;
-return cells;
+return CocriticalCellsOfRegularCWComplex(Y,arg[2]);
 fi;
-##############################
+
+if not Y!.criticalCells=fail then
+CocriticalCellsOfRegularCWComplex(Y,Dimension(Y)); #Extends an incomplete field
+return Y!.criticalCells;
+fi;
+
+HAPRemoveVectorField(Y);
 
 
    ContractSpace:=HAPContractRegularCWComplex;
@@ -769,8 +767,10 @@ dim:=EvaluateProperty(Y,"dimension");
 
 basis:=[];
 bij:=[];
+#The vector field may be incomplete, if only some dimensions are needed.
+if Y!.criticalCells=fail then CriticalCellsOfRegularCWComplex(Y); fi;
 for n in [0..dim] do
-basis[n+1]:=Filtered(CriticalCellsOfRegularCWComplex(Y),x->x[1]=n);
+basis[n+1]:=Filtered(Y!.criticalCells,x->x[1]=n);
 Apply(basis[n+1],x->x[2]);
 bij[n+1]:=[];
 for b in [1..Length(basis[n+1])] do
@@ -1238,12 +1238,10 @@ InstallOtherMethod( Homology,
  fi;
  m:=Minimum(n+1,Dimension(Y));
  bool:=Y!.vectorField=fail or Y!.criticalCells=fail;
- if bool then 
-    if m=Dimension(Y) then CriticalCellsOfRegularCWComplex(Y); 
-    else
-    CocriticalCellsOfRegularCWComplex(Y,m); fi;
- fi;
- C:=ChainComplex(Y);
+ if m=Dimension(Y) then CriticalCellsOfRegularCWComplex(Y); 
+ else
+ CocriticalCellsOfRegularCWComplex(Y,m); fi;
+ C:=ChainComplexOfRegularCWComplexWithVectorField(Y);
  H:=Homology(C,n);
  if m<Dimension(Y) and bool then 
  Y!.vectorField:=fail; 
@@ -1266,12 +1264,10 @@ InstallOtherMethod( Cohomology,
  fi;
  m:=Minimum(n+1,Dimension(Y));
  bool:=Y!.vectorField=fail or Y!.criticalCells=fail;
- if bool then
-    if m=Dimension(Y) then CriticalCellsOfRegularCWComplex(Y);
-    else
-    CocriticalCellsOfRegularCWComplex(Y,m); fi;
- fi;
- C:=ChainComplex(Y);
+ if m=Dimension(Y) then CriticalCellsOfRegularCWComplex(Y);
+ else
+ CocriticalCellsOfRegularCWComplex(Y,m); fi;
+ C:=ChainComplexOfRegularCWComplexWithVectorField(Y);
  H:=Cohomology(HomToIntegers(C),n);
  if m<Dimension(Y) and bool then
  Y!.vectorField:=fail;
@@ -1366,8 +1362,10 @@ dim:=EvaluateProperty(Y,"dimension");
 
 basis:=[];
 bij:=[];
+#The vector field may be incomplete, if only some dimensions are needed.
+if Y!.criticalCells=fail then CriticalCellsOfRegularCWComplex(Y); fi;
 for n in [0..dim] do
-basis[n+1]:=Filtered(CriticalCellsOfRegularCWComplex(Y),x->x[1]=n);
+basis[n+1]:=Filtered(Y!.criticalCells,x->x[1]=n);
 Apply(basis[n+1],x->x[2]);
 bij[n+1]:=[];
 for b in [1..Length(basis[n+1])] do

@@ -12,6 +12,9 @@ This file describes changes in the HAP package.
   returned wrong homology if a boundary listed a generator twice
 - Update the method for congruence subgroups of SL(2,Z) of composite level
   (#160)
+- Fix the homology, cohomology and chain complexes of regular CW-complexes of
+  dimension 4 or more after `FundamentalGroup(Y)`, and in any dimension after
+  `CriticalCellsOfRegularCWComplex(Y,n)`: some critical cells were missing
 - Require the congruence package
 - Fix an error with GAP 4.17 in `HAPCongruenceSubgroupGamma0`,
   `HAPCongruenceSubgroupGamma0_alt` and
