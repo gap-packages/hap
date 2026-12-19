@@ -12,7 +12,7 @@ for <M>g\in G</M>, <M>m,m'\in M</M>.
 
 <P/> A crossed module <M>\partial\colon M\rightarrow G</M>
 is equivalent to a cat<M>^1</M>-group <M>(H,s,t)</M> (see <Ref Sect="secCat1"/>) where
-<M>H=M \rtimes G</M>, <M>s(m,g) = (1,g)</M>, <M>t(m,g)=(1,(\partial m)g)</M>. A cat<M>^1</M>-group is, in turn, equivalent to a simplicial group with Moore complex has length <M>1</M>. The simplicial group is constructed by considering the cat<M>^1</M>-group as a category and taking its nerve. 
+<M>H=M \rtimes G</M>, <M>s(m,g) = (1,g)</M>, <M>t(m,g)=(1,(\partial m)g)</M>. A cat<M>^1</M>-group is, in turn, equivalent to a simplicial group whose Moore complex has length <M>1</M>. The simplicial group is constructed by considering the cat<M>^1</M>-group as a category and taking its nerve. 
 Alternatively, the simplicial group can be constructed by  viewing the crossed module as a crossed complex and using a nonabelian version of the Dold-Kan theorem.
  
 <P/>The following example concerns the crossed module
@@ -52,9 +52,9 @@ That simplicial group is used in the example to compute
 <M>K(A,n)</M> 
 is better represented as a simplicial free abelian group. (The  reason is that   the functorial bar resolution of  a group  can be replaced in computations 
 	by the smaller functorial Chevalley-Eilenberg complex of the group
-	when the group is free abelian,  obviating the need for perturbation techniques. When <M>A</M> has torision we can replace it with an inclusion of free abelian groups <M>A_1 \hookrightarrow A_0</M> with <M>A\cong A_0/A_1</M> and again invoke the Chevalley-Eilenberg complex. The current implementation unfortunately handles only free abelian <M>A</M> but the easy extension to non-free <M>A</M> is planned for a future release.)
+	when the group is free abelian,  obviating the need for perturbation techniques. When <M>A</M> has torsion we can replace it with an inclusion of free abelian groups <M>A_1 \hookrightarrow A_0</M> with <M>A\cong A_0/A_1</M> and again invoke the Chevalley-Eilenberg complex. The current implementation unfortunately handles only free abelian <M>A</M> but the easy extension to non-free <M>A</M> is planned for a future release.)
 
-<P/>The following commands compute the integral homology <M>H_n(K(\mathbb Z,3),\mathbb Z)</M> for <M> 0\le n \le 16</M>. (Note that one typically needs fewer than <M>n</M> terms of the Eilenberg-MacLance space to compute its <M>n</M>-th homology -- an error is printed if too few terms of the space are available for a given computation.)
+<P/>The following commands compute the integral homology <M>H_n(K(\mathbb Z,3),\mathbb Z)</M> for <M> 0\le n \le 16</M>. (Note that one typically needs fewer than <M>n</M> terms of the Eilenberg-MacLane space to compute its <M>n</M>-th homology -- an error is printed if too few terms of the space are available for a given computation.)
 
 <Example>
 <#Include SYSTEM "tutex/9.3.txt">
@@ -102,7 +102,7 @@ that it has non-trivial cohomology in degrees <M>0</M> and <M>1</M> only. The fi
  the <M>E_2</M> page are given in the following table.
 
 <Table Align="l|lllllllllll">
-<Caption><M>E^2</M> cohomology page for <M>K(\mathbb Z,1) \hookrightarrow \ast \twoheadrightarrow K(\mathbb Z,2)</M></Caption>
+<Caption><M>E_2</M> cohomology page for <M>K(\mathbb Z,1) \hookrightarrow \ast \twoheadrightarrow K(\mathbb Z,2)</M></Caption>
 
 <Row>
 <Item> <M>1</M> </Item>
@@ -198,7 +198,7 @@ exact  homotopy sequence
 implies that <M>\pi_k(K,S^n)=0</M> for <M>0 \le k\le  n+1</M> and <M>\pi_{n+2}(K,S^n)\cong \pi_{n+1}(S^n)</M>. The relative Hurewicz Theorem gives an isomorphism <M>\pi_{n+2}(K,S^n) \cong H_{n+2}(K,S^n,\mathbb Z)</M>.
  The long exact homology sequence
 
-<P/><M> \cdots H_{n+2}(S^n,\mathbb Z) \rightarrow H_{n+2}(K,\mathbb Z) \rightarrow  H_{n+2}(K,S^n, \mathbb Z) \rightarrow H_{n+1}(S^n,\mathbb Z) \rightarrow \cdots</M>
+<P/><M> \cdots \rightarrow H_{n+2}(S^n,\mathbb Z) \rightarrow H_{n+2}(K,\mathbb Z) \rightarrow  H_{n+2}(K,S^n, \mathbb Z) \rightarrow H_{n+1}(S^n,\mathbb Z) \rightarrow \cdots</M>
 
 <P/> arising from the cofibration <M>S^n \hookrightarrow K \twoheadrightarrow X</M> 
 implies that <M>\pi_{n+1}(S^n)\cong \pi_{n+2}(K,S^n) \cong H_{n+2}(K,S^n,\mathbb Z) \cong H_{n+2}(K,\mathbb Z)</M>. From the <B>GAP</B> computations in <Ref Sect="eilen"/>   and the Freudenthal Suspension Theorem we find:
@@ -214,7 +214,7 @@ implies that <M>\pi_{n+1}(S^n)\cong \pi_{n+2}(K,S^n) \cong H_{n+2}(K,S^n,\mathbb
 It will require further techniques (such as the Postnikov tower argument in  Section <Ref Sect="postnikov2"/> below) to establish that <M>\pi_5(S^3) \cong \mathbb Z_2</M>.  
 Once we have this isomorphism for <M>\pi_5(S^3)</M>, the generalized Hopf fibration 
 <M>S^3 \hookrightarrow S^7 \twoheadrightarrow S^4</M> comes into play. This 
-fibration is contructed as for the classical fibration, but using pairs 
+fibration is constructed as for the classical fibration, but using pairs 
 <M>(z_1,z_2)</M> of quaternions rather than pairs of complex numbers. The Hurewicz Theorem gives <M>\pi_3(S^7)=0</M>;  the fibre <M>S^3</M> is thus homotopic to a point in <M>S^7</M> and the inclusion of the fibre induces the zero homomorphism <M>\pi_k(S^3) \stackrel{0}{\longrightarrow} \pi_k(S^7) ~~(k\ge 1)</M>. The exact homotopy sequence of the generalized Hopf fibration then gives <M>\pi_k(S^4)\cong \pi_k(S^7)\oplus \pi_{k-1}(S^3)</M>. On taking <M>k=6</M> we obtain <M>\pi_6(S^4)\cong \pi_5(S^3) \cong \mathbb Z_2</M>.
 
 Freudenthal suspension then gives <Display>\pi_{n+2}(S^n)\cong \mathbb Z_2,~~~(n\ge 2).</Display>
@@ -225,7 +225,7 @@ Freudenthal suspension then gives <Display>\pi_{n+2}(S^n)\cong \mathbb Z_2,~~~(n
 
 <P/>For any group <M>G</M> we  consider the homotopy groups 
 <M>\pi_n(\Sigma K(G,1))</M> of the suspension <M>\Sigma K(G,1)</M> of the 
-Eilenberg-MacLance space <M>K(G,1)</M>. On taking <M>G=\mathbb Z</M>, and 
+Eilenberg-MacLane space <M>K(G,1)</M>. On taking <M>G=\mathbb Z</M>, and 
 observing that <M>S^2 = \Sigma K(\mathbb Z,1)</M>, we specialize to the homotopy groups of the <M>2</M>-sphere <M>S^2</M>. 
 
 <P/>By construction, <Display>\pi_1(\Sigma K(G,1))=0\ .</Display> The Hurewicz Theorem gives
@@ -560,7 +560,7 @@ Consider the suspension <M>X=\Sigma K(G,1)</M> of a classifying space of a group
 <M>K(\pi_3 X, 3) \hookrightarrow X_3 \twoheadrightarrow K(G_{ab},2)</M>. The corresponding integral cohomology Serre spectral sequence has <M>E_2</M> page with terms
 <List>
 <Item>
-<M>E_2^{p,q}=H^p(\,K(G_{ab},2), H^q(K(\pi_3 X,3)),\mathbb Z)\, )</M>.
+<M>E_2^{p,q}=H^p(\,K(G_{ab},2), H^q(K(\pi_3 X,3),\mathbb Z)\, )</M>.
 </Item>
 </List>
 
@@ -579,7 +579,7 @@ The first terms of the <M>E_2</M> page can be calculated
 using the commands of Sections <Ref Sect="eilennot"/> and <Ref Sect="eilen"/>.  
 
 <Table Align="l|llllllll">
-<Caption><M>E^2</M> cohomology page for <M>K(\pi_3 X,3) \hookrightarrow X_3 \twoheadrightarrow X_2</M></Caption>
+<Caption><M>E_2</M> cohomology page for <M>K(\pi_3 X,3) \hookrightarrow X_3 \twoheadrightarrow X_2</M></Caption>
 
 <Row>
 <Item> <M>7</M> </Item>
@@ -697,7 +697,7 @@ and <M>H^6(X_3,\mathbb Z)=\mathbb Z_2</M>.
 <P/>The <M>E_2</M> page for the fibration <M>K(\pi_4 X,4) \hookrightarrow X_4 \twoheadrightarrow X_3</M> contains the following terms.
 
 <Table Align="l|lllllll">
-<Caption><M>E^2</M> cohomology page for <M>K(\pi_4 X,4) \hookrightarrow X_4 \twoheadrightarrow X_3</M></Caption>
+<Caption><M>E_2</M> cohomology page for <M>K(\pi_4 X,4) \hookrightarrow X_4 \twoheadrightarrow X_3</M></Caption>
 
 
 
@@ -776,8 +776,8 @@ and <M>H^6(X_3,\mathbb Z)=\mathbb Z_2</M>.
 </Table>
 
 We know that <M>H^5(X_4,\mathbb Z)</M> is a subgroup of
-<M>H^4(G,\mathbb Z)=\mathbb Z_6</M>, and hence that there is a homomorphisms
-<M>\pi_4X \rightarrow \mathbb Z_2</M> whose kernel is a subgroup of <M>\mathbb Z_6</M>. If follows that <M>|\pi_4 X|\le 12</M>.
+<M>H^4(G,\mathbb Z)=\mathbb Z_6</M>, and hence that there is a homomorphism
+<M>\pi_4X \rightarrow \mathbb Z_2</M> whose kernel is a subgroup of <M>\mathbb Z_6</M>. It follows that <M>|\pi_4 X|\le 12</M>.
 
 
 </Section>
@@ -789,7 +789,7 @@ We know that <M>H^5(X_4,\mathbb Z)</M> is a subgroup of
 A <E>2-type</E> is a CW-complex <M>X</M> whose homotopy groups are trivial in dimensions <M>n=0 </M> 
 and <M>n>2</M>. As explained in <Ref Sect="secCat1"/> the homotopy type of such a space can be captured algebraically by a cat<M>^1</M>-group <M>G</M>. 
  
-Let <M>X</M>, <M>Y</M> be <M>2</M>-tytpes represented by cat<M>^1</M>-groups <M>G</M>, <M>H</M>. If <M>X</M> and <M>Y</M> are homotopy equivalent then there exists a sequence of morphisms of cat<M>^1</M>-groups
+Let <M>X</M>, <M>Y</M> be <M>2</M>-types represented by cat<M>^1</M>-groups <M>G</M>, <M>H</M>. If <M>X</M> and <M>Y</M> are homotopy equivalent then there exists a sequence of morphisms of cat<M>^1</M>-groups
 <Display>G \rightarrow K_1 \rightarrow K_2 \leftarrow K_3 \rightarrow \cdots \rightarrow K_n  \leftarrow H</Display>
 in which each morphism induces isomorphisms of homotopy groups. When such a sequence exists we say that <M>G</M> is <E>quasi-isomorphic</E> to <M>H</M>. We have the following result.
 
@@ -828,7 +828,7 @@ The following commands show that the above list <M>L</M> contains <B>at most</B>
 Let us define the <E>order</E> of a cat<M>^1</M>-group to be the order of 
 its underlying group. The function <Code>IdQuasiCatOneGroup(C)</Code>  inputs a 
 cat<M>^1</M>-group <M>C</M> of "low order" and returns an integer pair 
-<M>[n,k]</M> that uniquely idenifies the quasi-isomorphism type of <M>C</M>. The integer <M>n</M> is the order of a smallest cat<M>^1</M>-group quasi-isomorphic to <M>C</M>. The integer <M>k</M> identifies a particular cat<M>^1</M>-group of order <M>n</M>.
+<M>[n,k]</M> that uniquely identifies the quasi-isomorphism type of <M>C</M>. The integer <M>n</M> is the order of a smallest cat<M>^1</M>-group quasi-isomorphic to <M>C</M>. The integer <M>k</M> identifies a particular cat<M>^1</M>-group of order <M>n</M>.
 
 <P/>The following commands use this function to show that there are  precisely <M>49</M> distinct quasi-isomorphism types of cat<M>^1</M>-groups of order <M>16</M>. 
 
@@ -853,7 +853,7 @@ for the dihedral group <M>G</M> of order <M>10</M>.
 <Section>
 <Heading>Identifying crossed modules of low order</Heading>
 
-<P/>The following commands  construct the crossed module <M>\partial \colon G\otimes G \rightarrow G</M> involving the nonabelian tensor square of the dihedral group $G$ of order <M>10</M>, identify it as being number <M>71</M> in the list of crossed modules of order <M>100</M>, create a quasi-isomorphic crossed module of order <M>4</M>, and finally construct the corresponding cat<M>^1</M>-group of order <M>100</M>.
+<P/>The following commands  construct the crossed module <M>\partial \colon G\otimes G \rightarrow G</M> involving the nonabelian tensor square of the dihedral group <M>G</M> of order <M>10</M>, identify it as being number <M>71</M> in the list of crossed modules of order <M>100</M>, create a quasi-isomorphic crossed module of order <M>4</M>, and finally construct the corresponding cat<M>^1</M>-group of order <M>100</M>.
 
 <Example>
 <#Include SYSTEM "tutex/9.16.txt">
