@@ -19,7 +19,7 @@ emphasis on integral coefficients. The focus has since broadened to include
 Steenrod algebras of finite groups, Bredon homology, cohomology of simplicial 
 groups, and general computations in algebraic topology relating to finite 
 CW-complexes, covering spaces, knots, knotted surfaces, and topics such as
- persitent homology arising in topological data analysis. A full description 
+ persistent homology arising in topological data analysis. A full description 
 of the library can be found at https://gap-packages.github.io/hap/ .
 
 HAP is written almost entirely in the GAP language. A few of HAP's (optional)
@@ -28,7 +28,7 @@ www.math.tu-berlin.de/polymake/) which should be installed so that it starts
 using the command "polymake" at the Linux prompt. A few (optional) 
 functions rely on Singular software (available from 
 https://www.singular.uni-kl.de/) which should be installed so that it starts 
-using the command "singular" at the Linux prompt. A few (oprional) functions
+using the command "singular" at the Linux prompt. A few (optional) functions
 rely on Graphviz software (available from http://www.graphviz.org/).
 
 Please send your bug reports to graham.ellis(at)nuigalway.ie .
@@ -96,7 +96,7 @@ $date.</p>
 
 
 <p>
-The initial focus of the library was on computations related to the cohomology of finite and infinite groups, with particular emphasis on integral coefficients. The focus has since broadened to include Steenrod algebras of finite groups, Bredon homology, cohomology of simplicial groups, and general computations in algebraic topology relating to finite CW-complexes, covering spaces, knots, knotted surfaces, and topics such as persitent homology arising in topological data analysis. 
+The initial focus of the library was on computations related to the cohomology of finite and infinite groups, with particular emphasis on integral coefficients. The focus has since broadened to include Steenrod algebras of finite groups, Bredon homology, cohomology of simplicial groups, and general computations in algebraic topology relating to finite CW-complexes, covering spaces, knots, knotted surfaces, and topics such as persistent homology arising in topological data analysis. 
 
 
  This tutorial <a href="../SideLinks/About/aboutContents.html" target="_top">table of contents</a> gives an indication of  topics covered. This <a href="https://global.oup.com/academic/product/an-invitation-to-computational-homotopy-9780198832980" target="_top">book</a> provides a detailed overview.</p>
