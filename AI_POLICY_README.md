@@ -42,7 +42,7 @@ reduced memory consumption. The code has to produce mathematically equivalent, b
 
 • **Revised**: Minor modification to accommodate changes in other files. (For instance, if an old test file or old method installation has been adjusted to agree with changes elsewhere.)
 
-## Details of AI assisted file changes to version 1.80
+## Details of AI enhanced file changes to version 1.80
 
 
 | File                                               | Classification       | Comment |
