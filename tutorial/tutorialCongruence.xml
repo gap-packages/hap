@@ -42,7 +42,7 @@ in <M>SL_2(\mathbb Z/N\mathbb Z)</M>.
 </List>
 The collection of all weight <M>k</M> modular forms for <M>\Gamma</M> form a vector space <M>M_k(\Gamma)</M> over <M>\mathbb C</M>.
 
-<P/>A modular form <M>f</M> is said to be a <E>cusp form</E> if <M>f(\infty)=0</M>. The collection of all weight <M>k</M> cusp forms for <M>\Gamma</M> form a vector subspace <M>S_k(\Gamma)</M>. There is a decomposition 
+<P/>A modular form <M>f</M> is said to be a <E>cusp form</E> if it vanishes at every cusp. The collection of all weight <M>k</M> cusp forms for <M>\Gamma</M> form a vector subspace <M>S_k(\Gamma)</M>. There is a decomposition 
 <Display>M_k(\Gamma) \cong S_k(\Gamma) \oplus E_k(\Gamma)</Display>
 <P/> involving a summand <M>E_k(\Gamma)</M>  known as the <E>Eisenstein
 space</E>. See <Cite Key="stein"/> for further introductory details on modular forms. 
@@ -237,7 +237,7 @@ This transversal is referred to as the
 	<Section><Heading>Genus</Heading>
 			A congruence subgroup <M>\Gamma\le SL_2(\mathbb Z)</M>
 				acts on the upper half plane <M>\frak h</M>  (see <Ref Sect="upperhalfplane"/>). The quotient <M>{\frak h}/\Gamma</M> 
-					is a non-compact surface. Compactifying, using  the Borel-Serre compactification, yields a closed surface with boundary. Filling the boundary curves with disks then yields a closed surface without boundary. The genus of this surface is by definition the <E>genus</E> of <M>\Gamma</M>. 
+					is a non-compact surface. Compactifying, using  the Borel-Serre compactification, yields a compact surface with boundary. Filling the boundary curves with disks then yields a closed surface without boundary. The genus of this surface is by definition the <E>genus</E> of <M>\Gamma</M>. 
 
 					<P/> The following computes the genus of <M>\Gamma(5)</M> to be 0 and also the genus of <M>\Gamma_0(13)</M> to be 0.
 						<Example>
@@ -266,8 +266,9 @@ using perturbation techniques (as described in <Cite Key="buiellis"/>) to combin
 <#Include SYSTEM "tutex/11.4.txt">
 </Example>
 
-<P/>This  computation establishes that the space <M>M_2(\Gamma_0(39))</M>
-of weight <M>2</M> modular forms is of dimension <M>9</M>.
+<P/>This  computation establishes that the left-hand side <M>S_2(\Gamma_0(39)) \oplus \overline{S_2(\Gamma_0(39))} \oplus E_2(\Gamma_0(39))</M> of the Eichler-Shimura isomorphism
+is of dimension <M>9</M>. We shall see below that the space <M>M_2(\Gamma_0(39))</M>
+of weight <M>2</M> modular forms is of dimension <M>6</M>.
 
 
 <P/>The following commands show that 
@@ -289,12 +290,12 @@ with <M>{\rm rank}_{\mathbb Z\Gamma_0(39)} T_1 = 11</M>. It is  more efficient t
 <#Include SYSTEM "tutex/11.4a.txt">
 </Example>
 
-<P/>This computation establishes that the space <M>M_{10}(\Gamma_0(39))</M>
-of weight <M>10</M> modular forms is of dimension <M>84</M>, 
+<P/>This computation establishes that <M>S_{10}(\Gamma_0(39)) \oplus \overline{S_{10}(\Gamma_0(39))} \oplus E_{10}(\Gamma_0(39))</M> is of dimension <M>84</M>. Since <M>\Gamma_0(39)</M> has
+<M>4</M> cusps the Eisenstein space <M>E_{10}(\Gamma_0(39))</M> is of dimension <M>4</M>. Hence the space <M>M_{10}(\Gamma_0(39))</M>
+of weight <M>10</M> modular forms is of dimension <M>44</M>, 
 and <M>M_{11}(\Gamma_0(39))</M> is of dimension <M>0</M>. 
-(There are never any modular forms of odd weight, and so 
-<M>M_k(\Gamma)=0</M> for all odd <M>k</M> and any congruence subgroup 
-<M>\Gamma</M>.)
+(There are never any non-zero modular forms of odd weight for a congruence subgroup <M>\Gamma</M> containing <M>-I</M>, and so 
+<M>M_k(\Gamma)=0</M> for all odd <M>k</M> in this case.)
 
 <Subsection><Heading>Cohomology with rational coefficients (via resolutions)</Heading>
 To calculate cohomology <M>H^n(\Gamma,A)</M> with coefficients in a <M>\mathbb Q\Gamma</M>-module <M>A</M>  it suffices to construct a resolution of <M>\mathbb Z</M> by non-free <M>\mathbb Z\Gamma</M>-modules where <M>\Gamma</M> acts  with finite stabilizer groups on each module in the resolution. Computing over <M>\mathbb Q</M> is computationally less expensive than computing over <M>\mathbb Z</M>. The following commands  first compute <M>H^1(\Gamma_0(39),\mathbb Q) = 
@@ -405,7 +406,7 @@ The following commands calculate
 <#Include SYSTEM "tutex/11.6.txt">
 </Example>
 From the Eichler-Shimura isomorphism and the already calculated dimension
-of <M>M_2(\Gamma_0(39))\cong \mathbb C^9</M>, we deduce from this cuspidal cohomology that the space 
+of <M>H^1(\Gamma_0(39),\mathbb C)\cong \mathbb C^9</M>, we deduce from this cuspidal cohomology that the space 
 <M>S_2(\Gamma_0(39))</M> of cuspidal weight <M>2</M> forms is of dimension <M>3</M>,
 
 and the Eisenstein space <M>E_2(\Gamma_0(39))\cong \mathbb C^3</M> is of  dimension <M>3</M>.
@@ -435,8 +436,7 @@ where <M>g=\left(\begin{array}{cc}1&amp;0\\0&amp;p\end{array}\right)</M>.
 <Cite Key="stein" Where="Appendix by P. Gunnells"/>.
 
 <P/>The following commands compute <M>T_2</M> and <M>T_5</M>
-
-and
+for
  <M>\Gamma=\Gamma_0(39)</M>. The commands also compute the eigenvalues of these two Hecke operators. The final command confirms that <M>T_2</M> and <M>T_5</M> commute. (It is a fact that <M>T_pT_q=T_qT_p</M> for all  <M>p,q</M>.)   
 
 <Example>
@@ -476,7 +476,7 @@ Hecke operators restrict to  operators <M>T_s\colon S_2(\Gamma) \rightarrow S_2(
 <P/>Let us now restrict attention to  <M>\Gamma=\Gamma_0(N)</M>. Consider the function <M>q=q(z)=e^{2\pi i z}</M> which is holomorphic on <M>\mathbb C</M>.
 For any modular form <M>f(z) \in M_k(\Gamma_0(N))</M> there are numbers <M>a_s</M> such that
 <Display>f(z) = \sum_{s=0}^\infty a_sq^s </Display>
-for all <M>z\in {\frak h}</M>. The form <M>f</M> is a cusp form if <M>a_0=0</M>.
+for all <M>z\in {\frak h}</M>. If <M>f</M> is a cusp form then <M>a_0=0</M>.
 
 <P/>  A non-zero
 	cusp form <M>f\in S_2(\Gamma_0(N))</M> is a cusp <E>eigenform</E> if it is simultaneously an eigenvector for the Hecke operators <M>T_s</M> for all <M>s =1,2,3,\cdots</M> coprime to the level <M>N</M>. A cusp eigenform is said to be <E>normalized</E> if its coefficient <M>a_1=1</M>. It turns out that if <M>f</M> is  normalized  then the coefficient <M>a_s</M> is an eigenvalue for <M>T_s</M> (see for instance <Cite Key="stein"/> for details).
@@ -716,7 +716,7 @@ The (co)homology of Bianchi groups has been studied in papers such as
 		 we have a natural isomorphism <M>H_n(PSL_2({\mathcal O}_{-d}),\mathbb Z_{\ell}) \cong H_n(SL_2({\mathcal O}_{-d}),\mathbb Z_{\ell})</M>. It follows that we have an isomorphism of <M>\ell</M>-primary 
 		parts <M>H_n(PSL_2({\mathcal O}_{-d}),\mathbb Z)_{(\ell)} \cong H_n(SL_2({\mathcal O}_{-d}),\mathbb Z)_{(\ell)}</M>.
 			Since <M>  H_n(SL_2({\mathcal O}_{-d}),\mathbb Z)_{(\ell)}</M> is periodic in degrees <M>  \ge 3</M> we can recover
-				the <M>3</M>-primary part of <M>H_n(PSL_2({\mathcal O}_{-13}),\mathbb Z)</M> in all degrees <M>q\ge1</M>
+				the <M>3</M>-primary part of <M>H_n(PSL_2({\mathcal O}_{-13}),\mathbb Z)</M> in all degrees <M>n\ge 3</M>
 					from the following computation by ignoring all  <M>2</M>-power factors in the output. 
 
 						 <Example>
@@ -866,7 +866,7 @@ The final command displays a tree in a Cayley graph for <M>SL_2({\cal O}\mathbb 
 <Example>
 <#Include SYSTEM "tutex/11.17.txt">
 </Example>
-<Alt Only="HTML">&lt;img src="images/treesqrt5.gif" align="center" width="350" alt="Information for the cubic tree"/>
+<Alt Only="HTML">&lt;img src="images/treesqrt5.gif" align="center" width="350" alt="Tree in a Cayley graph"/>
 </Alt>
 
 <P/>The next commands first construct the congruence subgroup 
@@ -1124,7 +1124,7 @@ The following approximates <M>\lambda/18\pi = 0.0161957</M> and
 					<P/>The barycentre of the fundamental cone <M>C_0</M> corresponding to <M>P_0</M> is defined to be <M>B_0 = \frac{1}{6}(R_1 +\cdots +R_6)</M>. The barycentre of any other cone corresponding to <M>Q=g^tP_0g</M> with <M>g\in SL_3(\mathbb Z)</M> is defined to be <M>B=g^tB_0g</M>.
 						Our six generating matrices 
 					<M>g_1,\cdots,g_6</M> are chosen so that <M>g_i^tB_0g_i</M> lies in a cone neighbouring 
-					<M>C_0</M>. <P/>One can check that  <M>g_1^tR_6g_1 = R_1-R_2+R_3+R_4+R_5-R_6</M> and that the action of <M>g_1</M> permutes <M>R_1,\ldots,R_5</M>.  Hence <M>ht(g_1^tQg_1) =ht(Q) + C_6(Q) </M>. Similarly for the other generators <M>g_i</M>. Re-indexing the <M>R_i</M> appropriately, we obtain 
+					<M>C_0</M>. <P/>One can check that  <M>g_1^tR_1g_1 = R_1-R_2+R_3+R_4+R_5-R_6</M> and that the action of <M>g_1</M> maps <M>R_2,\ldots,R_6</M> to <M>R_1,\ldots,R_5</M>.  Hence <M>ht(g_1^tQg_1) =ht(Q) + c_1(Q) </M>. Similarly for the other generators <M>g_i</M> we obtain 
 					<P/><M> ht(g_i^tQg_i) =ht(Q) + c_i(Q) </M>. 
 					<P/>In particular,
                                         <P/><M> c_i(Q) &lt; 0 \Rightarrow ht(g_i^tQg_i) &lt; ht(Q)</M>.
@@ -1161,9 +1161,9 @@ The following approximates <M>\lambda/18\pi = 0.0161957</M> and
 		Suppose that  <M>K_\ast</M> is a non-free resolution (with finite stabilizers) of the Steinberg module <M>St_n({\mathcal F})</M> with <M>{\mathcal F}</M> the field of fractions of some ring of integers <M>{\mathcal O}</M>. For instance, for  <M>\mathcal O=\mathbb Z</M>, <M>\mathcal F=\mathbb Q</M> and <M>n=3,4</M> an
 			implementation of such a <M>K_\ast</M> 
 			is illustrated in Section <Ref Sect="sectRationalCohomology"/>.
-				A matrix <M>A\in St_n({\mathcal F})</M> gives rise to an easily described additive homomorphism <M>H_0(K_\ast)\cong St_n({\mathcal F})  \stackrel{\frak{h}}{\longrightarrow} St_n({\mathcal F})\cong H_0(K_\ast)</M>.
+				A matrix <M>A\in GL_n({\mathcal F})</M> gives rise to an easily described additive homomorphism <M>H_0(K_\ast)\cong St_n({\mathcal F})  \stackrel{\frak{h}}{\longrightarrow} St_n({\mathcal F})\cong H_0(K_\ast)</M>.
 					An algorithm of Ash for expressing rational modular symbols as linear combinations of integral symbols can be used to lift <M>{\frak h}</M> to an additive homomorphism <M>{\frak h}_0\colon K_0\rightarrow K_0</M>.
-						In this setting we would like to extend <M>{\frak h}_0</M> to an additive  chain map <M>{\frak h}_\ast \colon K_\ast \rightarrow K'_\ast</M> in order to calculate Hecke operators on the cohomology
+						In this setting we would like to extend <M>{\frak h}_0</M> to an additive  chain map <M>{\frak h}_\ast \colon K_\ast \rightarrow K_\ast</M> in order to calculate Hecke operators on the cohomology
 						<M>H^{\nu -k}(\Gamma,\mathbb Q)
 							=H_k(K_\ast/\Gamma)\otimes \mathbb Q</M> of a congruence subgroup <M>\Gamma \le SL_n({\mathcal O})</M>
 							where <M>\nu</M> denotes the virtual cohomological dimension of <M>SL_n({\mathcal O})</M>.
@@ -1224,7 +1224,7 @@ can be used to find a pair of quasi-isomorphism chain maps
 
 		</Subsection>
 
-<Subsection Label="examplehomotopies"><Heading>Some implementable contracting homotopies</Heading>
+<Subsection Label="implementablehomotopies"><Heading>Some implementable contracting homotopies</Heading>
 
 		Suppose that our resolution <M>K_\ast</M> is the cellular chain complex of some regular CW-complex that we  denote by <M>K</M>. The additive map <M>h_0\colon K_0 \rightarrow K_1</M> can be viewed as a maximal tree in the <M>1</M>-skeleton of <M>K</M>. It could be represented as a function <Code>K!.homotopy(0,[k,i])</Code> that returns the sum of those edges in the tree connecting the vertex <M>g_i.e^0_k</M> to the base-point of the tree.
 
