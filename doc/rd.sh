@@ -24,7 +24,7 @@ of the library can be found at https://gap-packages.github.io/hap/ .
 
 HAP is written almost entirely in the GAP language. A few of HAP's (optional)
 functions rely on Polymake software (available from
-www.math.tu-berlin.de/polymake/) which should be installed so that it starts
+https://polymake.org/) which should be installed so that it starts
 using the command "polymake" at the Linux prompt. A few (optional) 
 functions rely on Singular software (available from 
 https://www.singular.uni-kl.de/) which should be installed so that it starts 
@@ -176,7 +176,7 @@ home page</a> (a version of which is included in directory
 <ul>
   <li>A few of HAP's (optional) functions rely on Polymake
 software
-(available from www.math.tu-berlin.de/polymake/) which should be
+(available from https://polymake.org/) which should be
 installed so that it
 starts using the command "polymake" at the Linux prompt. A few
 (optional) functions rely on Graphviz software (available from
