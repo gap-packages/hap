@@ -42,7 +42,7 @@
 ##  <Ref Func="ModPCohomologyRing" BookName="HAP"/>.
 ##  The generators of the <K>GradedAlgebraPresentation</K> (as returned by
 ##  <Ref Func="IndeterminatesOfGradedAlgebraPresentation"/> are in
-##  one-to-one correspondance with the generators of <A>A</A> as returned by
+##  one-to-one correspondence with the generators of <A>A</A> as returned by
 ##  <Ref Func="ModPRingGenerators" BookName="HAP"/> (ignoring the first 
 ##  generator, which is in degree zero).
 ##  </Description>
@@ -95,7 +95,7 @@ fi;
     # What's the largest degree?
     degrees := List([1..dim], i->ElmDegree(A, basis[i]));
     maxdegree := Maximum(degrees);
-    # We want to index the basis elements of each degree seperately, i.e.
+    # We want to index the basis elements of each degree separately, i.e.
     # the first element of degree n, the second element of degree n and so on
     # Make a list mapping total basis number to number in that degree
     # How many elements of each degree are there in degree n-1? (These are the 
@@ -152,7 +152,7 @@ fi;
           # We only want multiples which give us the current degree
           if x[1] + y[1] = d then  
 
-            # Multiply the indeterminants
+            # Multiply the indeterminates
             xy := x[2]*y[2];
             # Have we already considered this one?
             if not xy in done_xy then
@@ -253,7 +253,7 @@ end
 ##  <P/>
 ##  If the only argument is a <M>p</M>-group <A>G</A> then this function 
 ##  computes and returns the provably-correct cohomology ring presentation. This 
-##  version first computes the Lyndon-Hoschild-Serre Spectral Sequence until 
+##  version first computes the Lyndon-Hochschild-Serre Spectral Sequence until 
 ##  convergence to find the additive structure of the cohomology ring, and then 
 ##  computes the cohomology ring up to and including the maximum necessary 
 ##  generator or relation, using the <C>(G, n)</C> method described below.
@@ -380,16 +380,16 @@ InstallMethod(Mod2CohomologyRingPresentation,
 ##    <K>GradedAlgebraPresentation</K> or list
 ##  </Returns>
 ##  <Description>
-##  Computes the Lyndon-Hoschild-Serre spectral sequence for the group 
+##  Computes the Lyndon-Hochschild-Serre spectral sequence for the group 
 ##  extension <M>N \to G \to G/N</M>. 
-##  If a normal suggroup <A>N</A> is not provided, then the largest central 
+##  If a normal subgroup <A>N</A> is not provided, then the largest central 
 ##  subgroup of <M>G</M> is used, or (if the order of the centre is larger
 ##  than <M>\sqrt{|G|}</M>) then the
 ##  central subgroup that leads to the smallest initial sheet size is chosen.
 ##  <P/>
 ##  The function <Ref Oper="LHSSpectralSequence"/> returns the first <A>n</A> 
 ##  sheets of the spectral sequence, or all of the sequence up to convergence,
-##  if that occurs before the <M>(n+1)</M>th sheet. The Lyndon-Hoschild-Serre
+##  if that occurs before the <M>(n+1)</M>th sheet. The Lyndon-Hochschild-Serre
 ##  spectral sequence starts at the <M>E_2</M> sheet, so the first element in
 ##  returned list will always be empty. If <A>n</A> is set to 
 ##  <K>infinity</K> then the length of the returned list equals the number of 
@@ -451,7 +451,7 @@ InstallOtherMethod(LHSSpectralSequence,
 #    if Order(N)*Order(N) > Order(G) then 
     # TODO: Small subgroups of the centre don't seem to work. Work out why
     # For the moment, only do this if N = G (in which case we shouldn't be
-    # using the LHS for the cohomology anyway, since the answer is seperable
+    # using the LHS for the cohomology anyway, since the answer is separable
 #Graham    if N = G then
 #Graham      N := BestCentralSubgroupForResolutionFiniteExtension(G);
 #Graham    fi;
@@ -499,7 +499,7 @@ InstallOtherMethod(LHSSpectralSequence,
 #    if Order(N)*Order(N) > Order(G) then 
     # TODO: Small subgroups of the centre don't seem to work. Work out why
     # For the moment, only do this if N = G (in which case we shouldn't be
-    # using the LHS for the cohomology anyway, since the answer is seperable
+    # using the LHS for the cohomology anyway, since the answer is separable
 #Graham    if N = G then
 #Graham      N := BestCentralSubgroupForResolutionFiniteExtension(G);
 #Graham    fi;
@@ -546,7 +546,7 @@ InstallOtherMethod(LHSSpectralSequenceLastSheet,
 #    if Order(N)*Order(N) > Order(G) then 
     # TODO: Small subgroups of the centre don't seem to work. Work out why
     # For the moment, only do this if N = G (in which case we shouldn't be
-    # using the LHS for the cohomology anyway, since the answer is seperable
+    # using the LHS for the cohomology anyway, since the answer is separable
 #Graham    if N = G then
 #Graham      N := BestCentralSubgroupForResolutionFiniteExtension(G);
 #Graham    fi;
@@ -747,7 +747,7 @@ HAPPRIME_LastLHSBicomplexSize := 0;
 ##  <Description>
 ##  This function is called by both <Ref Func="LHSSpectralSequence"/> and
 ##  <Ref Func="LHSSpectralSequenceLastSheet"/> and does the actual work 
-##  of computing the Lyndon-Hoschild-Serre spectral sequence for the group 
+##  of computing the Lyndon-Hochschild-Serre spectral sequence for the group 
 ##  extension <M>N \to G \to G/N</M>. See the documentation for those functions 
 ##  for the main details, including options that are passed through to this
 ##  function.
@@ -1510,7 +1510,7 @@ InstallGlobalFunction(HAPPRIME_CohomologyRingWithoutResolution,
 ##  If <A>ringA</A> is not provided, it is recovered using the attribute
 ##  <Ref Attr="PresentationOfGradedStructureConstantAlgebra"/>. The 
 ##  <A>ringA</A> argument is provided to allow cases where the ring and 
-##  polynomial use different (but isomorphic) indeterminants from those
+##  polynomial use different (but isomorphic) indeterminates from those
 ##  provided by <Ref Attr="PresentationOfGradedStructureConstantAlgebra"/> 
 ##  (as is the case in <Ref Func="HAPPRIME_LHSSpectralSequence"/>).
 ##  </Description>

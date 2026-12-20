@@ -83,7 +83,7 @@ InstallMethod(HAPDerivation,
   [IsPolynomialRing, IsHomogeneousList, IsHomogeneousList and IsRationalFunctionCollection],
   function(ring, relations, images)
     local i;
-    # Check that there is one image for each ring indeterminant
+    # Check that there is one image for each ring indeterminate
     if Length(IndeterminatesOfPolynomialRing(ring)) <> Length(images) then
       Error("the number of images in <images> is not the same as the number of indeterminates in <ring>.");
     fi;
@@ -117,7 +117,7 @@ InstallMethod(HAPDerivationNC,
     # The ith entry in image corresponds to the ith entry in 
     # IndeterminatesOfPolynomialRing(ring), and not necessarily to
     # the indeterminate _number_. We want to store them according to
-    # indeterminant number to make later operations more efficient.
+    # indeterminate number to make later operations more efficient.
     images2 := [];
     indets := IndeterminatesOfPolynomialRing(ring);
     for i in [1..Length(images)] do
@@ -951,7 +951,7 @@ InstallGlobalFunction(HAPPRIME_SModule,
           Spow := QuoInt(exp, exps[inum]);
 
           if Spow > 0 then
-            # Copy across the number of powers of p of this indeterminant in 
+            # Copy across the number of powers of p of this indeterminate in 
             # this exponent
             coeff := coeff * Sindets[inum]^Spow;
           fi;
