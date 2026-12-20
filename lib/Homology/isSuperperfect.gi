@@ -15,8 +15,7 @@ if Length(AbelianInvariants(G))>0 then return false; fi;
 if not IsFinite(G) then X:=GroupHomology(G,2);
 	if Length(X)>0 then return false; else return true; fi;
 fi;
-primes:=(Factors(Order(G)/Product(SSortedList(Factors(Order(G))))));
-primes:=SSortedList(Reversed(primes));
+primes:=PrimeDivisors(Order(G)/Product(PrimeDivisors(Order(G))));
 
 for  prm in primes do
 P:=SylowSubgroup(G,prm);
