@@ -115,3 +115,4 @@ reduced memory consumption. The code has to produce mathematically equivalent, b
 | Makefile.in                                        | New                  | Human designed. Claude implemented. |
 | AI_POLICY_README.md                                | New                  | Human written with typos corrected and file list compiled by Claude. |
 | README.md                                          | Revised              | Human written with download instructions for Green and King's C code provided by Claude. |
+|tutorial/ and doc/ | Revised | Generative AI (not necessarily Claude) has been used on github to correct typos, spelling mistakes, outdated output printouts and the like in the manual pages and tutorial pages.|
