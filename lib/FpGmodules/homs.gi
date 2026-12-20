@@ -9,8 +9,9 @@ InstallGlobalFunction(FpGModuleDualBasis,
 		one, zero, gens, EltsG, VecToMat,
 		MatRep,b,i, BoundToPmat, B,V;
 
-R:=ResolutionFpGModule(M,2);
-Boundary:=List( [1..R!.dimension(2)], i-> R!.boundary(2,i));
+R:=ResolutionFpGModule(M,1);
+#The relations between the generators of M.
+Boundary:=List( [1..R!.dimension(1)], i-> R!.boundary(1,i));
 
 
 G:=M!.group;
@@ -43,7 +44,7 @@ end;
 SortedBoundary:=[];
 for b in Boundary do
 Append(SortedBoundary,[
-List([1..R!.dimension(1)], i->List(Filtered(b,x->x[1]=i),y->y[2]))
+List([1..R!.dimension(0)], i->List(Filtered(b,x->x[1]=i),y->y[2]))
 ]);
 od;
 
@@ -55,7 +56,7 @@ local PMat, GMat,w,g;
 
 PMat:=[];
 
-for w in [1..R!.dimension(1)] do
+for w in [1..R!.dimension(0)] do
 GMat:=NullMat(Order(G),Order(G),GF(M!.characteristic));
 
 for g in b[w] do
@@ -71,10 +72,9 @@ return PMat;
 end;
 ########################################################
 
-b:=SortedBoundary[1];
-B:=NullspaceMat(BoundToPmat(b));
+B:=IdentityMat(R!.dimension(0)*Order(G),GF(M!.characteristic));
 
-for b in SortedBoundary{[2..R!.dimension(2)]} do
+for b in SortedBoundary do
 
 B:=SumIntersectionMat(B,NullspaceMat(BoundToPmat(b)))[2];
 

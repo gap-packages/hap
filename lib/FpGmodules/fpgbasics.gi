@@ -485,19 +485,19 @@ local
 	R, Boundary, i,  vector, w,x, elts;
 
 elts:=Elements(N!.group);
-R:=ResolutionFpGModule(M,2);
+R:=ResolutionFpGModule(M,1);
 
 if not (elts=R!.elts and M!.characteristic = N!.characteristic) then 
 Print("The two modules are over different group rings.\n");
 return fail; fi;
 
-Boundary:=[];
-for i in [1..R!.dimension(2)] do
-Add(Boundary,R!.boundary(2,i));
+Boundary:=[];	#The relations between the generators of M.
+for i in [1..R!.dimension(1)] do
+Add(Boundary,R!.boundary(1,i));
 od;
 
 for w in Boundary do
-vector:=N!.matrix[1]*Zero(GF(N!.characteristic));
+vector:=F[1]*Zero(GF(N!.characteristic));
 
 for x in w do
 vector:=vector+SignInt(x[1])*N!.action(elts[x[2]],[F[AbsInt(x[1])]])[1];
