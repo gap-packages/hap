@@ -113,4 +113,5 @@ reduced memory consumption. The code has to produce mathematically equivalent, b
 | www/SideLinks/About/anick_resolution.html          | New                  | Written by Claude in response to a request for a short account of the Anick resolution suitable for the HAP manual. Improvement of the account involved many Human-Claude iterates. |
 | configure                                          | New                  | Human designed. Claude implemented. |
 | Makefile.in                                        | New                  | Human designed. Claude implemented. |
-| README.md                                          | New                  | Human written with typos corrected and file list compiled by Claude. |
+| AI_POLICY_README.md                                | New                  | Human written with typos corrected and file list compiled by Claude. |
+| README.md                                          | Revised              | Human written with download instructions for Green and King's C code provided by Claude. |
