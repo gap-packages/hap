@@ -71,6 +71,8 @@ cosetPosition:=function(g); return PositionCanonical(RT,g^-1); end;
 
     originalIndex := function(g)
         local pos;
+        # A finite group can have an immutable list of all its elements.
+        if not IsMutable(R!.elts) then return Position(R!.elts,g); fi;
         #pos := Position(R!.elts,g); #Changed this tp focus on speed
         #if pos=fail then            #rather than on memory
         Add(R!.elts,g); 
