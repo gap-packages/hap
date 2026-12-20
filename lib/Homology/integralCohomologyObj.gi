@@ -19,7 +19,7 @@ if C!.dimension(N)=0 then return []; fi; #ADDED FEB 2014
 if IsBound(C!.homologyExponent) and N>0        # H^0 is not finite
    and IsBoundGlobal("HAP_PrimePartsInstalled") then
 exp:=Factors(C!.homologyExponent);
-sexp:=Set(exp);
+sexp:=PrimeDivisors(C!.homologyExponent);
 H:=[];
 for p in sexp do
 Append(H,CohomologyPrimePart(C,N,p,Length(Filtered(exp,x->x=p)) ));
