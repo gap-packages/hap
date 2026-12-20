@@ -82,7 +82,7 @@ InstallMethod(GradedAlgebraPresentation,
   [IsPolynomialRing, IsHomogeneousList, IsHomogeneousList],
   function(ring, relations, degs)
     local i;
-    # Check that there is one degree for each ring indeterminant
+    # Check that there is one degree for each ring indeterminate
     if Length(IndeterminatesOfPolynomialRing(ring)) <> Length(degs) then
       Error("the number of degrees in <degs> is not the same as the number of indeterminates in <R>.");
     fi;

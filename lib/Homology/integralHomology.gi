@@ -312,7 +312,7 @@ end;
 if X="HomologyAsFpGroup" then return HomologyAsFpGroup; fi;
 
 if not EvaluateProperty(X,"characteristic")=0 then
-Print("ERROR: There is an inconsitency with characteristic of Z. \n");
+Print("ERROR: There is an inconsistency with characteristic of Z. \n");
 return fail; fi;
 
 if EvaluateProperty(X,"type")="chainComplex" then
