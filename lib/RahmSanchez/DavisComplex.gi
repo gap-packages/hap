@@ -394,7 +394,7 @@ return localchains;
 end;         
 
 #### GENERATING MATRICES (CANONICAL REPRESENTATION) ####
-## Each matrix correpond to one generator ##
+## Each matrix corresponds to one generator ##
 ## Generator s_i correspond to matrix A[i] ##
 ## Input: Coxeter matrix M ##
 canonicalGenerators := function(M)
@@ -431,7 +431,7 @@ generateStabs := function( chains, M )
     local L, i, j, groupStabOfChain, simplices, simplex, stabs, gens;
     
     # Returns group corresponding to stabilizer of simplex
-    # represented by chain, with generators strored in matrix gens
+    # represented by chain, with generators stored in matrix gens
     groupStabOfChain := function( chain, gens )
         local l, smallest, set;
         if Size(chain[1]) < 1 then return Group( One ( gens[1] ) );
@@ -502,7 +502,7 @@ end;
 #### GENERATE COEFF AND CONJ (both 'standard') ####
 # Generate list COEFF = alternating +-1's and
 # list CONJ = constant 1's, out of list BOUNDARY (replacing
-# elements by appropiate +-1)
+# elements by appropriate +-1)
 generateCoeff := function( boundary )
     local coeff;
     coeff := List( boundary, x -> List(x, y -> List (y, z -> (-1)^(Position(y,z)+1) )));

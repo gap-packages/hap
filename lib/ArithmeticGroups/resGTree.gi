@@ -8,7 +8,7 @@
 ##
 ##  Input: A non free ZG-resolution with resolutions for all stabilizers, 
 ##         a positive integer n 
-##  Output: The first n+1 terms of a free ZG-reoslution of Z. 
+##  Output: The first n+1 terms of a free ZG-resolution of Z. 
 ##             
 ##
 
@@ -242,7 +242,7 @@ local
     #1
     #F  ZeroDimensionHmap
     ##
-    ##  Horiziontal map d_1:A(p,q)->A(p-1,q), acts on the
+    ##  Horizontal map d_1:A(p,q)->A(p-1,q), acts on the
     ##  (r,s) th-generator of A(p,q)
     ##
     ##  Input:  An integer k 

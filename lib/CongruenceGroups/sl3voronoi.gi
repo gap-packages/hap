@@ -44,7 +44,7 @@ end);
 
 
 ############################################################################
-# Matrix in inerior of fundamental Voronoi domain
+# Matrix in interior of fundamental Voronoi domain
 
 InstallGlobalFunction(VoronoiBaseMatrix,
 function(G);

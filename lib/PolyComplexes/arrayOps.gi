@@ -608,7 +608,7 @@ bool:=false;
 fi;
 
 fi;
-##########Now is is probably not empty##
+##########Now is probably not empty##
 
 while bool do
 bool:=false;

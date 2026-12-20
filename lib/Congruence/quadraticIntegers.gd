@@ -1,5 +1,5 @@
 #This file contains declarations for:
-#  Quadratic number fields (cyclotomis)
+#  Quadratic number fields (cyclotomics)
 #  HAP quadratic numbers (not cyclotomics, rather pairs [x,y] representing 
 #                                                            x + y*Sqrt(-d)
 #  constructions for Swan's method for fundamental domains for Bianchi groups

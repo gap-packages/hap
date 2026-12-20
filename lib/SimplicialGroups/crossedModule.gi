@@ -294,7 +294,7 @@ end);
 InstallGlobalFunction(NumberSmallCrossedModules, function(n)
 
 	if n >CATONEGROUP_DATA_SIZE then
-		Print("This function only apply for order less than or equal to ",
+		Print("This function only applies for order less than or equal to ",
 				CATONEGROUP_DATA_SIZE,".\n");
 		return fail;
 	fi;
@@ -313,7 +313,7 @@ InstallGlobalFunction(SmallCrossedModule, function(n,k)
 local sum,m,i;
 
 	if n >CATONEGROUP_DATA_SIZE then
-		Print("This function only apply for order less than or equal to ",
+		Print("This function only applies for order less than or equal to ",
 				CATONEGROUP_DATA_SIZE,".\n");
 		return fail;
 	fi;
@@ -344,7 +344,7 @@ InstallGlobalFunction(IdCrossedModule, function(X)
 local T;
 
 	if Order(X) > CATONEGROUP_DATA_SIZE then
-		Print("This function only apply for crossed module of order less than or equal to",
+		Print("This function only applies for crossed module of order less than or equal to",
 				CATONEGROUP_DATA_SIZE,".\n");
 		return fail;
 	fi;

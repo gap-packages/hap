@@ -65,7 +65,7 @@ EhomH:=Projection(E,2);
 
 else  	#if G and H both lie in a group K, and if they commute and have
 	#have trivial intersection then we create their direct product as
-	#a subgroup of K. We treat pcp groups as a seperate case.
+	#a subgroup of K. We treat pcp groups as a separate case.
 
 
 #####PCP CASE #######################

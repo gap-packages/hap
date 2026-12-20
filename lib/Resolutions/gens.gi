@@ -1,7 +1,7 @@
 #####################################################
 #####################################################
 InstallMethod(Generators,
-"Group generators derived froma free resolution",
+"Group generators derived from a free resolution",
 [IsHapResolution],
 function(R)
 local P;
@@ -14,7 +14,7 @@ end);
 #####################################################
 #####################################################
 InstallOtherMethod(Generators,
-"Group generators, as 2x2 matrices, derived from a free resolution of a subgroup of GL(2,R) with R a ring of quatratic integers ",
+"Group generators, as 2x2 matrices, derived from a free resolution of a subgroup of GL(2,R) with R a ring of quadratic integers ",
 [IsHapResolution,IsBool],
 function(R,bool)
 local P, G, d, gens;

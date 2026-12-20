@@ -98,7 +98,7 @@ F2:=Filtered(F2,x->not x=false);
 F2:=DuplicateFreeList(F2);
 
 F:=Filtered(F2,fun);
-#F is a list of vertices (given as coordinates) in the fundamental recatangle.
+#F is a list of vertices (given as coordinates) in the fundamental rectangle.
 #F2 involves a larger rectangle.
 
 Triples:=List(F,f->Positions(Points,f));

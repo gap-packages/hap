@@ -84,7 +84,7 @@ InstallMethod(GradedAlgebraPresentation,
     local i;
     # Check that there is one degree for each ring indeterminant
     if Length(IndeterminatesOfPolynomialRing(ring)) <> Length(degs) then
-      Error("the number of degrees in <degs> is not the same as the number of indeterminants in <R>.");
+      Error("the number of degrees in <degs> is not the same as the number of indeterminates in <R>.");
     fi;
     # Check that each element in <relations> is in the ring
     for i in relations do
@@ -510,7 +510,7 @@ InstallMethod(AreIsomorphicGradedAlgebras,
         # If we just have small totals, we can probably do this exactly
         cols := totals;
       else
-        # Divide this space proportiantly between the thermometers 
+        # Divide this space proportionately between the thermometers 
         cols := List(totals, i->QuoInt(space * i, Sum(totals)));
         # if any are less than one, make it one and reduce the largest to 
         # make sure that we don't exceed the space
@@ -725,7 +725,7 @@ InstallMethod(AreIsomorphicGradedAlgebras,
 
     #############################################
     # Recursive function to find an isomorphism if one exists
-    # this enmumerates all isomorphisms in degree given by degrees[<di>] and 
+    # this enumerates all isomorphisms in degree given by degrees[<di>] and 
     # calls FindIsomorphism for each of these in turn. <partialmap> contains
     # the images under the proposed isomorphism of all the generators of degree
     # less than <degree>
@@ -830,8 +830,8 @@ InstallMethod(AreIsomorphicGradedAlgebras,
             # We have found a mapping that works. 
             # The rings are therefore isomorphic. Hurrah!
             if InfoLevel(InfoHAPprime) >= 1 then
-              # Convert the indeterminants in newmap[1] back into
-              # the original indeterminants
+              # Convert the indeterminates in newmap[1] back into
+              # the original indeterminates
               newmap[1] := HAPPRIME_SwitchPolynomialIndeterminates(
                 BaseRing(B2), BaseRing(B), newmap[1]);
               if switchAB = false then
@@ -878,7 +878,7 @@ InstallMethod(AreIsomorphicGradedAlgebras,
 
 
     
-    # First see if we can find a ismorphism by just mapping the generators
+    # First see if we can find an isomorphism by just mapping the generators
     noInducedBasis := true;
     Therm := Thermometer(totals1);
     if FindIsomorphism(1, [[],[]]) = true then
@@ -1428,7 +1428,7 @@ InstallGlobalFunction(HAPPRIME_SwitchGradedAlgebraRing,
     fi;
     if Length(IndeterminatesOfPolynomialRing(R)) <>
       Length(IndeterminatesOfGradedAlgebraPresentation(A)) then
-      Error("<A> and <R> must have the same number of indeterminates ring");
+      Error("<A> and <R> must have the same number of indeterminates");
     fi;
 
     return GradedAlgebraPresentationNC(

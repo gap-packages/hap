@@ -95,7 +95,7 @@ end;
 
 ExtendIsomorphism := function( f, L, GenL, M )
 # Given a partial map <f> from quandle <L> to quandle <M>, it attempts to extend
-# <f> into an isomorphism betweem <L> and <M>.
+# <f> into an isomorphism between <L> and <M>.
 # <GenL> is a small generating set of <L>.
     local x, possible_images, y, g, n;
     n := Length( L );

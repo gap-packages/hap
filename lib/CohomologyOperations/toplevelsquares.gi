@@ -2,7 +2,7 @@
 ##########################################################
 ##########################################################
 InstallMethod(HAP_MultiplicativeGenerators,
-" internal method for expresing a basis in terms of ring generators",
+" internal method for expressing a basis in terms of ring generators",
 [IsAlgebra],
 function(A)
 local gensA, BasA, BasAexp, grgensA, x, i, W, n, P, w, v,

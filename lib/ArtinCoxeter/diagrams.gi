@@ -328,7 +328,7 @@ if (not Length(Degrees)=0) then
 # at most one edge label is >3.
 # So now its just a case by case slog! 
 
-# Case A0 (Forgot this in initia versions of HAP)
+# Case A0 (Forgot this in initial versions of HAP)
 if Length(LargeDegrees)>0 then
 
 Verts:=Filtered(Vertices,v->not v=

@@ -388,7 +388,7 @@ end);
 InstallGlobalFunction(PartsOfQuadraticInteger,
 function(R,x)
 local q,a,b,d,r;
-#This will aslo work for a non-integer.
+#This will also work for a non-integer.
 
 d:=R!.bianchiInteger;
 

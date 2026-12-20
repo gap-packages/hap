@@ -2,7 +2,7 @@
 
 #####################################################################
 ##
-## This function reindexes a (finite length!) cochcain complex C as 
+## This function reindexes a (finite length!) cochain complex C as 
 ## a chain complex
 InstallGlobalFunction(CochainComplexToChainComplex,
 function(C)

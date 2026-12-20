@@ -539,7 +539,7 @@ end;
 SMBMhom:=function(m,w) #Need SMBH as a vector space homomorphism
 local coeffs, answer,i;
 
-return SMBM(m,w); #I think SMBH is alread a group homomorphism!!!!!!
+return SMBM(m,w); #I think SMBH is already a group homomorphism!!!!!!
 
 if IsInt(ImageFBasis[m]) then
 ImageFBasis[m]:=(SemiEchelonMat(BoundaryMatrices2[m]).vectors);

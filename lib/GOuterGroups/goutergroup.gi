@@ -369,7 +369,7 @@ InstallOtherMethod( \*,
      local phi, theta, thetaphi;
 
         if not (Source(PHI)=Target(THETA)) then
-        Print("Arrows and not composable. \n");
+        Print("Arrows are not composable. \n");
         return fail;
         fi;
         phi:=Mapping(PHI);

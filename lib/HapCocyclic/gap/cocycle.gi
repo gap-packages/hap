@@ -50,7 +50,7 @@ InstallMethod
              GO,           ##  G-Outer group
              type,         ##  Type object for Cocycle
              nat,          ##  Natural homomorphism E --> E/N
-             cocycle;      ##  Cocyle function E/N x E/N --> Z(N)
+             cocycle;      ##  Cocycle function E/N x E/N --> Z(N)
 
        ##  Check to make sure N is normal
        ##   

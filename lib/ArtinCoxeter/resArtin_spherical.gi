@@ -4,7 +4,7 @@
 InstallGlobalFunction(ResolutionArtinGroup_spherical,
 function(D,K)
 local
- #We asume that D defines a sperical Artin group G and then, from the 
+ #We assume that D defines a spherical Artin group G and then, from the 
  #point of view of computations, treat G as a Coxeter group.
 	Dimension,
 	Boundary,       

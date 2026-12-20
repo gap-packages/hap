@@ -9,7 +9,7 @@ local A, G, L, M, N, P, Y, B, F, data, NF, NFF, Vertices, Edges, Faces,
       X, K, KK, DD,SD,TD,x, cnt,pos, C,v,n;
 
 #######################################
-#Y is the 3-dimensional octhedron as a regular CW-complex.
+#Y is the 3-dimensional octahedron as a regular CW-complex.
 B:=[];
 B[1]:=List([1..6],i->[1,0]);
 B[2]:=[[2,1,4],[2,3,4],[2,2,3],[2,1,2],
@@ -218,7 +218,7 @@ local A, G, L, M, N, P, Y, B, F, data, NF, NFF, Vertices, Edges, Faces,
 
 N:=2*(Length(arg)-1);
 #######################################
-#Y is the 3-dimensional octhedron as a regular CW-complex.
+#Y is the 3-dimensional octahedron as a regular CW-complex.
 B:=[];
 B[1]:=List([1..2*N],i->[1,0]);
 B[2]:= List([1..N-1],i->[2,i,i+1]);

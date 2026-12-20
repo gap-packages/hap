@@ -86,7 +86,7 @@ fi;
     AmbientPosition(G); #A generic method will be used to construct the
     AmbientRepresentation(G); #these two functions except for cases with a
                          #bespoke implementation.
-                         #cosetPos and poscan are used interchangably.
+                         #cosetPos and poscan are used interchangeably.
     return G;
     fi;
 

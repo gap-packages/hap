@@ -1769,7 +1769,7 @@ M:=MM;
 fi;
 
 if not IsHapCubicalComplex(M) then
-Print("This functions must be applied to a cubical, or pure cubical, complex.\n");
+Print("This function must be applied to a cubical, or pure cubical, complex.\n");
 return fail;
 fi;
 

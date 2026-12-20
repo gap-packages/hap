@@ -8,7 +8,7 @@ local K, KK, Y, L, dim, mx, mn,v,issphr;
 # manifold. If dim(X)>3 then the function returns false or fail. 
 
 if not (IsHapRegularCWComplex(YY) or IsHapSimplicialComplex(YY)) then
-Print("Argument must be a regular CW or a simlicial complex.\n");
+Print("Argument must be a regular CW or a simplicial complex.\n");
 return fail;
 fi;
 

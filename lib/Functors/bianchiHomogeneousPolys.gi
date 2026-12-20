@@ -11,7 +11,7 @@ if IsString(dd) then d:=EvalString(dd);
 else d:=dd;
 fi;
 
-######Schoennenbeck transormation###
+######Schoennenbeck transformation###
 if  (d mod 4 =2) or (d mod 4 =3) then x:=Sqrt(d); fi;
 if  (d mod 4 =1)   then x:=(1 + Sqrt(d))/2; fi;
 ####################################

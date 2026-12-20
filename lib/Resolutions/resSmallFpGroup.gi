@@ -64,7 +64,7 @@ EltsG:=List(Elements(pG),x->PreImagesRepresentative(FpToPerm,x));
 #  For all the functions:
 #  by  **the list of records representing an element zg in 
 #          ZG+...+ZG (k copies of ZG)** 
-#  we mean the constraction that becomes clear if we consider 
+#  we mean the construction that becomes clear if we consider 
 #  the following example.
 #  Let G has a presentation  <x, y| x^2, y^2, (x*y)^2>.
 #  The command Elements(G) gives the list [1, x, y, xy].
@@ -92,7 +92,7 @@ table:=[];
 Table:=function(G)
 #***************************************************************
 
-#   Given a finite group G, this function constracts
+#   Given a finite group G, this function constructs
 #   a square s x s matrix  (where s = Size(G)) in the following way.
 #   Let g_i = Elements(G)[i], and [n_1, n_2, ..., n_s] is the
 #   list of integers representing an element z in ZG in the usual
@@ -198,7 +198,7 @@ Der:=function(G,w,i)
 #***************************************************************
 
 #   Given a finitely presented group G, a word w in terms of
-#   freee generators of F:=FreeGroupOfFpGroup(G) and integer number i 
+#   free generators of F:=FreeGroupOfFpGroup(G) and integer number i 
 #   (0 < i < |FreeGeneratorsOfFpGroup(G)|+1), this function returns an
 #   integer list representing (as an element in ZG) the Fox derivative 
 #   of w with respect to the generator of F whose position in the list
@@ -256,7 +256,7 @@ IntegersToWords:=function(G,v)
 
 #   Given a finite group G and an integer vector v whose
 #   length |v| is an integer multiple of the order of G,
-#   this function constract the list of records representing
+#   this function constructs the list of records representing
 #   the corresponding (in the usual way) element in
 #   ZG+...+ZG (|v|/|G| copies).
  
@@ -418,7 +418,7 @@ MinimalModuleGenerators:=function(G, S)
 #   a set S = {v_1,...,v_n} of integer vectors of equal length 
 #   k=|v_i| with k an integer multiply of |G|, the command
 #              T:=MinimalModuleGenerators(G,S)
-#   consracts a subset T of S as follows. 
+#   constructs a subset T of S as follows. 
 #   The vector v_i are identified with elements in the free 
 #   module ZG+...+ZG (k/|G| copies of ZG). Let A denote the 
 #   abelian group consisting of all finite integer linear 
@@ -477,11 +477,11 @@ IdentityModuleZBasis:=function(G)
 
 #   Given a finitely presented finite group G=<X|R>, the command 
 #               S:=IdentityModuleZBasis(G);
-#   constract a set S of vectors that form a basis for the free 
+#   construct a set S of vectors that form a basis for the free 
 #   abelian group underlying the module of identities \pi.
 #   Thus the vectors in S have length equal to |G|*|R|;
 #   the implicit ordering on the element of G is that given by
-#   the standart GAP command
+#   the standard GAP command
 #                      Elements(G);
 #   for the listing the elements of G.
 
@@ -506,7 +506,7 @@ IdentityModuleGenerators:=function(G)
 
 #   Given a finitely presented finite group G=<X|R>, the command 
 #               T:=IdentityModuleGenerators(G)
-#   constracts a set T of integer vectors v_i of length
+#   constructs a set T of integer vectors v_i of length
 #   |v_i|=|G|*|R|. The set T represents a minimal set of 
 #   generators  for the module of identities \pi.
 

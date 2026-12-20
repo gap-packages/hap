@@ -716,7 +716,7 @@ local n,k;
 	
 	n:=arg[1];
 	if n >CATONEGROUP_DATA_SIZE then
-			Print("This function only apply for order less than or equal to ",
+			Print("This function only applies for order less than or equal to ",
 					CATONEGROUP_DATA_SIZE,".\n");
 			return fail;
 	fi;
@@ -751,7 +751,7 @@ local	S,m,sum,x,s,t,p,
 	n:=arg[1];
 	k:=arg[2];
 	if n > CATONEGROUP_DATA_SIZE then
-		Print("This function only apply for order less than or equal to ",
+		Print("This function only applies for order less than or equal to ",
 				CATONEGROUP_DATA_SIZE,".\n");
 		return fail;
 	fi;
@@ -884,7 +884,7 @@ local
     G:=Source(s);
 	n:=Size(G);
 	if n>CATONEGROUP_DATA_SIZE then
-		Print("This function only apply for cat-1-groups of order less than ",
+		Print("This function only applies for cat-1-groups of order less than ",
 			CATONEGROUP_DATA_SIZE+1,"\n");
 		return fail;
 	fi;

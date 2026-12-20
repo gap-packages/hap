@@ -88,7 +88,7 @@ if Length(T)>0 then WT:=Group(gensWT);
 else WT:=Group(Identity(WS)); fi;
 
 Trans:=List(Elements(RightTransversal(WS,WT)),x->x^-1);
-#Here we use the fact that every coset rep begings with fi
+#Here we use the fact that every coset rep begins with fi
 #where fi is the generator of S omitted from T. If I don't 
 #want to trust this then I could include a check and return fail
 #if the check fails. But I don't think it is difficult to deduce

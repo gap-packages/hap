@@ -239,7 +239,7 @@ Homotopy:=function(n,e)
 local x,g,pos;
 
 x:=Int2Pair(n,e[1]);
-g:=EltsK[e[2]]*TransK[x[2]]; #Need to chack the maths again here!
+g:=EltsK[e[2]]*TransK[x[2]]; #Need to check the maths again here!
 
 
 pos:=Position(EltsG,g);

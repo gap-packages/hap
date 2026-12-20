@@ -12,7 +12,7 @@ InstallGlobalFunction( HAP_TzPair, function ( arg )
     # get the second argument.
     n := 1000000;
 
-    # intialize the local variables.
+    # initialize the local variables.
     tietze := T!.tietze;
     gens := tietze[TZ_GENERATORS];
 

@@ -2260,7 +2260,7 @@ Last:=function(L) return L[Length(L)]; end;
     od;
     for i in [1..Length(pipes)] do # replace the 1-cells that occur twice with
         for j in [1..Length(pipes[i][2])] do # either the new cell we just added or the
-        # other occurance of that cell which is not in pipes[i][2]
+        # other occurrence of that cell which is not in pipes[i][2]
             pos:=Positions(
                 bnd[2],
                 [
@@ -2938,7 +2938,7 @@ Last:=function(L) return L[Length(L)]; end;
         od;
     od;
     for i in [1..Length(pipes)] do # replace the 1-cells (added pre IntersectingCylinders)
-    # that occur twice with either the new cell we just added or the other occurance of
+    # that occur twice with either the new cell we just added or the other occurrence of
         for j in [1..Length(pipes[i][2])] do # that cell which is not in pipes[i][2]
             pos:=Positions(
                 bnd[2],
