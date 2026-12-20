@@ -460,7 +460,7 @@ return HomologySpaceGroup(); fi;
 
 if IsFinite(G) then
 
-   if p>0 and not PrimeBase(p) in Factors(Order(G)) then return []; 
+   if (Order(G) mod SmallestRootInt(p)) <> 0 then return []; fi;
    fi;
 
    if IsAbelian(G) then
