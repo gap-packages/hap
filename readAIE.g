@@ -175,7 +175,6 @@ ReadPackageHap( "lib/NonabelianTensor/weak.gi");
 ReadPackageHap( "lib/Resolutions/resAspherical.gi");
 ReadPackageHap( "lib/Resolutions/resAbGroup.gi");
 ReadPackageHap( "lib/Resolutions/resFiniteGroup.gi");
-ReadPackageHap( "libAIE/ResolutionsAIE/resFiniteGroupAIE.gi");
 ReadPackageHap( "libAIE/ResolutionsAIE/resFiniteGroupALT2AIE.gi");
 ReadPackageHap( "libAIE/ResolutionsAIE/anickAIE.gi");
 ReadPackageHap( "libAIE/ResolutionsAIE/anickMonoidAIE.gi");
@@ -541,12 +540,14 @@ ReadPackageHap("lib/Operations/hapOps.gi");
 ################## HAP PRIME ##################################
 if IsPackageMarkedForLoading("singular","06.07.23") then
 ReadPackageHap("lib/HapPrime/singular.gi");
-ReadPackageHap("lib/HapPrime/rings.gi");
+#ReadPackageHap("lib/HapPrime/rings.gi");
+ReadPackageHap("libAIE/HapPrime/ringsAIE.gi");
 ReadPackageHap("lib/HapPrime/ringhomomorphism.gi");
 ReadPackageHap("lib/HapPrime/gradedalgebra.gi");
 ReadPackageHap("lib/HapPrime/polynomials.gi");
 ReadPackageHap("lib/HapPrime/happrime.gi");
-ReadPackageHap("lib/HapPrime/derivation.gi");
+#ReadPackageHap("lib/HapPrime/derivation.gi");
+ReadPackageHap("libAIE/HapPrime/derivationAIE.gi");
 #ReadPackageHap("lib/HapPrime/poincare.gd");
 ReadPackageHap("lib/HapPrime/poincare.gi");
 fi;

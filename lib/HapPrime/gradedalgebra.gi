@@ -417,7 +417,7 @@ InstallMethod(TensorProductOp,
   function(A, B)
     local Aindets, Bindets, outR, tempR, A2, B2, merged, degrees, indets;
     
-    if CoefficientsRing(A) <> CoefficientsRing(A) then
+    if CoefficientsRing(A) <> CoefficientsRing(B) then
       Error("<A> and <B> must have the same coefficients ring");
     fi;
     # The tensor product will have the combined generators
@@ -456,7 +456,9 @@ InstallMethod(TensorProductOp,
     return GradedAlgebraPresentationNC(
       outR, 
       HAPPRIME_SwitchPolynomialIndeterminates(
-        BaseRing(merged), outR, GeneratorsOfPresentationIdeal(merged)), 
+        #BaseRing(merged), outR, GeneratorsOfPresentationIdeal(merged)), 
+        PolynomialRing(CoefficientsRing(A), indets), outR, #
+        GeneratorsOfPresentationIdeal(merged)),            # changed Dec 2026
         degrees);
   end
 );
