@@ -31,7 +31,7 @@ homology
 
 <Subsection Label="secAnick"><Heading>Other resolutions</Heading>
 	The Anick resolution builds a free <M>\mathbb ZG</M>-resolution from a complete rewriting system for a monoid or group <M>G</M>. An overview is given <URL><Link>../www/SideLinks/About/anick_resolution.html</Link><LinkText>here</LinkText></URL>. The resolution is 
-		straighforward to implement and a practical tool for polycyclic groups whose polycyclic generating sets <E>pcgs</E>, viewed as rewriting systems, guarantee polynomial growth of the resolution. 
+		straightforward to implement and a practical tool for polycyclic groups whose polycyclic generating sets <E>pcgs</E>, viewed as rewriting systems, guarantee polynomial growth of the resolution. 
 
 		<P/>The following commands use GAP's default pcgs for the quaternion group <M>Q_4</M> to build <M>20</M> terms of the Anick resolution and compute <M>H_{19}(Q_4,\mathbb Z)=\mathbb Z_8</M>. The calculation is then repeated with a more carefully chosen rewrite system that produces a resolution of rank <M>n+1</M> in degree <M>n</M>.
 
@@ -45,7 +45,7 @@ For a non-cyclic finite monoid/group the least number of generators in degree <M
 <#Include SYSTEM "tutex/6.55.txt">
 </Example>
 
-	For groups that are not polycylic the Anick resolution can be less effective. As an example, a search through several thousand random rewrite systems for the alternating group <M>A_5</M> produced only Anick resolutions that seem to grow exponentially. For instance:
+	For groups that are not polycyclic the Anick resolution can be less effective. As an example, a search through several thousand random rewrite systems for the alternating group <M>A_5</M> produced only Anick resolutions that seem to grow exponentially. For instance:
 
 		<Example>
 <#Include SYSTEM "tutex/6.56.txt">
@@ -59,9 +59,9 @@ For a non-cyclic finite monoid/group the least number of generators in degree <M
 
 	It is worth noting that for an infinite group such as <M>SL_3(\mathbb Z)</M> no finite complete rewrite system seems to be known (or maybe even if one exists). So methods complementary to Anick's resolution are needed.	A range of methods for constructing resolutions of finite groups, and infinite groups, can be found in Section <Ref Sect="resolutions"/>.
 
-	<P/> The above resolutions <M>S</M> and <M>T</M> for <M>G=A_5</M> suggests that there should be a full resolution whose number of generators  grows linearly with degree. To construct such a resolution one can note that <M>A_5</M> acts on the regular icosohedron by permuting cells in a way that all cell stabilizers are cyclic. 
+	<P/> The above resolutions <M>S</M> and <M>T</M> for <M>G=A_5</M> suggest that there should be a full resolution whose number of generators  grows linearly with degree. To construct such a resolution one can note that <M>A_5</M> acts on the regular icosahedron by permuting cells in a way that all cell stabilizers are cyclic. 
 		Using a perturbation technique of C.T.C. Wall
-		outlined in Section 2.2 of these <URL><Link>https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf</Link><LinkText>notes</LinkText></URL>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <M>G=A_5</M> on an <M>11</M>-dimensional simplex, is performed by the following commands-
+		outlined in Section 2.2 of these <URL><Link>https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf</Link><LinkText>notes</LinkText></URL>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <M>G=A_5</M> on an <M>11</M>-dimensional simplex, is performed by the following commands.
 
 			<Example>
 <#Include SYSTEM "tutex/6.61.txt">
@@ -94,7 +94,7 @@ For a non-cyclic finite monoid/group the least number of generators in degree <M
 	<Code>R:=ResolutionFiniteGroup(G,n : modulus := p)</Code> builds a resolution over GF(p). 
 </Item>
 <Item>
-	<Code>R:=ResolutionFiniteGroup(G,n : saveMemory := true)</Code> saves memory by freeing cached contractions.  The  contracting homotopy is still available, just recomputed when needed, so it's slower. 
+	<Code>R:=ResolutionFiniteGroup(G,n : saveSpace := true)</Code> saves memory by freeing cached contractions.  The  contracting homotopy is still available, just recomputed when needed, so it's slower. 
 </Item>
 <Item>
 <Code>R:=ResolutionFiniteGroup(G,n : extendible := true)</Code> provides a 
@@ -127,9 +127,9 @@ most-recently-found strategy to choosing where to 'place' a new generator in the
 </Example>
 
 	Finally, we mention that even for finite <M>p</M>-groups, where the Anick resolution performs well, it tends to produce a resolution with more generators than  <Code>ResolutionFiniteGroup(G,n)</Code>. The following example illustrates this by computing <M>30</M> terms of an Anick resolution and <M>40</M> terms
-		of a finite gorup resolution. 
+		of a finite group resolution. 
 
-	<P/>The examples uses the function <Code>GeneratorsForResolutionFiniteGroup(G, k, deg)</Code> to try to produce a 'good' generating set. 
+	<P/>The example uses the function <Code>GeneratorsForResolutionFiniteGroup(G, k, deg)</Code> to try to produce a 'good' generating set. 
 		It tries the default generators and k random generating sets of the same size, each with "fifo" and "newest", up to the given degree. A trial is abandoned if it takes more than three times as long as the fastest trial so far, with a minimum of 1 s. The default's trials and the three best other trials are built two degrees further. Each of these runs has a time limit too. The smallest total rank, then the fewest boundary terms, at degree+2 wins, and a tie goes to the default generators. If every look-ahead run is abandoned, it returns the default generators with strategy "best" and r.found = false. Options such as modulus are passed on to the trials. To repeat a search, start with <Code>Reset(GlobalMersenneTwister, s)</Code>.
 
 		 <Example>
@@ -146,7 +146,7 @@ most-recently-found strategy to choosing where to 'place' a new generator in the
 
 		It computes the seventh integral homology 
 <P/><M>H_7(M_{23},\mathbb Z) = \mathbb Z_{16}\oplus\mathbb Z_{15}</M>
-<P/>and fourth integral cohomomogy 
+<P/>and fourth integral cohomology 
 <P/><M>H^4(M_{24},\mathbb Z) = \mathbb Z_{12}</M>
 <P/>and fifth integral homology
 <P/><M>H_5(M_{24},\mathbb Z) =\mathbb Z_{14}</M>
@@ -186,7 +186,7 @@ most-recently-found strategy to choosing where to 'place' a new generator in the
 <Subsection><Heading>Computation of an induced homology homomorphism</Heading>
 <P/>The following example computes the cokernel
 <P/><M>{\rm coker}( H_3(A_7,\mathbb Z) \rightarrow H_3(S_{10},\mathbb Z)) \cong \mathbb Z_2\oplus \mathbb Z_2</M>
-<P/>of the degree-3 integral homomogy homomorphism induced by the canonical
+<P/>of the degree-3 integral homology homomorphism induced by the canonical
 inclusion <M>A_7 \rightarrow S_{10}</M> of the alternating group on <M>7</M> letters into the symmetric group on <M>10</M> letters. The analogous cokernel
  with <M>\mathbb Z_2</M> homology coefficients is also computed.
 <Example>
@@ -205,7 +205,7 @@ inclusion <M>A_7 \rightarrow S_{10}</M> of the alternating group on <M>7</M> let
 <M>W=Weyl(E_8)</M> is a Coxeter group, and by using the associated Coxeter polytope. The following example uses this approach to compute the fourth integral homology of <M>W</M>. It begins by displaying the Coxeter diagram of <M>W</M>,
 and then computes
 <P/><M>H_4(Weyl(E_8),\mathbb Z) = \mathbb Z_2 \oplus \mathbb Z_2 \oplus 
-Z_2 \oplus \mathbb Z_2</M>.
+\mathbb Z_2 \oplus \mathbb Z_2</M>.
 <Example>
 <#Include SYSTEM "tutex/6.4.txt">
 </Example>
@@ -237,8 +237,8 @@ Z_2 \oplus \mathbb Z_2</M>.
 
 <P/>The following example constructs the Poincare series 
 <P/><M>p(x)=\frac{1}{-x^3+3*x^2-3*x+1}</M>
-<P/>for the cohomology <M>H^\ast(Syl_2(M_{12},\mathbb F_2)</M>. The coefficient
- of <M>x^n</M> in the expansion of <M>p(x)</M> is equal to the dimension of the vector space <M>H^n(Syl_2(M_{12},\mathbb F_2)</M>. The computation involves <B>Singular</B>'s Groebner basis algorithms and the Lyndon-Hochschild-Serre spectral sequence.
+<P/>for the cohomology <M>H^\ast(Syl_2(M_{12}),\mathbb F_2)</M>. The coefficient
+ of <M>x^n</M> in the expansion of <M>p(x)</M> is equal to the dimension of the vector space <M>H^n(Syl_2(M_{12}),\mathbb F_2)</M>. The computation involves <B>Singular</B>'s Groebner basis algorithms and the Lyndon-Hochschild-Serre spectral sequence.
 
 <Example>
 <#Include SYSTEM "tutex/6.6.txt">
@@ -250,7 +250,7 @@ The additional following command uses the Poincare series
 <#Include SYSTEM "tutex/6.6a.txt">
 </Example>
 
-to determine that <M>H_{1000}(Syl_2(M_{12},\mathbb Z)</M> is a direct sum of 251000 non-trivial cyclic <M>2</M>-groups.
+to determine that <M>H_{1000}(Syl_2(M_{12}),\mathbb Z)</M> is a direct sum of 251000 non-trivial cyclic <M>2</M>-groups.
 
 
 <P/>The following example constructs the  series 
@@ -270,7 +270,7 @@ to determine that <M>H_{1000}(Syl_2(M_{12},\mathbb Z)</M> is a direct sum of 251
 <Section><Heading>Nilpotent groups</Heading>
 
 The following example computes 
-<P/><M>H_4(N,\mathbb Z) = \mathbb (Z_3)^4 \oplus \mathbb Z^{84}</M>
+<P/><M>H_4(N,\mathbb Z) = (\mathbb Z_3)^4 \oplus \mathbb Z^{84}</M>
 <P/>for the free nilpotent group <M>N</M> of class <M>2</M> on four generators.
 <Example>
 <#Include SYSTEM "tutex/6.8.txt">
@@ -283,7 +283,7 @@ The following example computes
 <P/>The following example computes
 <P/><M>H_5(G,\mathbb Z) = \mathbb Z_2 \oplus \mathbb Z_2</M>
 <P/>for the <M>3</M>-dimensional crystallographic space group <M>G</M>
- with Hermann-Mauguin symbol "P62" 
+ with Hermann-Mauguin symbol "P62". 
 
 <Example>
 <#Include SYSTEM "tutex/6.9.txt">
@@ -387,7 +387,7 @@ For the ideal <M>I</M> in the ring of integers
 <P/>The command <C>Y:=GComplexToFiniteRegularCWRegion(K,r)</C> returns
 	a 'ball of radius <M>r</M>' in the contractible CW-complex represented by 
 	<M>K</M> for any integer <M>r\ge 0</M>. 
-		The 'ball' is returned as a finite regular CW-complex. For instance, the following code constructs a ball of radius <M>r=7</M> and builds a contracting disctete vector field
+		The 'ball' is returned as a finite regular CW-complex. For instance, the following code constructs a ball of radius <M>r=7</M> and builds a contracting discrete vector field
 		on this ball. 
 		The component <C>Y!.G_Cells[n+1][k]</C> returns a pair <M>[e,g]</M> with integer <M>e</M> specifying a representative of an orbit of 
 <M>n</M>-cells in <M>K</M> and <M>g</M> an element in <M>SL(3,\mathbb Z)</M> such that the <M>k</M>th <M>n</M>-cell of <M>Y</M> corresponds to <M>g.e</M> .
@@ -415,7 +415,7 @@ For the ideal <M>I</M> in the ring of integers
 	For <M>\nu = n(n-1)/2</M> the virtual cohomological dimension of <M>G=SL_n(\mathbb Z)</M> there is an isomorphism
 	<P/><M>H^{\nu-k}(SL_n(\mathbb Z),D) \cong H_k(SL_n(\mathbb Z),St_n \otimes_{\mathbb Z} D)</M>
 	<P/>
-		where <M>St_n=St_n(\mathbb Q) = \tilde{H}_{n-2}({\mathcal T}_n(\mathbb Q); \mathbb Z)</M> is the integral Steinberg module of the rational Tits buildng for <M>G</M> and where <M>D=\mathbb Q</M> or, more generally,
+		where <M>St_n=St_n(\mathbb Q) = \tilde{H}_{n-2}({\mathcal T}_n(\mathbb Q); \mathbb Z)</M> is the integral Steinberg module of the rational Tits building for <M>G</M> and where <M>D=\mathbb Q</M> or, more generally,
 		<M>D=\mathbb Z[S^{-1}]</M> is the ring of integers localized at the set <M>S</M> of primes dividing the order of some finite subgroup of <M>SL_n(\mathbb Z) </M> . This means that computations on the cohomology of <M>G</M> over <M>D</M> can be performed using a projective <M>DG</M>-resolution <M>V_\ast</M> of the <M>DG</M>-module <M>St_n \otimes_{\mathbb Z} D</M>. 
 
 
@@ -424,11 +424,11 @@ For the ideal <M>I</M> in the ring of integers
 				said to be a duality group, of dimension <M>n\ge 0</M>, with respect to a right <M>G</M>-module <M>S</M> if there is an element <M>e\in H_n(G,S)</M> such that the cap-product with <M>e</M> induces isomorphisms
 				<M>H^k(G,A) \cong H_{n-k}(G,S\otimes A)</M> for all integers <M>k</M> and all left <M>G</M>-modules <M>A</M>.
 					A group <M>G</M> has a dualizing module <M>S</M> if <M>\mathbb Z</M>  admits a finite length projective <M>\mathbb ZG</M>- resolution <M>R_\ast</M>
-						and two sufficient conditions hold: (a) <M>H^k(G,\mathbb ZG)=0</M> for <M>k\ne n</M>; (b) <M>H^n(G,\mathbb ZG)</M> is torsion free. Then <M>S\cong H^n(G,\mathbb ZG)</M> as <M>G</M>-modules. A resolution for <M>S</M> is given by <M>V_\ast =Hom_{\mathbb ZG}(R_\ast,\mathbb ZG)</M>. These statements extend to <M>G=SL_n(\mathbb Z)</M> with <M>\mathbb Z</M>  replaced by <M>D=\mathbb Z[S^{-1}]</M> from the preceeding paragraph <Cite Key="bieri"/>.
+						and two sufficient conditions hold: (a) <M>H^k(G,\mathbb ZG)=0</M> for <M>k\ne n</M>; (b) <M>H^n(G,\mathbb ZG)</M> is torsion free. Then <M>S\cong H^n(G,\mathbb ZG)</M> as <M>G</M>-modules. A resolution for <M>S</M> is given by <M>V_\ast =Hom_{\mathbb ZG}(R_\ast,\mathbb ZG)</M>. These statements extend to <M>G=SL_n(\mathbb Z)</M> with <M>\mathbb Z</M>  replaced by <M>D=\mathbb Z[S^{-1}]</M> from the preceding paragraph <Cite Key="bieri"/>.
 
 				<P/>
 					If one is interested in computing  cohomology   
-					of finite index subgoups of <M>SL_n(\mathbb Z)</M> with coefficients in <M>D=\mathbb Q</M> or <M>D=\mathbb Z[S^{-1}]</M> 
+					of finite index subgroups of <M>SL_n(\mathbb Z)</M> with coefficients in <M>D=\mathbb Q</M> or <M>D=\mathbb Z[S^{-1}]</M> 
 						then  it suffices to use the non free chain complex <M>V_\ast = {\rm Hom}_{DG}(C_\ast(K),DG) \cong {\rm Hom}^c_{\mathbb Z}(C_\ast(K),\mathbb Z) \otimes_{\mathbb Z} D</M> where
 						<M>K</M> is 
 							a well-rounded retract and <M>C_\ast(K)</M> its cellular chain complex and <M>{\rm Hom}^c_{\mathbb Z}(C_n(K),\mathbb Z)</M> is the group of those <M>\mathbb Z</M>-linear homomorphisms <M>C_n(K) \rightarrow \mathbb Z</M> having finite support (i.e. trivial on all but finitely many basis elements).
@@ -459,9 +459,9 @@ For the ideal <M>I</M> in the ring of integers
                 in <M>SL_3(\mathbb Z)</M>. 
                 The above computation
          uses  <C>ContractedComplexViaChild(C,r)</C>
-                which creates a child process, calls <C>ContractibleComplex(C,r)</C> in the child, and then kills the child. This provides a simple method
+                which creates a child process, calls <C>ContractedComplex(C,r)</C> in the child, and then kills the child. This provides a simple method
 			for avoiding the build-up of unnecessarily retained data in memory caused by the  current 
-			naive implementation of the function <C>ContractibleComplex(C,r)</C>.  
+			naive implementation of the function <C>ContractedComplex(C,r)</C>.  
 			 The initial version of the chain complex <M>C=C_\ast</M> has <M>C_0=\mathbb Z^{364741}</M> while the quasi-isomorphic version of this complex after <M>r=200</M> reduction attempts has <M>C_0=\mathbb Z^{741}</M>.
 
 
@@ -518,7 +518,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 		<P/>Such a resolution can be viewed as the cellular chain complex of a contractible cellular space,  and clearly the contraction is applied to only finitely many cells in any finite computation. It thus suffices to have the contraction implemented on a suitable finite subspace -- that is, <E>locally implemented</E>. 
 
 		<P/> The following example begins by constructing a <M>4</M>-dimensional
-			cellular space <M>K</M> on which <M>G=GL({\mathcal O}_{2})</M> acts cellularly 
+			cellular space <M>K</M> on which <M>G=GL_2({\mathcal O}_{2})</M> acts cellularly 
 			with finite stabilizers where <M>{\mathcal O}_2</M> denotes the ring of integers of <M>\mathbb Q(\sqrt{2})</M>. This construction calls  Magma code written by Sebastian Schoennenbeck (see <Ref Sect="secMagma"/>). Alternatively, a call could be made to Julia code written by Dima Pasechnik (see 
 			<Ref Sect="secBackends"/>).
 			<P/>				The example then builds part of a contracting homotopy on a finite subspace  <M>K'\subset K</M>.
@@ -609,7 +609,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 			<M>G</M> acts with finite stabilizer groups. The group <M>G</M> also acts (non-discretely) on <M>Y=\mathbb R^2\setminus \{0\} \simeq S^1 </M>.
 				The finite subgroups of <M>G</M> are cyclic and act fixed-point freely on <M>Y</M>. The group <M>G</M> acts freely on <M>X\times Y</M>. Since <M>X</M> is contractible the Borel construction <M>Y_{hG} = (X\times Y)/G</M> fibres over the classifying space <M>BG</M> with fibre <M>S^1</M>.
 					The action is orientation preserving.
-					The oriented <M>S^1</M> fibre bundle <M>Y_{hG} \longrightarrow B</M> with euler class <M>e\in H^2(BG,\mathbb Z)</M>
+					The oriented <M>S^1</M> fibre bundle <M>Y_{hG} \longrightarrow BG</M> with Euler class <M>e\in H^2(BG,\mathbb Z)</M>
 						gives rise to the exact Gysin sequence
 				<P/><M> \cdots \rightarrow H^i(BG,\mathbb Z) \stackrel{\cup e}{\longrightarrow} H^{i+2}(BG,\mathbb Z) \rightarrow H^{i+2}(Y_{hG},\mathbb Z) \rightarrow H^{i+1}(BG,\mathbb Z) \rightarrow \cdots</M> .
 				<P/> Since <M>Y_{hG}</M> has trivial cohomology in degrees <M>>k+1</M> we obtain the periodicity of period <M>2</M>.
@@ -657,7 +657,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 	\mathbb Z_3 \oplus \mathbb Z_6,&amp; n=5\\
 	0, &amp;n>8 \end{array}\right.
 	</M>
-	<P/>for  <M>G</M> the  Artin group of type <M>E_8</M>. (Similar commands can be used to compute a resolution and homology of arbitrary Artin monoids and, in thoses cases such as the spherical cases where the <M>K(\pi,1)</M>-conjecture is known to hold, the homology is equal to that of the corresponding Artin group.)
+	<P/>for  <M>G</M> the  Artin group of type <M>E_8</M>. (Similar commands can be used to compute a resolution and homology of arbitrary Artin monoids and, in those cases such as the spherical cases where the <M>K(\pi,1)</M>-conjecture is known to hold, the homology is equal to that of the corresponding Artin group.)
 
 
 <Example>
@@ -682,7 +682,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 <Section><Heading>Graphs of groups</Heading>
 
 <P/>The following example computes
-<P/><M>H_5(G,\mathbb Z) = \mathbb Z_2\oplus Z_2\oplus Z_2 \oplus Z_2 \oplus Z_2</M>
+<P/><M>H_5(G,\mathbb Z) = \mathbb Z_2\oplus \mathbb Z_2\oplus \mathbb Z_2 \oplus \mathbb Z_2 \oplus \mathbb Z_2</M>
 <P/>for  <M>G</M> the graph of groups corresponding to
 the amalgamated product <M>G=S_5*_{S_3}S_4</M>
  of the symmetric groups <M>S_5</M> and <M>S_4</M> over the canonical subgroup 
@@ -731,7 +731,7 @@ the amalgamated product <M>G=S_5*_{S_3}S_4</M>
 </Section>
 
 <Section><Heading>Lie algebra homology and free nilpotent groups</Heading>
-One method of producting a Lie algebra <M>L</M> from a group 
+One method of producing a Lie algebra <M>L</M> from a group 
 		<M>G</M>
 is by forming
 			the direct sum <M>L(G) = G/\gamma_2G \oplus \gamma_2G/\gamma_3G \oplus \gamma_3G/\gamma_4G \oplus \cdots</M> of the quotients of the lower central series <M>\gamma_1G=G</M>, <M>\gamma_{n+1}G=[\gamma_nG,G]</M>. 
@@ -746,7 +746,7 @@ is by forming
 								is taken to be <M>\mathbb Z</M> and <M>\mathbb Z_p</M> respectively.
 
 						<P/> For example, consider the quotient <M>G=F/\gamma_8F</M> of the free group
-						<M>F=F(x,y)</M> on two generators by eighth term of its lower central series. So <M>G</M> is the <E>free nilpotent group of class 7 on two generators</E>.
+						<M>F=F(x,y)</M> on two generators by the eighth term of its lower central series. So <M>G</M> is the <E>free nilpotent group of class 7 on two generators</E>.
 							The following commands compute <M>H_4(L(G)) =  \mathbb Z_2^{77} \oplus \mathbb Z_6^8 \oplus \mathbb Z_{12}^{51} \oplus \mathbb Z_{132}^{11} \oplus \mathbb Z^{2024}</M> and show that the fourth homology in this case contains 2-, 3- and 11-torsion. (The commands take an hour or so to complete.)
 
 
@@ -758,7 +758,7 @@ is by forming
         For a free nilpotent group <M>G</M> the additive homology <M>H_n(L(G))</M>
 		of the Lie algebra can be computed more quickly in <B>HAP</B>
 			than the integral group homology <M>H_n(G,\mathbb Z)</M>. 
-				Clearly there are isomorphisms<M>H_1(G) \cong H_1(L(G)) \cong G_{ab}</M> of abelian groups in homological degree <M>n=1</M>. Hopf's formula can be used to establish an isomorphism
+				Clearly there are isomorphisms <M>H_1(G) \cong H_1(L(G)) \cong G_{ab}</M> of abelian groups in homological degree <M>n=1</M>. Hopf's formula can be used to establish an isomorphism
 				<M>H_2(G) \cong H_2(L(G))</M> also in degree <M>n=2</M>. The following two theorems provide further isomorphisms that allow for the homology of a free nilpotent group to be calculated more efficiently as the homology of the associated Lie algebra.
 
 				<P/><B>Theorem 1.</B> <Cite Key="kuzmin"/> <E>Let <M>G</M>
@@ -773,7 +773,7 @@ be a finitely generated free nilpotent group (of any class). Then the integral
                                                 group homology <M>H_n(G,\mathbb Z)</M> is isomorphic to the integral
 Lie algebra homology <M>H_n(L(G),\mathbb Z)</M> in  degrees <M>n=0, 1, 2, 3</M>.</E>
 
-	<P/>We should remark that experimentation on free nilpotent groups of class <M>\ge 4</M> has not yielded a group for which the isomorphism <M>H_n(G,\mathbb Z) \cong H_n(L(G),\mathbb G)</M> fails. For instance, the isomorphism holds in degree <M>n=4</M> for the free nilpotent group of class 5 on two generators, and for the free nilpotent group of class 2 on four generators:
+	<P/>We should remark that experimentation on free nilpotent groups of class <M>\ge 4</M> has not yielded a group for which the isomorphism <M>H_n(G,\mathbb Z) \cong H_n(L(G),\mathbb Z)</M> fails. For instance, the isomorphism holds in degree <M>n=4</M> for the free nilpotent group of class 5 on two generators, and for the free nilpotent group of class 2 on four generators:
 
 <Example>
 <#Include SYSTEM "tutex/6.30.txt">
@@ -796,7 +796,7 @@ The following example uses this data type to compute the cohomology <M>H^4(G,A) 
 <P/> If <M>A=\mathbb Z^n</M> and <M>G</M> acts as
 <P/><M>G\times A \rightarrow A, (g, v) \mapsto  \rho(g)\, v 
 </M>
-<P/> where <M>\rho\colon G\rightarrow Gl_n(\mathbb Z)</M> is a (not necessarily faithful)
+<P/> where <M>\rho\colon G\rightarrow GL_n(\mathbb Z)</M> is a (not necessarily faithful)
 matrix representation of degree <M>n</M> then we can avoid the use of <M>G</M>-outer groups and use just the homomorphism <M>\rho</M> instead.
 The following example 
  uses this data type to compute the cohomology 
@@ -810,7 +810,7 @@ The following example
 <#Include SYSTEM "tutex/6.16.txt">
 </Example>
 
-<P/>If <M>V=K^d</M> is a vetor space of dimension <M>d</M> over the field 
+<P/>If <M>V=K^d</M> is a vector space of dimension <M>d</M> over the field 
 <M>K=GF(p)</M> with <M>p</M> a prime and <M>G</M> acts on <M>V</M> via a homomorphism 
 <M>\rho\colon G\rightarrow GL_d(K)</M> then the homology 
 <M>H^n(G,V)</M> can again be computed without the use of G-outer groups. 
@@ -894,7 +894,7 @@ The final commands determine that the kernel of the homomorphism <M>H^6(f,A)</M>
 			Certain functions, such as <Code>ResolutionFiniteGroup(G,n)</Code> and <Code>ResolutionNilpotentGroup(G,n)</Code>, 
 				build a contracting homotopy during the construction of the resolution. Other resolution functions construct no contracting homotopy and can not be used to compute induced homomorphisms. 
 
-			<P/>Resolutions for groups of finite virtual cohomological dimension are typically constructued by first building a contractible G-CW complex <M>K</M> and then combining <M>K</M>
+			<P/>Resolutions for groups of finite virtual cohomological dimension are typically constructed by first building a contractible G-CW complex <M>K</M> and then combining <M>K</M>
 					with free resolutions for
 				the cell stabilizers. If the cell stabilizer resolutions have contracting homotopies, and if <M>K</M> has a contracting homotopy, then so too does the combined resolution.  If <M>K</M> is not endowed with a contracting homotopy then one can try to use a 'brute force' method to implement a contracting homotopy on a finite 'ball' in <M>K</M> of some 'radius' <M>r</M>. The resulting combined resolution will then have a contracting homotopy implemented on a finite 'ball' in the associated cell complex. If <M>r</M> is chosen large enough one can then induce (co)homology homomorphisms. To illustrate this we consider a <M>2</M>-dimensional crystallographic group <M>G</M> and a non-inner automorphism
 				<M>\phi\colon G\rightarrow G</M>. The group <M>G</M> has virtual cohomological dimension <M>2</M>. A tessellation 
@@ -952,7 +952,7 @@ The following commands then compute the homomorphism
 
 <M>\mathbb Z_4  \rightarrowtail  \mathbb Z_8 \twoheadrightarrow \mathbb Z_2</M>, 
 
-and determine that the kernel of this homomorphsim has order <M>8</M>.
+and determine that the kernel of this homomorphism has order <M>8</M>.
 
 <Example>
 <#Include SYSTEM "tutex/6.18.txt">
@@ -976,7 +976,7 @@ Note that the various orders are consistent with exactness of the sequence
 
 <Section><Heading>Transfer Homomorphism</Heading>
 Consider the action of the symmetric group <M>G=S_5</M> on <M>A=\mathbb Z^5</M> which permutes the canonical basis. The action restricts to the
- sylow  <M>2</M>-subgroup <M>P=Syl_2(G)</M>. The following commands compute the cohomology transfer homomorphism <M>t^4\colon H^4(P,A) \rightarrow H^4(S_5,A)</M> and determine its kernel and image. The integral homology transfer
+ Sylow  <M>2</M>-subgroup <M>P=Syl_2(G)</M>. The following commands compute the cohomology transfer homomorphism <M>t^4\colon H^4(P,A) \rightarrow H^4(S_5,A)</M> and determine its kernel and image. The integral homology transfer
 <M>t_4\colon H_4(S_5,\mathbb Z) \rightarrow H_4(P,\mathbb Z)</M> is also computed.
 <Example>
 <#Include SYSTEM "tutex/6.25.txt">
@@ -1005,7 +1005,7 @@ period 2 and in the other four cases it has  period 4. (Recall that in general a
 <P/>The cohomology of the cyclic group is well-known, and the cohomology of a direct product can be obtained from that of the factors using the Kunneth formula.
 
 <P/> In the icosahedral case with <M>m=1</M> the following commands yield
-$$H^\ast(\Gamma,\mathbb Z)=Z[t]/(120t=0)$$
+$$H^\ast(\Gamma,\mathbb Z)=\mathbb Z[t]/(120t=0)$$
 with generator <M>t</M> of degree 4. The final command demonstrates that a periodic resolution is used in the computation.
 
 <Example>
@@ -1069,13 +1069,13 @@ a field of characteristic <M>0</M>. The group algebra <M>k(G)</M>,
  are both Hopf algebras. The tensor product <M>F(G) \otimes k(G)</M>
  also admits a Hopf algebra structure known as the quantum double <M>D(G)</M>. 
 A twisted quantum double <M>D_f(G)</M> was introduced by 
-R. Dijkraaf, V. Pasquier &amp; P. Roche <Cite Key="dpr"/>. 
+R. Dijkgraaf, V. Pasquier &amp; P. Roche <Cite Key="dpr"/>. 
 The twisted double is a quasi-Hopf algebra depending on a <M>3</M>-cocycle 
 <M>f\colon G\times G\times G\rightarrow k</M>. The multiplication is given by 
 <M>(d_g \otimes x)(d_h \otimes y) = d_{gx,xh}\beta_g(x,y)(d_g \otimes xy)</M> where <M>\beta_a </M>
 is defined by <M>\beta_a(h,g) = f(a,h,g) f(h,h^{-1}ah,g)^{-1} f(h,g,(hg)^{-1}ahg)</M> .  Although the algebraic structure of <M>D_f(G)</M> depends very much on the particular <M>3</M>-cocycle <M>f</M>, representation-theoretic properties of <M>D_f(G)</M> depend only on the cohomology class of <M>f</M>.
 </Item>
-<Item>    An explicit <M>2</M>-cocycle <M>f\colon G\times G\rightarrow A</M> is needed to construct the multiplication <M>(a,g)(a',g') = (a + g\cdot a' + f(g,g'),  gg')</M> in the extension a group <M>G</M> by a <M>\mathbb ZG</M>-module 
+<Item>    An explicit <M>2</M>-cocycle <M>f\colon G\times G\rightarrow A</M> is needed to construct the multiplication <M>(a,g)(a',g') = (a + g\cdot a' + f(g,g'),  gg')</M> in the extension of a group <M>G</M> by a <M>\mathbb ZG</M>-module 
 <M>A</M> determined by the cohomology class of <M>f</M> in <M>H^2(G,A)</M>.
 See <Ref Sect="secExtensions"/>.
 </Item>
@@ -1103,7 +1103,7 @@ We first compute a <M>\mathbb ZG</M>-resolution <M>R_\ast</M>. The Universal Coe
 </Example>
 
 <P/>
-We thus replace the very infinite group U(1) by the finite cyclic group <M>\mathbb Z_6</M>. Since the resolution <M>R_\ast </M> has <M>4</M> generators in degree <M>3</M>, a homomorphism <M>f\colon R^3\rightarrow U(1)</M> can 
+We thus replace the very infinite group U(1) by the finite cyclic group <M>\mathbb Z_6</M>. Since the resolution <M>R_\ast </M> has <M>4</M> generators in degree <M>3</M>, a homomorphism <M>f\colon R_3\rightarrow U(1)</M> can 
 be represented by a list <M>f=[f_1, f_2, f_3, f_4]</M> with <M>f_i</M>
   the image in <M>\mathbb Z_6</M> of the <M>i</M>th generator. The cocycle condition on <M>f</M> can be expressed as a matrix equation
 
@@ -1134,7 +1134,7 @@ A function <M>f\colon G\times G\times G \rightarrow A</M>
 <P/><M>g\cdot f(h,k,l) -  f(gh,k,l) + f(g,hk,l) -  f(g,h,kl) + f(g,h,k) = 0</M>
 
 <P/>for all <M>g,h,k,l \in G</M>. In the above example the group <M>G=S_3</M>
- acts trivially on <M>A=Z_6</M>. The following commands show that the standard 
+ acts trivially on <M>A=\mathbb Z_6</M>. The following commands show that the standard 
 <M>3</M>-cocycle produced in the example really does satisfy this <M>3</M>-cocycle condition. 
 
 <Example>
@@ -1148,7 +1148,7 @@ Let <M>G</M> be a finite group with order divisible by  prime <M>p</M>. Let
 <M>{\mathcal A}={\mathcal A}_p(G)</M> denote Quillen's simplicial complex arising as the order complex of the poset of non-trivial elementary abelian <M>p</M>-subgroups of <M>G</M>. The group <M>G</M> acts on <M>\mathcal A</M>. Denote the orbit of a <M>k</M>-simplex <M>e^k</M> by <M>[e^k]</M>, and the stabilizer of <M>e^k</M> by <M>Stab(e^k) \le G</M>. For a finite abelian group <M>H</M> let
 <M>H_p</M> denote the Sylow <M>p</M>-subgroup or the "<M>p</M>-part". In Theorem 3.3 of <Cite Key="Webb"/> P.J. Webb proved the following.
 <P/>
-<B>Theorem.</B><Cite Key="Webb"/> For any <M>G</M>-module <M>M</M> there is a (non natural) isomomorphism<P/>
+<B>Theorem.</B><Cite Key="Webb"/> For any <M>G</M>-module <M>M</M> there is a (non natural) isomorphism<P/>
 <M>H_n(G,M)_p \oplus \bigoplus_{[e^k]\, :\, k~{\rm odd}~}H_n(Stab(e^k),M)_p \cong \bigoplus_{[e^k]\, : \, k~{\rm even}~}H_n(Stab(e^k),M)_p</M>
 <P/> for <M>n\ge 1</M>. The isomorphism can also be expressed as
 <P/>
@@ -1171,7 +1171,7 @@ As an illustration of the theorem, the following commands calculate
 	                                         0,\ {\rm otherwise} \end{array}\right.</M>
 					 <P/>and
 					 <P/><M> H_n(S_3,\mathbb Z)_3 =\left\{\begin{array}{ll}\mathbb Z_3,\ n \equiv 3 {\rm \ mod\ } 4\\
-                                                 0,\ n{\rm ~otherwise .} \end{array}\right.</M>
+                                                 0,\ {\rm otherwise .} \end{array}\right.</M>
 					 <P/> Formulas for <M>H_n(S_4,\mathbb Z)</M> and <M> H_n(D_8,\mathbb Z)</M> can be found in the literature. Alternatively, they can be computed using <B>GAP</B> for a given value of <M>n</M>. For <M>n=27</M> we find
 					 <P/><M> H_{27}(S_4,\mathbb Z)_2 \oplus H_{27}(S_4,\mathbb Z)_2 \ominus H_{27}(D_8,\mathbb Z)_2 \cong
 						 \mathbb Z_2 \oplus \mathbb Z_2 \oplus \mathbb Z_2 \oplus \mathbb Z_2 \oplus \mathbb Z_4</M>
@@ -1273,7 +1273,7 @@ A short exact sequence of Lie algebras
 
 
 	<P/>		(over a field <M>k</M>) is said to be a <E>stem extension</E>
-			of <M>L</M> if <M>M</M> lies both in the centre <M>Z(C)</M> and in the derived subalgeba <M>C^2</M>. If, in addition, the rank of the vector space <M>M</M> is equal to the rank of the second Chevalley-Eilenberg homology <M>H_2(L,k)</M> then the Lie algebra <M>C</M> is said to be a <E>cover</E> of <M>L</M>.
+			of <M>L</M> if <M>M</M> lies both in the centre <M>Z(C)</M> and in the derived subalgebra <M>C^2</M>. If, in addition, the rank of the vector space <M>M</M> is equal to the rank of the second Chevalley-Eilenberg homology <M>H_2(L,k)</M> then the Lie algebra <M>C</M> is said to be a <E>cover</E> of <M>L</M>.
 
 			<P/>Each finite dimensional Lie algebra <M>L</M> admits a cover <M>C</M>, and this cover can be shown to be unique up to Lie isomorphism.
 

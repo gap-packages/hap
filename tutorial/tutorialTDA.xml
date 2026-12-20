@@ -4,7 +4,7 @@
 <P/>Pairwise distances between <M>74</M> points from some 
  metric space have been recorded and stored in a <M>74\times 74</M> 
 matrix <M>D</M>. The following commands load the matrix, construct a 
-filtration of length <M>100</M> on the first two dimensions of the assotiated clique complex (also known as the <E>Vietoris-Rips Complex</E>), and display the resulting degree <M>0</M> persistent homology as a barcode. A single bar with label <M>n</M> denotes <M>n</M> bars with common starting point and common end point.
+filtration of length <M>100</M> on the first two dimensions of the associated clique complex (also known as the <E>Vietoris-Rips Complex</E>), and display the resulting degree <M>0</M> persistent homology as a barcode. A single bar with label <M>n</M> denotes <M>n</M> bars with common starting point and common end point.
 
 <Example>
 <#Include SYSTEM "tutex/4.1.txt">
@@ -25,7 +25,7 @@ The next commands display the resulting degree <M>1</M> persistent homology as a
 </Alt>
 
 <P/> Interpreting short bars as noise, we see for instance that
-	the <M>65</M>th term in the filtration could be regarded as noiseless and belonging to a "stable interval" in the filtration with regards to first and second homology functors.  The following command displays (up to homotopy) the <M>1</M> skeleton of the simplicial complex arizing as the <M>65</M>-th term in the filtration on the clique complex.
+	the <M>65</M>th term in the filtration could be regarded as noiseless and belonging to a "stable interval" in the filtration with regards to first and second homology functors.  The following command displays (up to homotopy) the <M>1</M>-skeleton of the simplicial complex arising as the <M>65</M>-th term in the filtration on the clique complex.
 
 <Example>
 <#Include SYSTEM "tutex/4.3.txt">
@@ -82,8 +82,8 @@ complex are "buckets" containing data points. A data point may reside in several
 <Section><Heading>Some tools for handling pure complexes</Heading>
 	A CW-complex <M>X</M> is said to be <E>pure</E> if all of its top-dimensional cells have a common dimension. There are instances where such
 		a space <M>X</M> provides a convenient ambient space whose subspaces can be used to model experimental data.  For instance, the plane <M>X=\mathbb R^2</M> admits a pure regular CW-structure whose <M>2</M>-cells  are  
-			open unit squares with integer coordinate vertices. An alternative, and sometimes preferrable, pure regular CW-structure on <M>\mathbb R^2</M> is one where the <M>2</M>-cells are all reguar hexagons with sides of unit length. Any digital image can be thresholded to produce a black-white
-				image and this black-white image can naturally be regared as a finite pure cellular subcomplex of either of the two proposed CW-structures on <M>\mathbb R^2</M>. 
+			open unit squares with integer coordinate vertices. An alternative, and sometimes preferable, pure regular CW-structure on <M>\mathbb R^2</M> is one where the <M>2</M>-cells are all regular hexagons with sides of unit length. Any digital image can be thresholded to produce a black-white
+				image and this black-white image can naturally be regarded as a finite pure cellular subcomplex of either of the two proposed CW-structures on <M>\mathbb R^2</M>. 
 					 Analogously, thresholding can be used to represent <M>3</M>-dimensional greyscale images as finite pure cellular subspaces
 						 of cubical or permutahedral CW-structures on <M>\mathbb R^3</M>, and to represent RGB colour photographs as 
 							 analogous subcomplexes of <M>\mathbb R^5</M>. 
@@ -91,7 +91,7 @@ complex are "buckets" containing data points. A data point may reside in several
 							 <P/> In this section we list a few functions for performing basic operations on <M>n</M>-dimensional
 								 pure cubical and pure permutahedral finite subcomplexes <M>M</M> of <M>X=R^n</M>. We refer to <M>M</M> simply as a <E>pure complex</E>. In subsequent sections we demonstrate how these few functions on pure complexes allow for in-depth analysis of experimental data.
 
-								 <P/>(<B>Aside.</B> The basic operations could equally well be implemented for other CW-decompositions of <M>X=\mathbb R^n</M> such as the regular CW-decompositions arising as the tessellations by a fundamental domain of a Bieberbach group (=torsion free crytallographic group). Moreover, the basic operations could also be implemented for 
+								 <P/>(<B>Aside.</B> The basic operations could equally well be implemented for other CW-decompositions of <M>X=\mathbb R^n</M> such as the regular CW-decompositions arising as the tessellations by a fundamental domain of a Bieberbach group (=torsion free crystallographic group). Moreover, the basic operations could also be implemented for 
 									 other manifolds such as an <M>n</M>-torus <M>X=S^1\times S^1 \times \cdots \times S^1</M> or <M>n</M>-sphere <M>X=S^n</M> or for <M>X</M> the universal cover of some interesting hyperbolic <M>3</M>-manifold. An example use of the ambient manifold <M>X=S^1\times S^1\times S^1</M> could be for the construction of a cellular subspace recording the time of day, day of week and week of the year of crimes committed in a population.)
 
 									 <P/><B>Basic operations returning pure complexes.</B> ( Function descriptions   available <URL><Link>../doc/chap1_mj.html#X7FD50DF6782F00A0</Link><LinkText>here</LinkText></URL>.) 
@@ -101,7 +101,7 @@ complex are "buckets" containing data points. A data point may reside in several
 											 <Item><Code>PurePermutahedralComplex(binary array)</Code></Item>
 											 <Item> <Code>ReadImageAsPureCubicalComplex(file,threshold)</Code></Item>
 
-          <Item> <Code>ReadImageSquenceAsPureCubicalComplex(file,threshold)</Code></Item>
+          <Item> <Code>ReadImageSequenceAsPureCubicalComplex(file,threshold)</Code></Item>
 
 		  <Item><Code>PureComplexBoundary(M)</Code></Item>
 
@@ -124,7 +124,7 @@ complex are "buckets" containing data points. A data point may reside in several
 
 			 <P/><B>Basic operations returning filtered pure complexes.</B>
 			 <List>
-				 <Item> <Code>PureComplexThickeningFiltration(M,length)</Code></Item>
+				 <Item> <Code>ThickeningFiltration(M,length)</Code></Item>
 
 				 <Item> <Code>ReadImageAsFilteredPureCubicalComplex(file,length)</Code></Item>
 			 </List>
@@ -133,7 +133,7 @@ complex are "buckets" containing data points. A data point may reside in several
 <Section><Heading>Digital image analysis and persistent homology</Heading>
 
 <P/>The following example reads in a digital image as a filtered
-pure cubical complexex.
+pure cubical complex.
 The filtration is obtained by thresholding at a sequence of uniformly spaced values  on the greyscale range. The persistent homology of this filtered complex is calculated in degrees <M>0</M> and <M>1</M> and displayed as two barcodes.
 
 <Example>
@@ -223,7 +223,7 @@ of filtration length 40 say, and observe the degree zero persistent
 <P/>
 	The  pure cubical complex <Code>W:=PureComplexComplement(FiltrationTerm(T,25))</Code> has the correct number of path 
 		components, namely <M>25</M>, but its path components are very much subsets of the regions in the image corresponding to coins. The complex <M>W</M> can be thickened repeatedly, subject to no two path components being allowed to merge, in order to obtain a
-			more realistic image segmentation with path components corresponding more closely to coins. This is done in the follow commands which use a makeshift
+			more realistic image segmentation with path components corresponding more closely to coins. This is done in the following commands which use a makeshift
 		function <Code>Basins(L)</Code> available <URL><Link>tutex/basins.g</Link><LinkText>here</LinkText>    </URL>. The commands essentially implement a standard watershed segmentation algorithm but do so by using the language of filtered pure cubical complexes.  
 
 			<Example>
@@ -298,7 +298,7 @@ The following commands use the thresholded gradient image to produce an outline 
 		  from
 		  the <URL><Link>http://www.ipol.im/pub/art/2014/74/FrechetAndConnectedCompDemo.tgz</Link><LinkText>online appendix</LinkText></URL> to the paper <Cite Key="coeurjolly"/>.
 
-		  <P/>The number of  distinct "light sources" in the image can be read from the countours. Alternatively, this number can be read directly from the barcode produced by the following commands.
+		  <P/>The number of  distinct "light sources" in the image can be read from the contours. Alternatively, this number can be read directly from the barcode produced by the following commands.
 
 			                    <Example>
 <#Include SYSTEM "tutex/4.18.txt">
@@ -313,12 +313,12 @@ The following commands use the thresholded gradient image to produce an outline 
 
 	  <P/>Here the command <Code>PersistentBettiNumbersAlt</Code> has been used. This command  is explained in the following section.
 
-	  <P/>The follwowing commands use a watershed method to partition the digital image into regions, one region per light source. 
+	  <P/>The following commands use a watershed method to partition the digital image into regions, one region per light source. 
 		  A makeshift
 		  function <Code>Basins(L)</Code>, available <URL><Link>tutex/basins.g</Link><LinkText>here</LinkText>    </URL>, is called.
 			  (The efficiency of 
 			  the example could be easily improved. For simplicity 
-			  it uses generic commands which, in principle, can be applied to cubical or permutarhedral complexes of higher dimensions.)
+			  it uses generic commands which, in principle, can be applied to cubical or permutahedral complexes of higher dimensions.)
 
 
 		                                              <Example>
@@ -347,9 +347,9 @@ The following commands use the thresholded gradient image to produce an outline 
 						\stackrel{\cong}{\rightarrow}
 						H_n(C_\ast Y_{k+1}, \mathbb F)</M>
 can be computed and the persistent homology can be derived from these homology homomorphisms.
-						This method is implemented in the function <Code>PersistentBettiNUmbersAlt(X,n,p)</Code> where <M>p</M> is the characteristic of the field, <M>n</M> is the homology degree, and <M>X</M> can be a filtered pure cubical complex, or a filtered simplicial complex, or a filtered regular CW complex, or indeed a filtered chain complex (represented in sparse form).
+						This method is implemented in the function <Code>PersistentBettiNumbersAlt(X,n,p)</Code> where <M>p</M> is the characteristic of the field, <M>n</M> is the homology degree, and <M>X</M> can be a filtered pure cubical complex, or a filtered simplicial complex, or a filtered regular CW complex, or indeed a filtered chain complex (represented in sparse form).
 							 This function incorporates the functions <Code>ContractedFilteredPureCubicalComplex(X)</Code> and
-							 <Code>ContractedFilteredRegularComplex(X)</Code> which respectively
+							 <Code>ContractedFilteredRegularCWComplex(X)</Code> which respectively
 								 input a filtered pure cubical complex and filtered regular CW-complex and return a filtered complex of the same data type in which each term of the output 
 								 filtration is
 								 a deformation retract of the corresponding term in the input filtration.
@@ -406,7 +406,7 @@ can be computed and the persistent homology can be derived from these homology h
 
 	It could be desirable to obtain explicit representatives of the  persistent homology generators  that "persist" through a 
 	significant sequence of filtration terms. There are two such generators in degree <M>1</M> and one such generator in degree <M>2</M>. The explicit representatives in degree <M>n</M> could consist of an inclusion of
-		pure cubical complexes <M>Y_n \subset X_{10}</M> for which the incuced homology
+		pure cubical complexes <M>Y_n \subset X_{10}</M> for which the induced homology
 			homomorphism <M>H_n(Y_n,\mathbb Z) \rightarrow H_n(X_{10},\mathbb Z)</M> is an isomorphism, and for which <M>Y_n</M> is minimal in the sense that its homotopy type changes if any one or more of its top dimensional cells are removed.
 				Ideally the space <M>Y_n</M> should be  "close to the original dataset" <M>X_0</M>. 
 					The following commands first construct an explicit degree <M>2</M> homology generator representative
@@ -443,7 +443,7 @@ can be computed and the persistent homology can be derived from these homology h
 		<!--		<Alt Only="HTML">&lt;img src="../gh-files/1v2x.png" align="center" height="500" alt="a protein backbone"/></Alt>
 -->
 
-	<P/>The next command reads in the pdb file for the  T.thermophilus 1V2X protein and represents it as a <M>3</M>-dimensional pure cubical complex <M>K</M>. A resolution of <M>r=5</M> is chosen and this results in a representation as a subcomplex <M>K</M> of an ambient rectangular box of volume equal to <M>184\times 186\times 294</M> unit cubes. The complex <M>K</M> should have the homotopy type of a circle and the protein backbone is a 1-dimenional curve that should lie  in <M>K</M>. The final command displays <M>K</M>.
+	<P/>The next command reads in the pdb file for the  T.thermophilus 1V2X protein and represents it as a <M>3</M>-dimensional pure cubical complex <M>K</M>. A resolution of <M>r=5</M> is chosen and this results in a representation as a subcomplex <M>K</M> of an ambient rectangular box of volume equal to <M>184\times 186\times 294</M> unit cubes. The complex <M>K</M> should have the homotopy type of a circle and the protein backbone is a 1-dimensional curve that should lie  in <M>K</M>. The final command displays <M>K</M>.
 
 		 <Example>
 <#Include SYSTEM "tutex/4.11.txt">
@@ -501,7 +501,7 @@ groups <M>H_1(Y(100,p), \mathbb Z)</M> shows that in most cases there is no tors
 
 <P/>Similar commands for <M>Y(75,p)</M> suggest a phase transition at around <M>p=0.035</M> in this case. The following commands compute <M>H_1(Y(75,p), \mathbb Z)</M>
 for <M>900</M> random <M>2</M>-complexes with <M>p</M> in a small interval around <M> 0.035</M> and, in each case where there is torsion, the torsion coefficients are stored in a list. The final command prints these lists -- all but one of which are of length <M>1</M>. For example, there is one <M>2</M>-dimensional simplicial complex on <M>75</M> vertices whose first homology contains the summand <M>\mathbb Z_{107879661870516800665161182578823128}</M>.
-The largest prime factor is <M>80555235907994145009690263</M> occuring in the summand
+The largest prime factor is <M>80555235907994145009690263</M> occurring in the summand
 <M>\mathbb Z_{259837760616287294231081766978855}</M>.
 <Example>
 <#Include SYSTEM "tutex/4.8.txt">

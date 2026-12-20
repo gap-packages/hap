@@ -1,12 +1,12 @@
 <Chapter><Heading>Parallel computation</Heading>
-<Section><Heading>An embarassingly parallel computation</Heading>
+<Section><Heading>An embarrassingly parallel computation</Heading>
 
 <P/>The following example creates fifteen child processes and uses them simultaneously to compute
 the second integral homology of each of the <M>2328</M>
 groups of order <M>128</M>. The final command shows that
 <P/><M>H_2(G,\mathbb Z)=\mathbb Z_2^{21}</M>
 <P/>for the <M>2328</M>-th group <M>G</M> in <B>GAP</B>'s library of small groups.
-	 The penulimate command shows that the parallel computation achieves a speedup of 10.4 .
+	 The penultimate command shows that the parallel computation achieves a speedup of 10.4 .
 
 <Example>
 <#Include SYSTEM "tutex/10.1.txt">
@@ -16,7 +16,7 @@ groups of order <M>128</M>. The final command shows that
 six core functions for parallel computation. 
 </Section>
 
-<Section><Heading>A non-embarassingly parallel computation</Heading>
+<Section><Heading>A non-embarrassingly parallel computation</Heading>
 
 <P/>The following commands use  core functions to compute the product <M>A=M\times N</M>  of two random matrices by distributing the work over two processors.
 
@@ -35,7 +35,7 @@ six core functions for parallel computation.
 
 	<Section><Heading>Parallel persistent homology</Heading>
 
-		Section <Ref Sect="secAltPersist"/> illustrates an alternative method of computing the persitent Betti numbers 
+		Section <Ref Sect="secAltPersist"/> illustrates an alternative method of computing the persistent Betti numbers 
 of a filtered pure cubical complex. 
 The method lends itself to parallelisation. 
 			However, the following parallel computation of  persistent Betti numbers achieves only a speedup of <M>1.5</M> due to a significant time spent transferring data structures between processes. On the other hand, the persistent Betti 
@@ -66,7 +66,7 @@ The method lends itself to parallelisation.
 							and the cell/basis element <M>e^{n-1}_1</M> is rewritten as
 
 							<P/><M>	e^{n-1}_1 = -a_1^{-1}(  a_2e^{n-1}_2 + ... + a_te^{n-1}_t )  .</M>
-							<P/> The pair <M>(e^n,e^{n-1}_1)</M> can be viewed as a <E>simple homotopy collapse</E> <M>e^n\searrow e^{n-1}_1</M> <Cite Key="WSHT"/>, or a <E>marked face</E> <M>e^{n-1}_1</M> of an <M>n</M>-cell <M>e^n</M> in the theory of Poly T-complexes <Cite Key="POLYT"/><Cite Key="POLYTP"/>, or part of a <E>collapsing scheme</E> in the geometry of rewriting systems <Cite Key="Brown1DVF"/>, <Cite Key="Brown2DVF"/>, or a <E>discrete vector</E> <M>e^{n-1} \rightarrow e^n</M> in discrete Morse theory <Cite Key="DMTF"/>, or an <E>acyclic matching</E> <M>(e^n,e^{n-1}_1)</M> in algebraic Morse theory <Cite Key="kozlov"/><Cite Key="Welk"/><Cite Key="emil"/>, or an <E>homology reduction</E> in effective homology <Cite Key="kenzo"/>, or as a quotient map of free chain complexes <M>f_\ast\colon C^X_\ast \twoheadrightarrow C^{XX}_\ast = C^X_\ast/\langle e^n, d(e^n)\rangle</M> with <M>f_\ast</M>  a quasi-isomorphism since its kernel is an acyclic summand thanks to <M>a_1</M> being a unit. The elimination of pairs can be repeated until no pair with <M>a_1</M> a unit exists. The contracting homotopies on resolutions constructed using <Code>ResolutionFiniteGroup(G,n)</Code> <Cite Key="Ell2004"/> 
+							<P/> The pair <M>(e^n,e^{n-1}_1)</M> can be viewed as a <E>simple homotopy collapse</E> <M>e^n\searrow e^{n-1}_1</M> <Cite Key="WSHT"/>, or a <E>marked face</E> <M>e^{n-1}_1</M> of an <M>n</M>-cell <M>e^n</M> in the theory of Poly T-complexes <Cite Key="POLYT"/><Cite Key="POLYTP"/>, or part of a <E>collapsing scheme</E> in the geometry of rewriting systems <Cite Key="Brown1DVF"/>, <Cite Key="Brown2DVF"/>, or a <E>discrete vector</E> <M>e^{n-1} \rightarrow e^n</M> in discrete Morse theory <Cite Key="DMTF"/>, or an <E>acyclic matching</E> <M>(e^n,e^{n-1}_1)</M> in algebraic Morse theory <Cite Key="kozlov"/><Cite Key="Welk"/><Cite Key="emil"/>, or a <E>homology reduction</E> in effective homology <Cite Key="kenzo"/>, or as a quotient map of free chain complexes <M>f_\ast\colon C^X_\ast \twoheadrightarrow C^{XX}_\ast = C^X_\ast/\langle e^n, d(e^n)\rangle</M> with <M>f_\ast</M>  a quasi-isomorphism since its kernel is an acyclic summand thanks to <M>a_1</M> being a unit. The elimination of pairs can be repeated until no pair with <M>a_1</M> a unit exists. The contracting homotopies on resolutions constructed using <Code>ResolutionFiniteGroup(G,n)</Code> <Cite Key="Ell2004"/> 
 								arise from such a procedure with <M>X</M> the cellular chain complex of a (non-regular) CW complex and <M>XX</M>  the chain complex of a point. 
 
 	<P/>
@@ -119,7 +119,7 @@ Claude wrote a totally new implementation for arbitrary chain complexes of free 
 <Subsection><Heading>Resulting modification to HAP</Heading>
 	In version 1.80 of HAP the default functionality of <Code>ContractedComplex(X)</Code> has changed slightly. The functionality is unchanged if <M>X</M> is a regular CW-complex or a free <M>\mathbb ZG</M>-resolution. The <Code>read.g</Code> file in HAP now has two master copies: <Code>readOriginal.g</Code>
 		and <Code>readAIE.g</Code>.
-			The functionality is unchanged if <Code>read.g</Code> equals the first of these. But if <M>X</M> is a chain complex and if <Code>read.g</Code> equals the second master copy, and this is the default setting, then the Claude AI generated lazy code discussed in the preceeding section is used to reduce the chain complex.  However, for <M>X</M> a chain complex and <M>r</M> a positive integer or <M>r=\infty</M>,  the command <Code>ContractedComplex(X,r)</Code> runs the original eager code and only eliminates a pair <M>(e^n,e^{n-1})</M> if the number of cells in the boundary <M>d(e^n)</M> counted with multiplicity is no greater than <M>r</M>.   
+			The functionality is unchanged if <Code>read.g</Code> equals the first of these. But if <M>X</M> is a chain complex and if <Code>read.g</Code> equals the second master copy, and this is the default setting, then the Claude AI generated lazy code discussed in the preceding section is used to reduce the chain complex.  However, for <M>X</M> a chain complex and <M>r</M> a positive integer or <M>r=\infty</M>,  the command <Code>ContractedComplex(X,r)</Code> runs the original eager code and only eliminates a pair <M>(e^n,e^{n-1})</M> if the number of cells in the boundary <M>d(e^n)</M> counted with multiplicity is no greater than <M>r</M>.   
 </Subsection>
 
 </Section>

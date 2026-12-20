@@ -12,7 +12,7 @@ The following uses discrete Morse theory to construct a resolution.
 <#Include SYSTEM "tutex/14.1A.txt">
 </Example>
 
-	This function was modified in HAP-1.80 and the older implementation is now available as <Code>ResolutionFiniteGroup_alt</Code>.  The new version uses a slightly more accurate cost measurement (incorporating algebraic cancellations when measuring the length of a word) when deciding where to add each new generator. Consequently the ranks, boundaries and contracting homotopies differ between the two versions. A third version <Code>ResolutionFiniteGroup_alt2</Code> is also available, but this version essentialy just removes some implementation
+	This function was modified in HAP-1.80 and the older implementation is now available as <Code>ResolutionFiniteGroup_alt</Code>.  The new version uses a slightly more accurate cost measurement (incorporating algebraic cancellations when measuring the length of a word) when deciding where to add each new generator. Consequently the ranks, boundaries and contracting homotopies differ between the two versions. A third version <Code>ResolutionFiniteGroup_alt2</Code> is also available, but this version essentially just removes some implementation
 		inefficiencies from the original code. A performance analysis of the original and newest versions, as well as of some other resolution constructions, is available at <Cite Key="moetabei"/>. 
 
 		<Example>
@@ -42,21 +42,21 @@ is periodic of period <M>4</M> can be confirmed by
 This periodic resolution for <M>D_3</M> can be found in a paper by R. Swan
 <Cite Key="swan2"/>. The resolution was proved for arbitrary <M>D_{2k+1}</M>
 by Irina Kholodna <Cite Key="kholodna"/> (Corollary 5.5)
- and is the cellular chain complex of the universal cover of a CW-complex <M>X</M> with two cells in dimensions <M>1, 2 \bmod 4</M> and one cell in dimensions <M>0,3 \bmod 4</M>. The <M>2</M>-skelecton is the <M>2</M>-complex for the given presentation of <M>D_{2k+1}</M> and an attaching map for the <M>3</M>-cell is represented as follows.
+ and is the cellular chain complex of the universal cover of a CW-complex <M>X</M> with two cells in dimensions <M>1, 2 \bmod 4</M> and one cell in dimensions <M>0,3 \bmod 4</M>. The <M>2</M>-skeleton is the <M>2</M>-complex for the given presentation of <M>D_{2k+1}</M> and an attaching map for the <M>3</M>-cell is represented as follows.
 
 <P/>
 <Alt Only="HTML">&lt;img src="images/syzygyjsc.jpg" align="center" height="300" alt="homotopical syzygy"/></Alt>
 <P/>
-A slightly different periodic resolution for <M>D_{2k+1}</M> has been obtain more recently by FEA Johnson <Cite Key="johnson"/>. Johnson's resolution has two free generators in each degree. Interestingly, running the following code for many values of <M>k &gt;1</M> seems to produce a periodic resolution with  two free generators in each degree for most values of <M>k</M>.
+A slightly different periodic resolution for <M>D_{2k+1}</M> has been obtained more recently by FEA Johnson <Cite Key="johnson"/>. Johnson's resolution has two free generators in each degree. Interestingly, running the following code for many values of <M>k &gt;1</M> seems to produce a periodic resolution with  two free generators in each degree for most values of <M>k</M>.
 
 <Example>
 <#Include SYSTEM "tutex/14.2b.txt">
 </Example>
 
 <P/>The performance of the
-	function <Code>ResolutionSmallGroup(G,n)</Code> is very sensistive to the choice of presentation for the input group <M>G</M>. If <M>G</M> 
+	function <Code>ResolutionSmallGroup(G,n)</Code> is very sensitive to the choice of presentation for the input group <M>G</M>. If <M>G</M> 
 		is an fp-group then the defining presentation for <M>G</M> is used. If <M>G</M>
-			is a permutaion group or finite matrix group then <B>GAP</B> functions are invoked to find a presentation for <M>G</M>. The following commands use a geometrically derived presentation for <M>SL(2,5)</M> as input in order to obtain the first few terms of a periodic resolution for this group of period <M>4</M>.
+			is a permutation group or finite matrix group then <B>GAP</B> functions are invoked to find a presentation for <M>G</M>. The following commands use a geometrically derived presentation for <M>SL(2,5)</M> as input in order to obtain the first few terms of a periodic resolution for this group of period <M>4</M>.
 				<Example>
 <#Include SYSTEM "tutex/14.2c.txt">
 </Example>
@@ -103,7 +103,7 @@ used in the resolution depends on the choice of vector <M>v\in \mathbb R^n</M>. 
 
 
 <Section Label="sectFinitepGroups"><Heading>Minimal resolutions for finite <M>p</M>-groups over <M>\mathbb F_p</M></Heading>
-The following uses linear algebra to construct a minimal free <M>\mathbb F_pG</M>-resolution of the trivial module <M>\mathbb F</M>.
+The following uses linear algebra to construct a minimal free <M>\mathbb F_pG</M>-resolution of the trivial module <M>\mathbb F_p</M>.
 
 <Example>
 <#Include SYSTEM "tutex/14.16.txt">
@@ -231,13 +231,13 @@ domain and resolution for <M>G</M> can be obtained by changing the choice of vec
 </Alt>
 
 <P/> A higher dimensional example is handled in the next session. A list of the <M>62</M> 
-<M>7</M>-dimensional Hantze-Wendt Bieberbach groups is loaded and a resolution is computed for the first group in the list.
+<M>7</M>-dimensional Hantzsche-Wendt Bieberbach groups is loaded and a resolution is computed for the first group in the list.
 
 <Example>
 <#Include SYSTEM "tutex/14.13a.txt">
 </Example>
 
-<P/>The homological perturbation techniques needed to extend this method to crystallographic groups acting non-freely on <M>\mathbb R^n</M> has not yet been implemenyed. This is on the TO-DO list.
+<P/>The homological perturbation techniques needed to extend this method to crystallographic groups acting non-freely on <M>\mathbb R^n</M> have not yet been implemented. This is on the TO-DO list.
 </Section>
 
 <Section><Heading>Resolutions for arbitrary crystallographic groups</Heading>
@@ -313,10 +313,10 @@ for <M>G=SL_2(\mathbb Z[1/6])</M>.
 </Section>
 
 <Section><Heading>Resolutions for selected groups 
-<M>G=SL_2( {\mathcal O}(\mathbb Q(\sqrt{d}) )</M></Heading>
+<M>G=SL_2( {\mathcal O}(\mathbb Q(\sqrt{d})) )</M></Heading>
 
 The following uses finite "Voronoi complexes" and homological perturbation to construct a resolution
-for <M>G=SL_2({\mathcal O}(\mathbb Q(\sqrt{-5}))</M>. The finite complexes were contributed independently by A. Rahm, M. Dutour-Scikiric and S. Schoenenbeck and are stored in the folder <Code>~pkg/Hap1.v/lib/Perturbations/Gcomplexes</Code>.
+for <M>G=SL_2({\mathcal O}(\mathbb Q(\sqrt{-5})))</M>. The finite complexes were contributed independently by A. Rahm, M. Dutour Sikiric and S. Schoennenbeck and are stored in the folder <Code>~pkg/Hap1.v/lib/Perturbations/Gcomplexes</Code>.
 
 <Example>
 <#Include SYSTEM "tutex/14.22.txt">
@@ -325,10 +325,10 @@ for <M>G=SL_2({\mathcal O}(\mathbb Q(\sqrt{-5}))</M>. The finite complexes were 
 </Section>
 
 <Section><Heading>Resolutions for selected groups
-<M>G=PSL_2( {\mathcal O}(\mathbb Q(\sqrt{d}) )</M></Heading>
+<M>G=PSL_2( {\mathcal O}(\mathbb Q(\sqrt{d})) )</M></Heading>
 
 The following uses finite "Voronoi complexes" and homological perturbation to construct a resolution
-for <M>G=PSL_2({\mathcal O}(\mathbb Q(\sqrt{-11}))</M>. The finite complexes were contributed independently by A. Rahm, M. Dutour-Scikiric and S. Schoenenbeck and are stored in the folder <Code>~pkg/Hap1.v/lib/Perturbations/Gcomplexes</Code>.
+for <M>G=PSL_2({\mathcal O}(\mathbb Q(\sqrt{-11})))</M>. The finite complexes were contributed independently by A. Rahm, M. Dutour Sikiric and S. Schoennenbeck and are stored in the folder <Code>~pkg/Hap1.v/lib/Perturbations/Gcomplexes</Code>.
 
 <Example>
 <#Include SYSTEM "tutex/14.23.txt">
@@ -340,7 +340,7 @@ for <M>G=PSL_2({\mathcal O}(\mathbb Q(\sqrt{-11}))</M>. The finite complexes wer
 </Heading>
 
 The following uses finite "Voronoi complexes" and homological perturbation to construct a resolution
-for <M>G=PSL_4(\mathbb Z)</M>. The finite complexes were contributed by  M. Dutour-Scikiric  and are stored in the folder <Code>~pkg/Hap1.v/lib/Perturbations/Gcomplexes</Code>.
+for <M>G=PSL_4(\mathbb Z)</M>. The finite complexes were contributed by  M. Dutour Sikiric  and are stored in the folder <Code>~pkg/Hap1.v/lib/Perturbations/Gcomplexes</Code>.
 
 <Example>
 <#Include SYSTEM "tutex/14.24.txt">
@@ -355,7 +355,7 @@ The next commands first construct the congruence subgroup
 <M>\Gamma_0(I)</M> of index <M>144</M> in <M>SL_2({\cal O}\mathbb Q(\sqrt{-2}))</M> for the ideal <M>I</M> in <M>{\cal O}\mathbb Q(\sqrt{-2})</M> generated by
 <M>4+5\sqrt{-2}</M>.
  The commands then compute a resolution for the congruence subgroup
-<M>G=\Gamma_0(I) \le SL_2({\cal O}\mathbb Q(\sqrt{-2}))</M>
+<M>G=\Gamma_0(I) \le SL_2({\cal O}\mathbb Q(\sqrt{-2}))</M>.
 
 
 <Example>
@@ -368,7 +368,7 @@ The next commands first construct the congruence subgroup
 </Heading>
 
 The next commands construct a resolution <M>R_\ast</M> 
-for the symmetric group <M>S_5</M> and convert it to a resolution <M>S_\ast</M> for the finite index subgroup <M>A_4 &lt; S_5</M>. An heuristic algorithm is applied to <M>S_\ast</M> in the hope of obtaining 
+for the symmetric group <M>S_5</M> and convert it to a resolution <M>S_\ast</M> for the finite index subgroup <M>A_4 &lt; S_5</M>. A heuristic algorithm is applied to <M>S_\ast</M> in the hope of obtaining 
 a smaller resolution <M>T_\ast</M> for the alternating group <M>A_4</M>.
 
 <Example>
