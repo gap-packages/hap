@@ -25,4 +25,27 @@ gap> mat(2)*mat(1);
 [ [ 0, 0, 0 ] ]
 gap> List([1,2],n->RankMat(mat(n)));
 [ 2, 1 ]
+
+# The Borel-Serre complex has several orbits of cells in a dimension, and
+# edges whose stabilizer reverses them.
+gap> R:=ContractibleGcomplex("BorelSerreSL2Z");;
+gap> List([0..2],R!.dimension);
+[ 2, 3, 1 ]
+gap> G:=HAP_CongruenceSubgroupGamma0(5);;
+gap> S:=NonFreeResolutionFiniteSubgroup(R,G);;
+gap> List([0..2],S!.dimension);
+[ 8, 16, 6 ]
+
+# The sum of 1/|stabilizer| over the cells is multiplied by the index.
+gap> mass:=function(C,n) return Sum([1..C!.dimension(n)],
+> k->1/Order(C!.stabilizer(n,k))); end;;
+gap> ForAll([0..2],n->mass(S,n)=6*mass(R,n));
+true
+gap> ForAll([0..2],n->ForAll([1..S!.dimension(n)],
+> k->ForAll(S!.boundary(n,k),x->S!.elts[x[2]] in G)));
+true
+
+# Gamma_0(5) modulo -1 is the free product C2*C2*Z.
+gap> Homology(TensorWithIntegers(FreeGResolution(S,2)),1);
+[ 2, 4, 0 ]
 gap> STOP_TEST( "tst.tst", 1000 );
