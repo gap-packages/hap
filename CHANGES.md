@@ -10,6 +10,9 @@ This file describes changes in the HAP package.
 - Update the method for congruence subgroups of SL(2,Z) of composite level
   (#160)
 - Require the congruence package
+- Fix an error with GAP 4.17 in `HAPCongruenceSubgroupGamma0`,
+  `HAPCongruenceSubgroupGamma0_alt` and
+  `HAPIntersectionConjugatedCongruenceSubgroup` (#181)
 - Fix `Bockstein(C,n,p)` for a chain complex `C`, which always raised an error
 
 ## 1.79 (2026-09-01)

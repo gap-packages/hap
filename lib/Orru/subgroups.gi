@@ -166,9 +166,8 @@ function(n,m)
     G!.ambientGenerators:=[S,S*U];
     G!.transversal:=List([1..Length(ProjLine.Reps)],i->CosetOfInt(i)^-1);
 
-    G := ObjectifyWithAttributes(G, TypeObj(G),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     return G;
 end);
@@ -286,9 +285,8 @@ function(n,m)
     G!.ambientGenerators:=[S,S*U];
     G!.transversal:=List([1..Length(ProjLine)],i->CosetOfInt(i)^-1);
 
-    G := ObjectifyWithAttributes(G, TypeObj(G),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     return G;
 end);
@@ -440,9 +438,8 @@ function(n,m)
     G!.ambientGroup:=sl;
     G!.transversal:=List([1..Length(ProjPlane.Reps)],i->CosetOfInt(i)^-1);
 
-    G := ObjectifyWithAttributes(G, TypeObj(G),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     return G;
 end);
@@ -484,7 +481,7 @@ InstallMethod( HAPIntersectionConjugatedCongruenceSubgroup,
 function(H,g)
     local G,gg,membership,membershipLight;
 
-    G  := HAP_GenericCongruenceSubgroup("any name", H!.DimensionOfMatrixGroup, H!.ringOfIntegers, fail);
+    G  := HAP_GenericCongruenceSubgroup("any name", DimensionOfMatrixGroup(H), H!.ringOfIntegers, fail);
     G!.fam:=H!.fam;
 
     gg:=g^-1;
@@ -503,9 +500,8 @@ function(H,g)
     G!.ambientGroup:= H!.ambientGroup;
     G!.transversal:= fail;
 
-    G := ObjectifyWithAttributes(G, TypeObj(H),
-        IsIntegerMatrixGroup, true,
-        IsFinite, false);
+    SetIsIntegerMatrixGroup(G, true);
+    SetIsFinite(G, false);
 
     HAP_TransversalCongruenceSubgroupInAmbientGroupSlow(G!.ambientGroup,G);
 
