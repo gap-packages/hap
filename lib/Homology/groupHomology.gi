@@ -461,7 +461,6 @@ return HomologySpaceGroup(); fi;
 if IsFinite(G) then
 
    if (Order(G) mod SmallestRootInt(p)) <> 0 then return []; fi;
-   fi;
 
    if IsAbelian(G) then
       return HomologyAbelianGroup(); 
