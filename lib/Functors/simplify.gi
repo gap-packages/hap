@@ -57,10 +57,9 @@ ZeroCells:=[1..C!.dimension(0)];
 
 for n in [1..Length(C)] do
 for k in [1..C!.dimension(n)] do
-#bounds[n][k]:=NormForm(1*C!.boundary(n,k));
-bounds[n][k]:=C!.boundary(n,k);
-if not IsSortedList(bounds[n][k]) then bounds[n][k]:=NormForm(bounds[n][k]); fi;
-#WARNING: I suppose bounds[n][k] could be sorted but yet not in normal form!!!
+#Replace removes entries from bounds[n][k], so copy the list of C. Its entries
+#[generator, coefficient] are not changed.
+bounds[n][k]:=NormForm(ShallowCopy(C!.boundary(n,k)));
 od;
 od;
 
