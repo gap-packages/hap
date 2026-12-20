@@ -110,12 +110,98 @@ end);
 ########################################
 
 ########################################
+#Let K be the pure cubical complex with binary array A. If, in some face of a
+#2x...x2 block of cubes, K or its complement consists of two antipodal cubes,
+#then the closure of the complement is joined at a cell of K. Up to dimension 3
+#this is the only way in which this closure fails to be homotopy equivalent to
+#the complement.
+#
+#Where such a pair lies across the hyperplane between two slices of A, insert
+#the union of these slices between them. This stretches space along one axis,
+#which does not change the homotopy type of the complement.
+BindGlobal("HAP_UnpinchedArray",
+function(A)
+local dim, vertices, pairs, p, q, face, Codes, codes, CodesOfSlices,
+      IsPinched, Join, Stretch, k, pinched, finished;
+
+dim:=ArrayDimension(A);
+vertices:=Tuples([0,1],dim);
+
+#pairs[k] describes the antipodal pairs p,q on different sides of axis k.
+pairs:=List([1..dim],k->[]);
+for p in [1..Length(vertices)] do
+for q in [p+1..Length(vertices)] do
+face:=Filtered([1..Length(vertices)],r->ForAll([1..dim],
+      k->vertices[r][k] in [vertices[p][k],vertices[q][k]]));
+if Length(face)>2 then
+for k in Filtered([1..dim],k->vertices[p][k]<>vertices[q][k]) do
+Add(pairs[k],[p,q,Difference(face,[p,q])]);
+od;
+fi;
+od;
+od;
+
+#The entries of each block as the binary digits of an integer.
+Codes:=function(B,n)
+if n>1 then B:=List(B,b->Codes(b,n-1)); fi;
+return List([1..Length(B)-1],i->B[i]+2^(2^(n-1))*B[i+1]);
+end;
+
+#The i-th entry is the set of codes of the blocks in position i of axis k.
+CodesOfSlices:=function(C,k)
+local L;
+if k=1 then return List(C,c->Set(Flat([c]))); fi;
+L:=List(C,c->CodesOfSlices(c,k-1));
+return List([1..Length(L[1])],i->Union(List(L,x->x[i])));
+end;
+
+IsPinched:=function(code,k)
+local x;
+x:=List([1..Length(vertices)],i->Int(code/2^(i-1)) mod 2);
+return ForAny(pairs[k],t->x[t[1]]=x[t[2]] and ForAll(t[3],r->x[r]<>x[t[1]]));
+end;
+
+Join:=function(B,C)
+if IsList(B) then return List([1..Length(B)],i->Join(B[i],C[i])); fi;
+return Maximum(B,C);
+end;
+
+Stretch:=function(B,k,positions)
+local C, i;
+if k>1 then return List(B,b->Stretch(b,k-1,positions)); fi;
+C:=[];
+for i in [1..Length(B)] do
+Add(C,B[i]);
+if i in positions then Add(C,Join(B[i],B[i+1])); fi;
+od;
+return C;
+end;
+
+codes:=Codes(A,dim);
+repeat
+finished:=true;
+for k in [1..dim] do
+pinched:=PositionsProperty(CodesOfSlices(codes,k),
+         s->ForAny(s,code->IsPinched(code,k)));
+if Length(pinched)>0 then
+A:=Stretch(A,k,pinched);
+codes:=Codes(A,dim);
+finished:=false;
+fi;
+od;
+until finished;
+
+return A;
+end);
+########################################
+
+########################################
 InstallGlobalFunction(KnotGroup,
 function(K)
 local C,Y,G, PureComp, PureCompToReg;
 
 if IsHapPureCubicalComplex(K) then
-C:=PureCubicalComplex(FrameArray(K!.binaryArray));
+C:=PureCubicalComplex(HAP_UnpinchedArray(FrameArray(K!.binaryArray)));
 PureCompToReg:=CubicalComplexToRegularCWComplex;
 PureComp:=PureCubicalComplex; fi;
 
@@ -392,6 +478,10 @@ gen:=LaurentPolynomialByCoefficients(FamilyObj(1),[1],1);
 if IsHapPureCubicalComplex(GG) or IsHapPurePermutahedralComplex(GG) then
 if PathComponentOfPureComplex(GG,0)=1 then
 G:=KnotGroup(GG);
+if not AbelianInvariants(G)=[0] then
+Print("The complex is not a knot.\n");
+return fail;
+fi;
 else
 Print("The Alexander polynomial is implemented only for knots.\n");
 return fail;
