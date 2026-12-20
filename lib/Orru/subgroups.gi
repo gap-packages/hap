@@ -484,7 +484,7 @@ InstallMethod( HAPIntersectionConjugatedCongruenceSubgroup,
 function(H,g)
     local G,gg,membership,membershipLight;
 
-    G  := HAP_GenericCongruenceSubgroup("any name", H!.DimensionOfMatrixGroup, H!.ringOfIntegers, fail);
+    G  := HAP_GenericCongruenceSubgroup("any name", DimensionOfMatrixGroup(H), H!.ringOfIntegers, fail);
     G!.fam:=H!.fam;
 
     gg:=g^-1;

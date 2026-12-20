@@ -85,7 +85,7 @@ local
     G:=AffineCrystGroup(gens);
     SbGrp:=TranslationSubGroup(G);
     Bt:=G!.TranslationBasis;
-    n:=G!.DimensionOfMatrixGroup-1;
+    n:=DimensionOfMatrixGroup(G)-1;
     P:=PointGroup(G);
 
     if not StructureDescription(P) in SubgroupsOfAutCube[n-1] then
