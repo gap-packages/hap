@@ -197,17 +197,26 @@ end);
 InstallGlobalFunction(CompositionOfFpGModuleHomomorphisms,
 function(g,f)			#homomorphisms f:L->M, g:M->N
 local 
-	fg, Imagef;
+	M, N, gens, Ggens, Gimages, h;
 
 if not Source(g)=Target(f) then
 Print("Homomorphisms can't be composed.\n");
 return fail; fi;
 
-Imagef:=VectorsToFpGModuleWords(f!.target,f!.matrix);
+# Write each f(l) as a combination of the G-translates h*m of the
+# generators m of M; g maps h*m to h*g(m).
+M:=Source(g);
+N:=Target(g);
+gens:=GeneratorsOfFpGModule(M);
+Ggens:=[];
+Gimages:=[];
+for h in M!.group do
+Append(Ggens,M!.action(h,gens));
+Append(Gimages,N!.action(h,g!.matrix));
+od;
 
-return Imagef; 
-
-#OBVIOUSLY TO BE FINISHED
+return FpGModuleHomomorphismNC(Source(f),N,
+	List(f!.matrix,v->SolutionMat(Ggens,v)*Gimages));
 
 end);
 #####################################################################
