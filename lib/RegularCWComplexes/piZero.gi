@@ -116,7 +116,7 @@ L[i]:=PiZero(SymmetricMatrixToGraph(A,(i-1)*n));;
 od;
 
 Inv:=List(L,l->function(i) return l[2](i); end);
-L:=List(Inv,x->Classify([1..5],x));
+L:=List(Inv,x->Classify([1..Length(A)],x));
 
 D:=List([1..Length(L)-1],l->
         List(L[l],x->PositionProperty(L[l+1],y->x[1] in y)));

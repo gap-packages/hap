@@ -1485,11 +1485,11 @@ InstallOtherMethod(PersistentBettiNumbers,
 "Betti number of a  filtered chain complex",
 [IsHapFilteredChainComplex,IsInt],
 function(C,n)
-if EvaluateProperty(C,"charactieristic")<>0 then return 
-PersistentBettiNumbers(C,n,EvaluateProperty(C,"charactieristic"));;
+if EvaluateProperty(C,"characteristic")<>0 then return 
+PersistentBettiNumbers(C,n,EvaluateProperty(C,"characteristic"));;
  fi; #March 2026
 return PersistentBettiNumbers(
-FilteredChainComplexToFilteredSparseChainComplex(C),n,EvaluateProperty(C,"charactieristic"));
+FilteredChainComplexToFilteredSparseChainComplex(C),n);
 end);
 ##########################################################
 ##########################################################
@@ -1500,7 +1500,7 @@ InstallOtherMethod(PersistentBettiNumbers,
 "Betti number of a  filtered chain complex",
 [IsHapFilteredChainComplex,IsInt,IsInt],
 function(C,n,prime)
-if EvaluateProperty(C,"charactieristic")<>0 then return 
+if EvaluateProperty(C,"characteristic")<>0 then return 
 PersistentHomologyOfFilteredChainComplex(C,n,prime);;
  fi; #March 2026
 

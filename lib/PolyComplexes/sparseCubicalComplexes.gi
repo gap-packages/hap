@@ -373,12 +373,27 @@ end);
 #################################################################
 InstallGlobalFunction(FilteredChainComplexToFilteredSparseChainComplex,
 function(C)
-local Boundary;
+local Boundary, FilteredDimension, final;
+
+# The terms of C are numbered from 0 and may be spanned by the last generators.
+# Those of a sparse complex are numbered from 1 and spanned by the first ones.
+final:=EvaluateProperty(C,"initial_inclusion")=false;
+
+########################
+FilteredDimension:=function(r,n)
+if n=0 then return C!.dimension(0); fi;  #as in PersistentHomologyOfFilteredChainComplex
+return C!.filteredDimension(r-1,n);
+end;
+########################
 
 ########################
 Boundary:=function(n,k)
 local v,i,bnd;
+if final then
+v:=Reversed(C!.boundary(n,C!.dimension(n)+1-k));
+else
 v:=C!.boundary(n,k);
+fi;
 bnd:=[];
 
 for i in [1..Length(v)] do
@@ -396,12 +411,12 @@ Objectify(HapFilteredSparseChainComplex,
            rec(
            dimension:=C!.dimension,
            boundary:=Boundary,
-           filteredDimension:=C!.filteredDimension,
+           filteredDimension:=FilteredDimension,
            properties:=[
            ["length",EvaluateProperty(C,"length")],
            ["type","chainComplex"],
            ["characteristic",0],
-           ["filtration_length",EvaluateProperty(C,"filtration_length")]]
+           ["filtration_length",EvaluateProperty(C,"filtration_length")+1]]
            ));
 
 end);
