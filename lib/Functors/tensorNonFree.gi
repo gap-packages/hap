@@ -8,14 +8,35 @@ local
         Boundary,
         LengthC,
         TFSummands,
+        PreservesOrientation,
         returnvec,
         bound,
-        M, n, k, g, i, x, tmp, pos;
+        M, n, k, i, x;
 
 LengthC:=EvaluateProperty(R,"length");
 M:=[1..LengthC];
 TFSummands:=[];
 BoundaryRec:=[];
+
+##########################
+PreservesOrientation:=function(n,k)
+local g,pos;
+
+if IsBound(R!.rotationStabilizer) then
+return Order(R!.stabilizer(n,k)) = Order(R!.rotationStabilizer(n,k));
+fi;
+
+#The stabilizer acts on the orientation of the cell via a homomorphism to
+#{1,-1}, so it suffices to check generators.
+for g in GeneratorsOfGroup(R!.stabilizer(n,k)) do
+pos:=Position(R!.elts,g);
+if pos=fail then Add(R!.elts,g); pos:=Length(R!.elts); fi;
+if R!.action(n,k,pos)=-1 then return false; fi;
+od;
+
+return true;
+end;
+##########################
 
 #TFSummands[1]:=[1..R!.dimension(0)];
 for n in [0..LengthC] do
@@ -24,14 +45,7 @@ BoundaryRec[n]:=[];
 fi;
 TFSummands[n+1]:=[];
 for k in [1..R!.dimension(n)] do
-tmp:=true;
-#for g in Elements(R!.stabilizer(n,k)) do
-#pos := Position(R!.elts,g);
-#if pos=fail then Add(R!.elts,g); pos:=Length(R!.elts); fi;
-#if R!.action(n,k,pos)=-1 then tmp:=false; break; fi;
-#od;
-tmp:=  Order(R!.stabilizer(n,k)) = Order(R!.rotationStabilizer(n,k));
-if tmp then Add(TFSummands[n+1],k); fi;
+if PreservesOrientation(n,k) then Add(TFSummands[n+1],k); fi;
 od;
 od;
 
