@@ -13,7 +13,7 @@ if n <0 then return false; fi;
 if IsBound(C!.homologyExponent) and n>0        # H_0 is not finite
    and IsBoundGlobal("HAP_PrimePartsInstalled") then
 exp:=Factors(C!.homologyExponent);
-sexp:=Set(exp);
+sexp:=PrimeDivisors(C!.homologyExponent);
 H:=[];
 for p in sexp do
 Append(H,HomologyPrimePart(C,n,p,Length(Filtered(exp,x->x=p)) ));
