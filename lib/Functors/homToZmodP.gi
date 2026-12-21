@@ -33,8 +33,7 @@ n:=N+1;
 if n <0 then return false; fi;
 
 if n=0 then
-#return List([1..R!.dimesnion(1)],x->0); fi;		
-return [1..R!.dimesnion(1)]*0; fi;
+return [1..R!.dimension(0)]*(0*myOne); fi;
 
 if M[n]=n then 
    Mt:=[];

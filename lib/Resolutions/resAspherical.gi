@@ -20,10 +20,12 @@ F:=arg[1]; rels:=arg[2]; N:=arg[3];
          if Length(rels)>0 then G:=F/rels;
          else G:=F; fi;
 fi;
-if Length(arg)=2 then
+if Length(arg)<=2 then
 G:=arg[1]; 
 F:=FreeGroupOfFpGroup(G);
-rels:=RelatorsOfFpGroup(G); N:=arg[2];
+rels:=RelatorsOfFpGroup(G);
+if Length(arg)=2 then N:=arg[2]; 
+else N:=3; fi;  #enough for homology in degrees 0, 1 and 2
 fi;
 
 toggle:=false;

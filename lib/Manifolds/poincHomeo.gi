@@ -182,7 +182,7 @@ return Y!.Hurewicz1Cycles; fi;
 fg:=FundamentalGroupWithPathReps(Y);
 Loops:=fg!.loops;
 
-Y!.Hurewics1Cycles:=1*Loops;
+Y!.Hurewicz1Cycles:=1*Loops;
 return 1*Loops;
 end);
 ################################################

@@ -207,7 +207,7 @@ local
 	local	XC,XD,f;
 			
 		XC:=Cat1ToCM_Obj(fC!.source);
-		XD:=Cat1ToCM_Obj(fC!.tatget);
+		XD:=Cat1ToCM_Obj(fC!.target);
 		f:=fC!.mapping;
 		return Cat1ToCM_Morpre(XC,XD,f);	
 	end;
