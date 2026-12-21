@@ -39,7 +39,7 @@ homology
 <#Include SYSTEM "tutex/6.54.txt">
 </Example>
 
-For a non-cyclic finite monoid/group the least number of generators in degree <M>n</M> of the Anick resolution is <M>n+1</M>. But other resolutions can have fewer generators. Continuing with the <M>Q_8</M> example, the following commands produce a smaller resolution.
+For a non-cyclic finite monoid/group the least number of generators in degree <M>n</M> of the Anick resolution is <M>n+1</M>. But other resolutions can have fewer generators. Continuing with the <M>Q_4</M> example, the following commands produce a smaller resolution.
 
 	<Example>
 <#Include SYSTEM "tutex/6.55.txt">
@@ -373,9 +373,9 @@ For the ideal <M>I</M> in the ring of integers
 
 </Subsection>
 <Subsection Label="sectWRR"><Heading>A well-rounded retract</Heading>
-	In the preceding code  <M>K</M> is a representation of
+	In the following code  <M>K</M> is a representation of
 		a <M>3</M>-dimensional contractible regular CW-complex 
-			(a 'well-rounded retract') on which <M>SL_3(\mathbb Z)</M> acts by permuting cells and for which every cell stabilizer is a finite group. The following code shows that there is just one orbit of <M>3</M>-cells and displays the <M>1</M>-skeleton of the closure of a <M>3</M>-cell. (Further investigation of <M>K</M> shows that the 2-cells are either hexagonal or triangular. Each hexagonal <M>2</M>-cell is incident with three <M>3</M>-cells; each triangular <M>2</M>-cell is incident with four <M>3</M>-cells.)
+			(a 'well-rounded retract') on which <M>SL_3(\mathbb Z)</M> acts by permuting cells and for which every cell stabilizer is a finite group. The code shows that there is just one orbit of <M>3</M>-cells and displays the <M>1</M>-skeleton of the closure of a <M>3</M>-cell. (Further investigation of <M>K</M> shows that the 2-cells are either hexagonal or triangular. Each hexagonal <M>2</M>-cell is incident with three <M>3</M>-cells; each triangular <M>2</M>-cell is incident with four <M>3</M>-cells.)
 
 <Example>
         <#Include SYSTEM "tutex/6.37.txt">
@@ -612,7 +612,7 @@ in order to compute <M>H^\ast(G,\mathbb Z/q\mathbb Z)</M>.
 					The oriented <M>S^1</M> fibre bundle <M>Y_{hG} \longrightarrow BG</M> with Euler class <M>e\in H^2(BG,\mathbb Z)</M>
 						gives rise to the exact Gysin sequence
 				<P/><M> \cdots \rightarrow H^i(BG,\mathbb Z) \stackrel{\cup e}{\longrightarrow} H^{i+2}(BG,\mathbb Z) \rightarrow H^{i+2}(Y_{hG},\mathbb Z) \rightarrow H^{i+1}(BG,\mathbb Z) \rightarrow \cdots</M> .
-				<P/> Since <M>Y_{hG}</M> has trivial cohomology in degrees <M>>k+1</M> we obtain the periodicity of period <M>2</M>.
+				<P/> Since <M>Y_{hG}</M> has trivial cohomology in degrees <M>>k+2</M> we obtain the periodicity of period <M>2</M>.
 
 	</Subsection>
 
@@ -773,7 +773,7 @@ be a finitely generated free nilpotent group (of any class). Then the integral
                                                 group homology <M>H_n(G,\mathbb Z)</M> is isomorphic to the integral
 Lie algebra homology <M>H_n(L(G),\mathbb Z)</M> in  degrees <M>n=0, 1, 2, 3</M>.</E>
 
-	<P/>We should remark that experimentation on free nilpotent groups of class <M>\ge 4</M> has not yielded a group for which the isomorphism <M>H_n(G,\mathbb Z) \cong H_n(L(G),\mathbb Z)</M> fails. For instance, the isomorphism holds in degree <M>n=4</M> for the free nilpotent group of class 5 on two generators, and for the free nilpotent group of class 2 on four generators:
+	<P/>We should remark that experimentation on free nilpotent groups in degrees <M>n\ge 4</M> has not yielded a group for which the isomorphism <M>H_n(G,\mathbb Z) \cong H_n(L(G),\mathbb Z)</M> fails. For instance, the isomorphism holds in degree <M>n=4</M> for the free nilpotent group of class 5 on two generators, and for the free nilpotent group of class 2 on four generators:
 
 <Example>
 <#Include SYSTEM "tutex/6.30.txt">
@@ -786,7 +786,7 @@ Lie algebra homology <M>H_n(L(G),\mathbb Z)</M> in  degrees <M>n=0, 1, 2, 3</M>.
 There are various ways to represent a <M>\mathbb ZG</M>-module <M>A</M>
 with action <M>G\times A \rightarrow A, (g,a)\mapsto \alpha(g,a)</M>. 
 
-<P/>One possibility is to use the data type of a <E><M>G</M>-Outer Group</E> which involves three components: an <M>ActedGroup</M> <M>A</M>; an <M>Acting Group</M> <M>G</M>; a <M>Mapping</M> <M>(g,a)\mapsto \alpha(g,a)</M>.
+<P/>One possibility is to use the data type of a <E><M>G</M>-Outer Group</E> which involves three components: an <M>ActedGroup</M> <M>A</M>; an <M>ActingGroup</M> <M>G</M>; an <M>OuterAction</M> <M>(g,a)\mapsto \alpha(g,a)</M>.
 The following example uses this data type to compute the cohomology <M>H^4(G,A) =\mathbb Z_2 \oplus \mathbb Z_{10}</M> of the symmetric group <M>G=S_6</M> with coefficients in the integers <M>A=\mathbb Z</M> where odd permutations act non-trivially on <M>A</M>.
 
 <Example>
@@ -823,9 +823,9 @@ The following example
 <#Include SYSTEM "tutex/6.16B.txt">
 </Example>
 
-<P/>The following example constructs the Artin braid group <M>G=B_3</M> on three strings,
-	the surjection <M>G\twoheadrightarrow S_3</M>, 
-		a complex representation <M>S_3\rightarrow GL_2(\mathbb C)</M>
+<P/>The following example constructs the Artin braid group <M>G=B_4</M> on four strings,
+	the surjection <M>G\twoheadrightarrow S_4</M>, 
+		a complex representation <M>S_4\rightarrow GL_2(\mathbb C)</M>
 			and the composite representation <M>\rho\colon G\rightarrow GL_2(\mathbb C)</M>. The group
 			<M>G</M> acts on the vector space <M>V=\mathbb C\oplus \mathbb C</M> via <M>\rho</M>.
 				Then the dimensions of the cohomology groups <M>H^n(G,V)</M> are computed.
