@@ -22,4 +22,9 @@ gap> List([0..2],C!.dimension);
 [ 1, 1, 0 ]
 gap> List([0..2],n->Homology(C,n));
 [ 1, 1, 0 ]
+
+# the same group, from a complex that has rotation stabilizers
+gap> C:=TensorWithRationals(ContractibleGcomplex("SL(2,O-2)"));;
+gap> List([0..2],n->Homology(C,n));
+[ 1, 1, 0 ]
 gap> STOP_TEST( "tst.tst", 1000 );
