@@ -45,16 +45,8 @@ end);
 
 #####################################################################
 InstallGlobalFunction(NonFreeResolutionFiniteSubgroup,
-function(arg)
-local R, K;
-
-#The arguments are R,K or R,G,K where G is the group of R.
-#The group K can be given by a list of generators.
-R:=arg[1];
-K:=arg[Length(arg)];
-if IsList(K) then K:=Group(K); fi;
-
-return RestrictNonFreeResolution(R,K);
+function(R,H)
+return RestrictNonFreeResolution(R,H);
 end);
 #####################################################################
 

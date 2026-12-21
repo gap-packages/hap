@@ -107,10 +107,11 @@ t:=k*Order(G);
 
 ConvertToMatrixRep(M!.matrix);
 SE:=SemiEchelonMat(M!.matrix);
-Hds:=Filtered(SE.heads,i->(i>s));
+#The vectors of SE with head in column s or later span M_k.
+Hds:=Filtered(SE.heads{[s..Length(SE.heads)]},i->i>0);
 
 
-A:=List(M!.matrix{Hds}, v -> v{[s..t]});
+A:=List(SE.vectors{Hds}, v -> v{[s..t]});
 ConvertToMatrixRep(A);
 if not Length(A) =0 then
 A:=SemiEchelonMat(A).vectors;
@@ -197,17 +198,26 @@ end);
 InstallGlobalFunction(CompositionOfFpGModuleHomomorphisms,
 function(g,f)			#homomorphisms f:L->M, g:M->N
 local 
-	fg, Imagef;
+	M, N, gens, Ggens, Gimages, h;
 
 if not Source(g)=Target(f) then
 Print("Homomorphisms can't be composed.\n");
 return fail; fi;
 
-Imagef:=VectorsToFpGModuleWords(f!.target,f!.matrix);
+# Write each f(l) as a combination of the G-translates h*m of the
+# generators m of M; g maps h*m to h*g(m).
+M:=Source(g);
+N:=Target(g);
+gens:=GeneratorsOfFpGModule(M);
+Ggens:=[];
+Gimages:=[];
+for h in M!.group do
+Append(Ggens,M!.action(h,gens));
+Append(Gimages,N!.action(h,g!.matrix));
+od;
 
-return Imagef; 
-
-#OBVIOUSLY TO BE FINISHED
+return FpGModuleHomomorphismNC(Source(f),N,
+	List(f!.matrix,v->SolutionMat(Ggens,v)*Gimages));
 
 end);
 #####################################################################

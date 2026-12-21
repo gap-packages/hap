@@ -138,6 +138,21 @@ InstallMethod( \*,
     return HAPRingModIdealObj( FamilyObj( x ), x![1] * y );
     end );
 
+#Residues are stored as cyclotomics, so convert quadratic numbers first.
+InstallMethod( \*,
+    "for quadratic number and element in Z/nZ (ModulusRep)",
+    [IsHapQuadraticNumber, IsHAPRingModIdealObj and IsHAPIdealRep],
+    function( x, y )
+    return QuadraticNumberToCyclotomic( x ) * y;
+    end );
+
+InstallMethod( \*,
+    "for element in Z/nZ (ModulusRep) and quadratic number",
+    [IsHAPRingModIdealObj and IsHAPIdealRep, IsHapQuadraticNumber],
+    function( x, y )
+    return x * QuadraticNumberToCyclotomic( y );
+    end );
+
 
  
 InstallMethod( OneOp,

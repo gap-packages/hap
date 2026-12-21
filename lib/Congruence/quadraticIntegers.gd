@@ -48,6 +48,7 @@ DeclareRepresentation( "IsHapQuadraticNumberRep",
 HapQuadraticNumberFamily:=NewFamily( "HapQuadraticNumberFamily",
                                    #IsHapQuadraticNumber,
                                    IsHapQuadraticNumber);
+SetCharacteristic(HapQuadraticNumberFamily,0);
 
 HapQuadraticNumber:=NewType(HapQuadraticNumberFamily,IsHapQuadraticNumberRep);
 

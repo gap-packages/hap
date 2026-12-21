@@ -247,7 +247,7 @@ rec( properties:=StructuralCopy(C!.properties) ));
 
 ######################
 D!.dimension:=function(n)
-if n=0 then return 0; fi;
+if n=0 then return 1; fi;
 return C!.dimension(n-1);
 end;
 ######################
