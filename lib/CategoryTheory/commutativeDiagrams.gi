@@ -157,8 +157,13 @@ RG:=ResLst[x[2]];
 RQ:=ResLst[x[3]];
 hom:=x[1];
 eqmap:=EquivariantChainMap(RG,RQ,hom);
+if prime=0 then
+map:=TensorWithIntegers(eqmap);
+Add(HomologyArrs,[Homology(map,deg), x[2], x[3]]);
+else
 map:=TensorWithIntegersModP(eqmap,prime);
 Add(HomologyArrs,[HomologyVectorSpace(map,deg), x[2], x[3]]);
+fi;
 od;
 
 return Objectify(HapCommutativeDiagram,
