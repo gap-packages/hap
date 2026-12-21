@@ -5,7 +5,7 @@ In this chapter  we explain how HAP can be used to make computations
 about modular forms associated to congruence subgroups <M>\Gamma</M> of <M>SL_2(\mathbb Z)</M>. Also, in   <Ref Sect="sectPicard"/> onwards and  in <Ref Sect="sectArithGroups"/>, we demonstrate
  cohomology computations for the <E>Picard group</E> <M>SL_2(\mathbb Z[i])</M>,
  some <E>Bianchi groups</E>
- <M>PSL_2({\cal O}_{-d}) </M> where <M>{\cal O}_{d}</M> is the ring of integers of <M>\mathbb Q(\sqrt{-d})</M> for  square free positive integer <M>d</M>, and some other groups of the form
+ <M>PSL_2({\cal O}_{-d}) </M> where <M>{\cal O}_{-d}</M> is the ring of integers of <M>\mathbb Q(\sqrt{-d})</M> for  square free positive integer <M>d</M>, and some other groups of the form
 <M>SL_m({\cal O})</M>, 
 <M>GL_m({\cal O})</M>,
 <M>PSL_m({\cal O})</M>, 
@@ -299,7 +299,7 @@ and <M>M_{11}(\Gamma_0(39))</M> is of dimension <M>0</M>.
 <Subsection><Heading>Cohomology with rational coefficients (via resolutions)</Heading>
 To calculate cohomology <M>H^n(\Gamma,A)</M> with coefficients in a <M>\mathbb Q\Gamma</M>-module <M>A</M>  it suffices to construct a resolution of <M>\mathbb Z</M> by non-free <M>\mathbb Z\Gamma</M>-modules where <M>\Gamma</M> acts  with finite stabilizer groups on each module in the resolution. Computing over <M>\mathbb Q</M> is computationally less expensive than computing over <M>\mathbb Z</M>. The following commands  first compute <M>H^1(\Gamma_0(39),\mathbb Q) = 
 H_1(\Gamma_0(39),\mathbb Q)= \mathbb Q^9</M>. As a larger example, they then compute 
-<M>H^1(\Gamma_0(2^{13}-1),\mathbb Q) =\mathbb Q^{1365}</M> where <M>\Gamma_0(2^{13}-1)</M> has index <M>2^{13}+2=8192</M> in <M>SL_2(\mathbb Z)</M>.
+<M>H^1(\Gamma_0(2^{13}-1),\mathbb Q) =\mathbb Q^{1365}</M> where <M>\Gamma_0(2^{13}-1)</M> has index <M>2^{13}=8192</M> in <M>SL_2(\mathbb Z)</M>.
 
 <Example>
 <#Include SYSTEM "tutex/11.4b.txt">
@@ -451,7 +451,7 @@ and
 	<M>T_p\colon H^1(\Gamma,P_{\mathbb Q}(k-2) ) \rightarrow H^1(\Gamma,P_{\mathbb Q}(k-2) )</M> for <M>k\ge 2</M>. 
 		We  work over the rationals since that is a setting of much interest.
 
-The following commands compute the matrix of <M>T_2\colon H^1(\Gamma,P_{\mathbb Q}(k-2) ) \rightarrow H^1(\Gamma,P_{\mathbb Q}(k-2) )</M> for <M>\Gamma=SL_2(\mathbb Z)</M> and <M>k=4</M>;
+The following commands compute the matrix of <M>T_2\colon H^1(\Gamma,P_{\mathbb Q}(k-2) ) \rightarrow H^1(\Gamma,P_{\mathbb Q}(k-2) )</M> for <M>\Gamma=SL_2(\mathbb Z)</M> and <M>k=12</M>.
 <Example>
 <#Include SYSTEM "tutex/11.7b.txt">
 </Example>
@@ -496,7 +496,7 @@ constitutes a basis for <M>S_2(\Gamma_0(11))</M>.
 <#Include SYSTEM "tutex/11.7a.txt">
 </Example>
 
-<P/>  For a normalized eigenform <M>f=1 + \sum_{s=2}^\infty a_sq^s</M>
+<P/>  For a normalized eigenform <M>f=q + \sum_{s=2}^\infty a_sq^s</M>
 the coefficients <M>a_s</M> with <M>s</M> a composite integer can be expressed in terms of the coefficients <M>a_p</M> for prime <M>p</M>.
 If <M>r,s</M> are coprime then <M>T_{rs} =T_rT_s</M>.
 If <M>p</M> is a prime that is not a divisor of the level <M>N</M> of <M>\Gamma_0(N)</M> then
@@ -695,7 +695,7 @@ The (co)homology of Bianchi groups has been studied in papers such as
 
 	 A quotient of a periodic group by a central subgroup of order 2 need not be periodic. For this reason the (co)homology of PSL can be a bit more tricky than SL.
                 For example, the calculation
-                <Display>H^q(PSL_2({\cal O}_{-13}),\mathbb Z) =
+                <Display>H_q(PSL_2({\cal O}_{-13}),\mathbb Z) =
         \left\{\begin{array}{ll}
         \mathbb Z^3 \oplus (\mathbb Z_2)^2  &amp; q=1,\\
         \mathbb Z^2 \oplus \mathbb Z_4 \oplus (\mathbb Z_3)^2 \oplus \mathbb Z_2 &amp; q=2,\\
@@ -787,7 +787,7 @@ Additionally, the function
 <Display>H^3(SL_2({\cal O}_{-6}),P_{{\cal O}_{-6}}(24)) =
 (\mathbb Z_2)^{58}
 \oplus (\mathbb Z_{4})^4
-\oplus (\mathbb Z_{12})\ .
+\oplus (\mathbb Z_{12})^2\ .
 </Display>
 
 
@@ -808,7 +808,7 @@ The final command constructs a free resolution up to degree 3 for <M>PSL_4(\math
 
 The following commands first construct the number field <M>\mathbb Q(\sqrt{-7})</M>,
 its ring of integers <M>{\cal O}_{-7}={\cal O}(\mathbb Q(\sqrt{-7}))</M>, and the principal ideal <M>I=\langle 5 + 2\sqrt{-7}\rangle \triangleleft {\cal O}(\mathbb Q(\sqrt{-7}))</M>
-of norm <M>{\cal N}(I)=53</M>. The  ring <M>I</M> is prime since its norm is a prime number. The primality of <M>I</M> is also demonstrated by observing that the quotient ring  <M>R={\cal O}_{-7}/I</M> is  an integral domain and hence 
+of norm <M>{\cal N}(I)=53</M>. The  ideal <M>I</M> is prime since its norm is a prime number. The primality of <M>I</M> is also demonstrated by observing that the quotient ring  <M>R={\cal O}_{-7}/I</M> is  an integral domain and hence 
 isomorphic to the unique finite field of order <M>53 </M>, 
 <M>R\cong \mathbb Z/53\mathbb Z</M> . (In a ring of quadratic integers <E>prime ideal</E> is the same as <E>maximal ideal</E>). 
 
@@ -860,7 +860,7 @@ subgroup <M>\Gamma \le SL_2({\cal O})</M> is said to be a
 <P/> The following commands construct <M>\Gamma=\Gamma_0(I)</M> for the ideal
 <M>I\triangleleft {\cal O}\mathbb Q(\sqrt{-5})</M> generated by <M>12</M>
 and <M>36\sqrt{-5}</M>. The group <M>\Gamma</M>
-has index <M>385</M> in <M>SL_2({\cal O}\mathbb Q(\sqrt{-5}))</M>.
+has index <M>384</M> in <M>SL_2({\cal O}\mathbb Q(\sqrt{-5}))</M>.
 The final command displays a tree in a Cayley graph for <M>SL_2({\cal O}\mathbb Q(\sqrt{-5}))</M> whose nodes represent a transversal for <M>\Gamma</M>.
 
 <Example>
@@ -1047,7 +1047,7 @@ The following approximates <M>\lambda/18\pi = 0.0161957</M> and
 	six 'facet pairings' of the Voronoi domain (whose closure is a <M>5</M>-dimensional simplex) and then to use Voronoi reduction in place of gaussian elimination.
 		The following code uses this technique to express our previous generators in terms of the <M>g_i</M>:
 
-		<P/> <M>x= g_3g_1^{-1}g_2^2g_1g_3^{-1}g_5^{-1}g_3^{-2}g_1^{-1}g_2^{-1}g_4^{-1}</M>,
+		<P/> <M>x= g_3g_1^{-1}g_2^2g_1g_3^{-1}g_5^{-1}g_3^{-2}g_1^{-1}g_3^{-1}g_1^{-1}g_2^{-1}g_4^{-1}</M>,
 
 		<P/><M>y = g_3g_1^{-1}g_2^2g_1g_3^{-1}g_5^{-1}g_3^{-1}g_4^{-1}g_1^{-1}g_3^{-1}</M>,
 
@@ -1055,7 +1055,7 @@ The following approximates <M>\lambda/18\pi = 0.0161957</M> and
 
 <P/> <M>h= g_2^2g_3g_1^{-1}g_6^{-1}</M>,
 
-<P/> <M>m=g_6^{-1}</M>.
+<P/> <M>m=g_5^{-1}</M>.
 
 <Example>
 <#Include SYSTEM "tutex/11.33.txt">
@@ -1147,7 +1147,7 @@ The following approximates <M>\lambda/18\pi = 0.0161957</M> and
 	For such a sequence <M>K_\ast</M> of <M>G</M>-modules and such a sequence
 	<M>K'_\ast</M> of <M>G'</M>-modules (over common ground ring) we may 
 
-		be given  an explicit additive homomorphism <M>f_0\colon K_0 \rightarrow K_0</M> which we wish to extend to an additive chain map 
+		be given  an explicit additive homomorphism <M>f_0\colon K_0 \rightarrow K'_0</M> which we wish to extend to an additive chain map 
 		<M>f_\ast \colon K_\ast \rightarrow K'_\ast</M>.
 			Two cases of interest are:
 			
