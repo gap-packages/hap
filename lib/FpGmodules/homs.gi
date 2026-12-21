@@ -9,8 +9,9 @@ InstallGlobalFunction(FpGModuleDualBasis,
 		one, zero, gens, EltsG, VecToMat,
 		MatRep,b,i, BoundToPmat, B,V;
 
-R:=ResolutionFpGModule(M,2);
-Boundary:=List( [1..R!.dimension(2)], i-> R!.boundary(2,i));
+R:=ResolutionFpGModule(M,1);
+#The relations between the generators of M.
+Boundary:=List( [1..R!.dimension(1)], i-> R!.boundary(1,i));
 
 
 G:=M!.group;
@@ -43,7 +44,7 @@ end;
 SortedBoundary:=[];
 for b in Boundary do
 Append(SortedBoundary,[
-List([1..R!.dimension(1)], i->List(Filtered(b,x->x[1]=i),y->y[2]))
+List([1..R!.dimension(0)], i->List(Filtered(b,x->x[1]=i),y->y[2]))
 ]);
 od;
 
@@ -55,7 +56,7 @@ local PMat, GMat,w,g;
 
 PMat:=[];
 
-for w in [1..R!.dimension(1)] do
+for w in [1..R!.dimension(0)] do
 GMat:=NullMat(Order(G),Order(G),GF(M!.characteristic));
 
 for g in b[w] do
@@ -71,10 +72,9 @@ return PMat;
 end;
 ########################################################
 
-b:=SortedBoundary[1];
-B:=NullspaceMat(BoundToPmat(b));
+B:=IdentityMat(R!.dimension(0)*Order(G),GF(M!.characteristic));
 
-for b in SortedBoundary{[2..R!.dimension(2)]} do
+for b in SortedBoundary do
 
 B:=SumIntersectionMat(B,NullspaceMat(BoundToPmat(b)))[2];
 
@@ -134,131 +134,58 @@ end);
 #####################################################################
 InstallGlobalFunction(RandomHomomorphismOfFpGModules,
 function(M,N)
-local 
-	G,DualBasisM, Map, ProjN, GFP, VecToMat, PreImVec,
-	PreimageVector, SemiEchN, Mapp,
-	ExpandVector,zero, RandomVector,n,l,dd,j,B,A;
+local
+	R, F, B, n, ngens, RowsOfGenerator, Homs, v, h;
 
-Map:=[];
-G:=M!.group;
-GFP:=GF(M!.characteristic);
-zero:=Zero(GFP);
-if not G=N!.group then
-Print("The modules must be over a common group.\n");
+if not (M!.group=N!.group and M!.characteristic=N!.characteristic) then
+Print("The modules must be over a common group ring.\n");
 return fail;
 fi;
 
-DualBasisM:=FpGModuleDualBasis(M).basis;
-dd:=Length(DualBasisM[1]);
-Apply(DualBasisM,m->Flat(m));
-l:=Length(DualBasisM[1]);
-ConvertToMatrixRep(DualBasisM);
+R:=ResolutionFpGModule(M,1);
+F:=GF(M!.characteristic);
+B:=N!.matrix;
+n:=Length(B);
+ngens:=R!.dimension(0);
 
-ConvertToMatrixRep(N!.matrix);
-SemiEchN:=SemiEchelonMat(N!.matrix);
+#A homomorphism sends the i-th generator of M to c_i*B for some vector c_i of
+#length n. Vectors c_1, c_2, ... define a homomorphism if and only if these
+#images satisfy the relations of M. So the homomorphisms form the null space
+#of a matrix with n rows for each generator and a block of columns for each
+#relation.
 
 #################################################
-VecToMat:=function(v)
-local m,i;
+RowsOfGenerator:=function(i)
+local blocks, j, x, P;
 
-
-m:=[];
-for i in [1..Length(v)/Order(G)] do
-m[i]:=v{[(i-1)*Order(G)+1..i*Order(G)]};
+blocks:=[];
+for j in [1..R!.dimension(1)] do
+P:=0*B;
+for x in R!.boundary(1,j) do
+if AbsInt(x[1])=i then
+P:=P+SignInt(x[1])*N!.action(R!.elts[x[2]],B);
+fi;
+od;
+Add(blocks,P);
 od;
 
-return m;
+return List([1..n],k->Concatenation(List(blocks,P->P[k])));
 end;
 #################################################
 
-#############################################################
-RandomVector:=function(A)
-local v,i;
-
-if Length(A)=0 then
-return ListWithIdenticalEntries(l,zero);
+if R!.dimension(1)=0 then
+Homs:=IdentityMat(ngens*n,F);
+else
+Homs:=NullspaceMat(Concatenation(List([1..ngens],RowsOfGenerator)));
 fi;
 
-v:=Random(GFP)*A[1];
-
-for i in [2..Length(A)] do
-v:=v+Random(GFP)*A[i];
+v:=ListWithIdenticalEntries(ngens*n,Zero(F));
+for h in Homs do
+v:=v+Random(F)*h;
 od;
 
-return v;
-end;
-#############################################################
-
-
-#############################################################
-ExpandVector:=function(v,k)
-local s,t;
-s:=(k-1)*Order(G); t:=l-k*Order(G);
-return Concatenation(
-ListWithIdenticalEntries(s,zero),
-v,
-ListWithIdenticalEntries(t ,zero));
-end;
-#############################################################
-
-#############################################################
-PreimageVector:=function(v,k)
-local pv, vv,B, Hds,frst,i;
-	#Inputs a "suitable" vector v and returns a vector
-	#pv which: (1) lies in the module N, and (2) is such that the vectors
-	#pv and v agree in their first k entries.
-
-	#This function is stupidly clumsy. Easy modifications will
-	#speed it up.
-	
-B:=SemiEchN.vectors;
-Hds:=SemiEchN.heads;
-
-vv:=Concatenation(v,ListWithIdenticalEntries(N!.ambientDimension-Length(v),zero));
-pv:=ListWithIdenticalEntries(N!.ambientDimension,zero);
-
-frst:=PositionProperty(vv,x-> not IsZero(x));
-
-while (frst <= k) and not (frst = fail)  do
-vv:=vv+B[Hds[frst]];
-pv:=pv+B[Hds[frst]];
-
-frst:=PositionProperty(vv,x-> not IsZero(x));
-od;
-
-return pv;
-
-end;
-#############################################################
-
-for n in [1..N!.ambientDimension/Order(G)] do
-ProjN:=ProjectedFpGModule(N,n)!.matrix;
-B:=[];
-
-Mapp:=List(Map,m->TransposedMat(m));
-Mapp:=TransposedMat(Mapp);
-Mapp:=List(Mapp,m->Flat(m));
-Mapp:=List(Mapp,v->PreimageVector(v,(n-1)*Order(G)));
-
-for j in [1..dd] do
-Append(B,List(ProjN,v->ExpandVector(v,j)));
-od;
-
-A:=VecToMat(RandomVector(SumIntersectionMat(B,DualBasisM)[2]));
-A:=A+Mapp;
-
-
-Append(Map,[TransposedMat(A)]);
-Unbind(A);
-
-
-od;
-
-Map:=List(Map,m->TransposedMat(m));
-Map:=TransposedMat(Map);
-Map:=List(Map,m->Flat(m));
-
-return FpGModuleHomomorphismNC(M,M,Map);
+return FpGModuleHomomorphismNC(M,N,
+	List([1..ngens],i->v{[(i-1)*n+1..i*n]}*B));
 
 end);
 #####################################################################

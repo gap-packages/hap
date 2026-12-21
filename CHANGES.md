@@ -5,6 +5,7 @@ This file describes changes in the HAP package.
 - Add a first implementation of congruence subgroups of SL(4,Z), and faster
   Γ₀(N) coset methods for SL(3,Z) (#161)
 - Update `AmbientPosition` and `AmbientTree` for SL(3,Z)
+- Fix the sum of two FpG-module homomorphisms: `f+g` returned `2f`
 - Add `FiniteProjectiveSpace3` and an alternative construction
   `FiniteProjectivePlane_alt` of finite projective planes
 - Fix `ContractedComplex(C,r)` for sparse chain complexes: it modified `C`, and

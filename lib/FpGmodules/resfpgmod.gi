@@ -252,14 +252,16 @@ ZGbasisOfKernel:=function(k)		#The workhorse!
 local  	tB,i, v, g, h, b,bb, ln, B, B1, B2,NS, 
 	Bcomp, BndMat, ReducedB1, rrb, rrb1;
 
+if Dimension(k)=0 then return []; fi;
+
 BndMat:=BoundaryMatrix(k); 
 
 
 ConvertToMatrixRepNC(BndMat,prime); 
 NS:=NullspaceMat(BndMat);
-#if Length(NS)>0 then     #Need to handle case =0 at some stage!!
+if Length(NS)=0 then return []; fi;
+
 NS:=SemiEchelonMat(NS);
-#fi;
 
 tB:=TransposedMat(NS.vectors);
 Bcomp:=ComplementaryBasis(NS.vectors);
@@ -324,13 +326,13 @@ Echelonize:=function()
 local i,  Mt, T;
 
 BoundaryMatrices:=[];
-for i in [1..n] do
+for i in Filtered([1..n],i->Dimension(i)>0) do
 BoundaryMatrices[i]:=TransposedMat(BoundaryMatrix(i)*one);
 od;
 
 EchelonMatrices:=[];
 
-for i in [1..n] do
+for i in Filtered([1..n],i->Dimension(i)>0) do
 #We want to solve XM=W, so work on (Mt)(Xt)=(Wt)
 # where
 ConvertToMatrixRepNC(BoundaryMatrices[i],prime);
@@ -345,6 +347,8 @@ end;
 #####################################################################
 SolutionMatBoundaryMatrices:=function(m,w)
 local h,u,v,i,cnt,pos,col,row,diff;
+
+if Dimension(m)=0 then return []; fi;
 
 ConvertToVectorRep(w);
 v:=EchelonMatrices[m][1]*w;
