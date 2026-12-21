@@ -147,7 +147,12 @@ fi;
 
 F:=FreeGroup(Length(1cells));
 gens:=GeneratorsOfGroup(F);
-if Length(gens)=0 then return F; fi;
+if Length(gens)=0 then
+F!.edgeToWord:=e->One(F);
+F!.loops:=[];
+F!.deform:=deform;
+return F;
+fi;
 rels:=[];
 for r in 2boundaries do
 
