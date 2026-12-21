@@ -18,6 +18,8 @@ This file describes changes in the HAP package.
 - Fix an error with GAP 4.17 in `HAPCongruenceSubgroupGamma0`,
   `HAPCongruenceSubgroupGamma0_alt` and
   `HAPIntersectionConjugatedCongruenceSubgroup` (#181)
+- Fix the cohomology of `HomToIntegers(R)` in the top degree of a finite complex
+  `R`, such as `EquivariantCWComplexToResolution(Y)`, which raised an error
 - Fix `Bockstein(C,n,p)` for a chain complex `C`, which always raised an error
 
 ## 1.79 (2026-09-01)
