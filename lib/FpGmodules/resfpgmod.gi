@@ -103,7 +103,7 @@ end;
 WordToVectorList:=function(w,k)	#w is a word in R_k. 
 local v,x,a;			#v is a list of vectors mod p.
 
-v:=ListWithIdenticalEntries(CorrectedDimension(k),ListWithIdenticalEntries(pp,0) );
+v:=List([1..CorrectedDimension(k)],i->ListWithIdenticalEntries(pp,0));
 
 
 for x in w do
@@ -372,13 +372,16 @@ end;
 #####################################################################
 
 
+#Index 1 of BoundaryMatrices and EchelonMatrices holds the map R_0 -> M, so
+#d_k: R_k -> R_(k-1) has index k+1.
+
 Toggle:=true;
 #####################################################################
 SMBM:=function(m,w)
 
 if Toggle then Echelonize(); Toggle:=false; fi;
 
-return SolutionMatBoundaryMatrices(m,w);
+return SolutionMatBoundaryMatrices(m+1,w);
 end;
 #####################################################################
 
@@ -403,12 +406,12 @@ u:=WordToVectorList(u,k);
 u:=Flat(u);
 
 v:=v-u;
-v:=SolutionMatBoundaryMatrices(k+1,v);
+v:=SolutionMatBoundaryMatrices(k+2,v);
 
 else
 
-v:=v-SolutionMatBoundaryMatrices(k,BoundaryMatrices[k]*v);
-v:=SolutionMatBoundaryMatrices(k+1,v);
+v:=v-SolutionMatBoundaryMatrices(k+1,BoundaryMatrices[k+1]*v);
+v:=SolutionMatBoundaryMatrices(k+2,v);
 
 fi;
 Apply(v,i->IntFFE(i));
