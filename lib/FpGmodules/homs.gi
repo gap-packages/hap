@@ -107,10 +107,11 @@ t:=k*Order(G);
 
 ConvertToMatrixRep(M!.matrix);
 SE:=SemiEchelonMat(M!.matrix);
-Hds:=Filtered(SE.heads,i->(i>s));
+#The vectors of SE with head in column s or later span M_k.
+Hds:=Filtered(SE.heads{[s..Length(SE.heads)]},i->i>0);
 
 
-A:=List(M!.matrix{Hds}, v -> v{[s..t]});
+A:=List(SE.vectors{Hds}, v -> v{[s..t]});
 ConvertToMatrixRep(A);
 if not Length(A) =0 then
 A:=SemiEchelonMat(A).vectors;
