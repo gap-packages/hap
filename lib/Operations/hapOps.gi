@@ -1644,6 +1644,76 @@ end);
 ##########################################################
 ##########################################################
 
+##########################################################
+##########################################################
+InstallOtherMethod(Homology,
+"Integral homology of a cubical complex",
+[IsHapCubicalComplex,IsInt],
+function(S,n)
+return Homology(RegularCWComplex(S),n);
+end);
+##########################################################
+##########################################################
+
+##########################################################
+##########################################################
+InstallOtherMethod(Homology,
+"Integral homologies of a cubical complex",
+[IsHapCubicalComplex],
+function(S)
+local Y;
+Y:=RegularCWComplex(S);
+return List([0..Dimension(Y)],n->Homology(Y,n));
+end);
+##########################################################
+##########################################################
+
+##########################################################
+##########################################################
+InstallOtherMethod(Bettinumbers,
+"Rank of n-th homology of a cubical complex",
+[IsHapCubicalComplex,IsInt],
+function(S,n)
+return BettiNumber(RegularCWComplex(S),n);
+end);
+##########################################################
+##########################################################
+
+##########################################################
+##########################################################
+InstallOtherMethod(Bettinumbers,
+"Ranks of homologies of a cubical complex",
+[IsHapCubicalComplex],
+function(S)
+local Y;
+Y:=RegularCWComplex(S);
+return List([0..Dimension(Y)],n->BettiNumber(Y,n));
+end);
+##########################################################
+##########################################################
+
+##########################################################
+##########################################################
+InstallOtherMethod(CochainComplex,
+"Cochain complex of a cubical complex",
+[IsHapCubicalComplex],
+function(S)
+return HomToIntegers(ChainComplex(S));
+end);
+##########################################################
+##########################################################
+
+##########################################################
+##########################################################
+InstallOtherMethod(Cohomology,
+"Integral cohomology of a cubical complex",
+[IsHapCubicalComplex,IsInt],
+function(S,n)
+return Cohomology(RegularCWComplex(S),n);
+end);
+##########################################################
+##########################################################
+
 
 ##########################################################
 ##########################################################
