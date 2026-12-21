@@ -111,7 +111,8 @@ A:=StructuralCopy(S);;
 for i in [1..Length(A)] do
 for j in [1..Length(A)] do
 A[i][j]:=Int(T*A[i][j]/M);
-if A[i][j]>T then A[i][j]:=0; fi;
+# entry k>0: the edge first appears in term k; 0: no edge
+if A[i][j]>T then A[i][j]:=0; elif A[i][j]=0 then A[i][j]:=1; fi;
 od;
 A[i][i]:=1;
 od;
@@ -192,7 +193,7 @@ A:=G!.incidenceMatrix*1;;
 
 for i in [1..Length(A)] do
 for j in [1..Length(A[1])] do
-if A[i][j]<=t then A[i][j]:=1; else A[i][j]:=0; fi;
+if A[i][j]>0 and A[i][j]<=t then A[i][j]:=1; else A[i][j]:=0; fi;
 od;
 A[i][i]:=0;
 od;
