@@ -13,7 +13,7 @@ local
 	gens, C, head, tail, 
 	R, hom,x,tmp,FreeElts,
 	PcpG,
-	gens1,hom1,OriginalAppend;
+	gens1,hom1,OriginalAppend, oldConstant;
 
 ###The last command is a real cheat!!
 
@@ -26,11 +26,12 @@ if Length(gens)=1 then
 if IsFinite(Group(gens)) then return ResolutionFiniteGroup(gens,n);
 else
 
+oldConstant:=HAPconstant;
 HAPconstant:=50;    #CHANGED JUNE 2022
 
 tmp:=ResolutionAbelianGroup_alt([0],n);
 
-HAPconstant:=5;
+HAPconstant:=oldConstant;
 FreeElts:=tmp!.elts;
 	tmp!.appendToElts:=function(x)
 	local a,i,j; 
