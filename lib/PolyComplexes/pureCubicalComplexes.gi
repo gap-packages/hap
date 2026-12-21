@@ -1712,7 +1712,7 @@ if bool then
     od;
 else
     for x in cart do
-    if x[N]>=J then
+    if x[N]>J then
     ArrayAss(B,x,0);
     fi;
     od;
@@ -1737,7 +1737,12 @@ J:=0;
 
 while J<dims[N] do
 B:=StructuralCopy(M!.binaryArray);
-B:=gradient(B,N,J,bool);
+if bool then
+  B:=gradient(B,N,J,bool);
+else
+  # keep the slices up to J+t, so that the last term is M
+  B:=gradient(B,N,J+t,bool);
+fi;
 B:=PureCubicalComplex(B);
 Add(G,B);
 J:=J+t;
