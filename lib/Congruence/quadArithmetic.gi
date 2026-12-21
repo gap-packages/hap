@@ -117,7 +117,6 @@ end);
 InstallOtherMethod( Order,
     "for small group of 2x2 matrices of quadratic numbers",
     [IsHap2x2matrixGroup],
-#WARNING: This function is only valid for abelian subgroups of Bianchi groups
 100000000,
     function( G )
     local gens, x, L;
@@ -127,9 +126,10 @@ if HasSize(G) then return G!.Size; fi;
  
     gens:=GeneratorsOfGroup(G);
     for x in gens do
-    L:=List([1..11],i->x^i);
+    #The eigenvalues of x have degree at most 4 over Q, so if x has finite
+    #order then this order is at most 12.
+    L:=List([1..13],i->x^i);
     if Length(L)=Length(SSortedList(L)) then
-    Print("This function is only valid for subgroups of Bianchi groups.\n");
     SetSize(G,infinity);
     SetOrder(G,infinity);
  return infinity; fi;
