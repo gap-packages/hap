@@ -33,7 +33,7 @@ return R!.homToIntRec; fi;
 
 
 LengthC:=EvaluateProperty(R,"length");
-M:=[1..LengthC];				
+M:=[];
 
 #####################################################################
 BoundaryC:=function(N,k)
@@ -46,7 +46,7 @@ if n <0 then return false; fi;
 if n=0 then
 return List([1..R!.dimension(0)],x->0); fi;		
 
-if M[n]=n then 
+if not IsBound(M[n]) then
    Mt:=[];
 
    if R!.dimension(n)>0 then
