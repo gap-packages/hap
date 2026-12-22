@@ -1,3 +1,12 @@
+############################################################
+# ReadCSV converts integers and fractions, but leaves "1.5" a string.
+BindGlobal("HAP_CSVCoordinate",
+function(x)
+if IsString(x) then return EvalString(x); fi;
+return x;
+end);
+############################################################
+
 
 ############################################################
 InstallGlobalFunction(ReadCSVfileAsPureCubicalKnot, 
@@ -32,9 +41,9 @@ AA:=ReadCSV(file);
 A[CNT]:=[];
 for x in AA do
 v:=[];
-v[1]:=EvalString(x.A);
-v[2]:=EvalString(x.B);
-v[3]:=EvalString(x.C);
+v[1]:=HAP_CSVCoordinate(x.A);
+v[2]:=HAP_CSVCoordinate(x.B);
+v[3]:=HAP_CSVCoordinate(x.C);
 v[1]:=(scl1*v[1]);
 v[2]:=(scl2*v[2]);
 v[3]:=(scl3*v[3]);
@@ -142,9 +151,9 @@ A[cnt]:=[];
 
 for x in AA do
 v:=[];
-v[1]:=EvalString(x.A);
-v[2]:=EvalString(x.B);
-v[3]:=EvalString(x.C);
+v[1]:=HAP_CSVCoordinate(x.A);
+v[2]:=HAP_CSVCoordinate(x.B);
+v[3]:=HAP_CSVCoordinate(x.C);
 v[1]:=(scl*v[1]);
 v[2]:=(scl*v[2]);
 v[3]:=(scl*v[3]);
