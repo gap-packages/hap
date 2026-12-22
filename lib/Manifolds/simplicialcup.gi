@@ -17,10 +17,10 @@ C:=Source(Equiv[2]);  ##This has fewer generators than cells of Y
 CC:=Target(Equiv[2]);  ##This has generators equal to the cells of Y
 if prime=0 then
 D:=HomToIntegers(C);;
-IntCoh:=IntegralCohomology("CohomologyAsFpGroup",true);;
+IntCoh:=HAP_IntegralCohomology("CohomologyAsFpGroup",true);;
 else
 D:=HomToIntegersModP(C,prime);;
-IntCoh:=ModularCohomology("CohomologyAsFpGroup",true);;
+IntCoh:=HAP_ModularCohomology("CohomologyAsFpGroup",true);;
 fi;
 
 ###################################

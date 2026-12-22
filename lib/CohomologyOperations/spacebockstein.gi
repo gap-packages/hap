@@ -73,7 +73,7 @@ psi!.Mapping:=bhomc;
 C:=A!.chainComplex;
 dim:=Length(C);
 D:=HomToIntegersModP(C,prime);
-mc:=ModularCohomology("CohomologyAsFpGroup",true);
+mc:=HAP_ModularCohomology("CohomologyAsFpGroup",true);
 cth:=[];
 for i in [1..dim-1] do
 c:=mc(D,i);

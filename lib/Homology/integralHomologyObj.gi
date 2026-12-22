@@ -1,7 +1,7 @@
 #(C) Graham Ellis, 2005-2006
 
 #####################################################################
-InstallGlobalFunction(IntegralHomologyOfChainComplex,
+InstallGlobalFunction(HAP_IntegralHomologyOfChainComplex,
 function(C,n)
 local  
 	M1, M2, DimKerd1,  Smith, TorsionCoefficients, Dimension, Boundary,

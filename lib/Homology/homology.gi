@@ -9,21 +9,21 @@ InstallMethod(Homology,"homology calculations",
 function(X,N)
 
 if EvaluateProperty(X,"characteristic")=0 then
-return IntegralHomology(X,N); fi;
+return HAP_IntegralHomology(X,N); fi;
 
 ## December 2026: characteristic q = p^r with r >= 2: homology with
 ## coefficients in Z/qZ
 if IsPosInt(EvaluateProperty(X,"characteristic"))
    and not IsPrimeInt(EvaluateProperty(X,"characteristic"))
    and IsPrimePowerInt(EvaluateProperty(X,"characteristic")) then
-return HomologyModQ(X,N); fi;
+return HAP_HomologyModQ(X,N); fi;
 
 if 	IsPrimeInt(EvaluateProperty(X,"characteristic"))
 	or (EvaluateProperty(X,"characteristic")=-1/2
 	    and 
 	    EvaluateProperty(X,"type")="chainComplex")
 then
-	return ModularHomology(X,N); 
+	return HAP_ModularHomology(X,N); 
 else
 	Print("Induced morphisms in rational homology are not yet implemented\n");
 	return fail;

@@ -1,7 +1,7 @@
 #(C) Graham Ellis, 2005-2006
 
 #####################################################################
-InstallGlobalFunction(ModularCohomology,
+InstallGlobalFunction(HAP_ModularCohomology,
 function(X,n)
 local
 	Cohomology_Obj,

@@ -26,6 +26,10 @@ This file describes changes in the HAP package.
   not a list of generators
 - Fix `Order` for abelian groups of 2x2 matrices of quadratic numbers: it
   returned `infinity` if a generator had order 12
+- Rename `IntegralHomology`, `IntegralHomologyOfChainComplex`,
+  `ModularHomology`, `IntegralCohomology` and `ModularCohomology` by adding the
+  prefix `HAP_`. The previous `HAP_IntegralCohomology` has been removed, and
+  that name now refers to the former `IntegralCohomology`
 
 ## 1.79 (2026-09-01)
 

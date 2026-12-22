@@ -1,7 +1,7 @@
 #(C) Graham Ellis, 2005-2006
 
 #####################################################################
-InstallGlobalFunction(IntegralCohomology,
+InstallGlobalFunction(HAP_IntegralCohomology,
 function(X,n)
 local
 	Cohomology_Obj,

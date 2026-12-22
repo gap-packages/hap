@@ -3,7 +3,7 @@
 #####################################################################
 #####################################################################
 #####################################################################
-InstallGlobalFunction(ModularHomology,
+InstallGlobalFunction(HAP_ModularHomology,
 function(X,n)
 local  
 	FasterHomology_Obj,
@@ -337,7 +337,7 @@ fi;
 
 prime:=EvaluateProperty(C,"characteristic");
 if not IsPrimeInt(prime) then
-   Error("ModularHomology of a chain map needs prime characteristic");
+   Error("HAP_ModularHomology of a chain map needs prime characteristic");
 fi;
 one:=One(GF(prime));
 Dimension:=C!.dimension;

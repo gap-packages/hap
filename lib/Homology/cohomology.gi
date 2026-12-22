@@ -9,7 +9,7 @@ InstallMethod(Cohomology,"cohomology calculations",
 function(X,N)
 
 if EvaluateProperty(X,"characteristic")=0 then
-return IntegralCohomology(X,N); 
+return HAP_IntegralCohomology(X,N); 
 fi;
 
 if      IsPrimeInt(EvaluateProperty(X,"characteristic"))
@@ -17,7 +17,7 @@ if      IsPrimeInt(EvaluateProperty(X,"characteristic"))
         and
         EvaluateProperty(X,"type")="cochainComplex")
 	then
-        return ModularCohomology(X,N);
+        return HAP_ModularCohomology(X,N);
 	else
         Print("Induced morphisms in modular or rational homology are not yet implemented\n");
         return fail;

@@ -1,4 +1,4 @@
-# AI Policy Document  
+# AI Policy Document (This file is a work in progress) 
 
 HAP's algorithms and design are human work. In version 1.80, AI (Claude opus 5.5) helped to make existing code faster, to extend it, and to correct some errors. The one piece designed by Claude is the code for the Anick resolution. All original human-written files are still included, and can be loaded instead.
 

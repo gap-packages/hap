@@ -34,9 +34,9 @@ if charac=0 then
 if Length(Homology(C,n))=0 then return []; fi;        #added Dec 2026 to
  HP:=Range(Homology(F(EquivariantChainMap(R,R,        #be complient with
          GroupHomomorphismByFunction(P,P,x->x))),n)); #AIE
-#x:=IntegralHomology("HomologyAsFpGroup",n);       #Modified December 2024
+#x:=HAP_IntegralHomology("HomologyAsFpGroup",n);       #Modified December 2024
 else
-x:=ModularHomology("HomologyAsFpGroup",n);       #Modified December 2024
+x:=HAP_ModularHomology("HomologyAsFpGroup",n);       #Modified December 2024
 
 HP:=x(F(R),n);
 HP:=HP.fpgroup;

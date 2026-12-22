@@ -431,32 +431,6 @@ end);
 
 #####################################################################
 #####################################################################
-InstallGlobalFunction(HAP_IntegralCohomology, 
-function(C,n)
-local A, i, Smith, TorsionCoefficients;
-
-A:=HAP_CocyclesAndCoboundaries(C,n);
-Smith:= SmithNormalFormIntegerMat(A.boundariesCoefficients);
-
-TorsionCoefficients:=[];
-
-for i in [1..Length(A.cocyclesBasis)] do
-        if i<=Length(Smith) then
-        TorsionCoefficients[i]:=Smith[i][i];
-        else
-        TorsionCoefficients[i]:=0;
-        fi;
-od;
-
-return Filtered(TorsionCoefficients, i-> not (i=1));
-
-end);
-#####################################################################
-#####################################################################
-
-
-#####################################################################
-#####################################################################
 InstallGlobalFunction(HAP_IntegralClassToCocycle,  
 function(arg)
 local

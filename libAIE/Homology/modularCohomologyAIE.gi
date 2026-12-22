@@ -1,7 +1,7 @@
 #(C) Graham Ellis, 2005-2006
 
 #####################################################################
-InstallGlobalFunction(ModularCohomology,
+InstallGlobalFunction(HAP_ModularCohomology,
 function(X,n)
 local
 	Cohomology_Obj,
@@ -228,7 +228,7 @@ if IsBound(C!.abModCoh[idx]) then return C!.abModCoh[idx]; fi;
 
 prime:=EvaluateProperty(C,"characteristic");
 if not IsPrimeInt(prime) then
-   Error("ModularCohomology of a cochain map needs prime characteristic");
+   Error("HAP_ModularCohomology of a cochain map needs prime characteristic");
 fi;
 one:=One(GF(prime));
 Dimension:=C!.dimension;

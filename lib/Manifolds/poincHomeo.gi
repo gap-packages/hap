@@ -50,8 +50,8 @@ fc:=TransposedMat(BoundaryMatrix(CC,dim));
 fc:=NullspaceIntMat(fc)[1];  #fundamental class of manifold
 fc:=SignInt(kk)*fc;
 D:=HomToIntegers(C);;
-IntCoh:=IntegralCohomology("CohomologyAsFpGroup",true);;
-IntHom:=IntegralHomology("HomologyAsFpGroup",true);;
+IntCoh:=HAP_IntegralCohomology("CohomologyAsFpGroup",true);;
+IntHom:=HAP_IntegralHomology("HomologyAsFpGroup",true);;
 
 Bk:=BoundaryMatrix(C,k);
 

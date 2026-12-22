@@ -361,12 +361,12 @@ DeclareGlobalFunction("TruncatedGComplex");
 DeclareGlobalFunction("UniversalBarCode");
 DeclareGlobalFunction("UniversalBarCodeEval");
 DeclareGlobalFunction("HomologyVectorSpace");
-DeclareGlobalFunction("IntegralHomology");#<Homology
-DeclareGlobalFunction("ModularHomology");#<Homology
+DeclareGlobalFunction("HAP_IntegralHomology");#<Homology
+DeclareGlobalFunction("HAP_ModularHomology");#<Homology
 DeclareGlobalFunction("GroupHomology");
 DeclareGlobalFunction("RelativeGroupHomology");
 DeclareGlobalFunction("RipsHomology");
-DeclareGlobalFunction("IntegralCohomology");#<Cohomology
+DeclareGlobalFunction("HAP_IntegralCohomology");#<Cohomology
 #DeclareOperation("Cohomology",[IsObject,IsObject]);
 DeclareOperation("Cohomology",[IsHapCochain,IsInt]);#doc
 DeclareOperation("Cohomology",[IsHapGCocomplex,IsInt]);
@@ -381,20 +381,20 @@ DeclareGlobalFunction("CR_IntegralCycleToClass");
 DeclareGlobalFunction("CocycleCondition");
 DeclareGlobalFunction("StandardCocycle");
 DeclareGlobalFunction("IsSuperperfect");
-DeclareGlobalFunction("ModularCohomology");#<Homology
+DeclareGlobalFunction("HAP_ModularCohomology");#<Homology
 DeclareOperation("SolutionsMatDestructive",
 			[IsOrdinaryMatrix,IsOrdinaryMatrix]);
 DeclareGlobalFunction("HomologyPb");
 DeclareGlobalFunction("HomologyPbs");
 DeclareGlobalFunction("HomologyPrimePart");
-DeclareGlobalFunction("HomologyModQ");               # December 2026
+DeclareGlobalFunction("HAP_HomologyModQ");           # December 2026
 DeclareGlobalFunction("TensorWithIntegersModQ");     # December 2026
 DeclareGlobalFunction("HAP_SmithModPrimePowerRows"); # December 2026
 DeclareGlobalFunction("HAP_HomologyModQAsAbelian");  # December 2026
 DeclareGlobalFunction("HAP_AbelianGroupForHomology");  # December 2026
 DeclareGlobalFunction("CohomologyPrimePart");
 DeclareGlobalFunction("GroupCohomology");
-DeclareGlobalFunction("IntegralHomologyOfChainComplex");#<Homology
+DeclareGlobalFunction("HAP_IntegralHomologyOfChainComplex");#<Homology
 DeclareGlobalFunction("IntegralCohomologyOfCochainComplex");#<Cohomology
 DeclareGlobalFunction("LefschetzNumberOfChainMap");
 DeclareOperation("LefschetzNumber",[IsObject]);

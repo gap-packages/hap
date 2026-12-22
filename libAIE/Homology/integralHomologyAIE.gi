@@ -43,7 +43,7 @@ end);
 #####################################################################
 
 #####################################################################
-InstallGlobalFunction(IntegralHomology,
+InstallGlobalFunction(HAP_IntegralHomology,
 function(X,n)
 local
 	Homology_Obj,
@@ -402,7 +402,7 @@ Print("ERROR: There is an inconsistency with characteristic of Z. \n");
 return fail; fi;
 
 if EvaluateProperty(X,"type")="chainComplex" then
-xx:=IntegralHomologyOfChainComplex(X,n);
+xx:=HAP_IntegralHomologyOfChainComplex(X,n);
 return xx; fi;
 
 if EvaluateProperty(X,"type")="chainMap" then

@@ -1,7 +1,7 @@
 #(C) Graham Ellis, 2005-2006
 
 #####################################################################
-InstallGlobalFunction(IntegralHomology,
+InstallGlobalFunction(HAP_IntegralHomology,
 function(X,n)
 local
 	Homology_Obj,
@@ -316,12 +316,12 @@ Print("ERROR: There is an inconsistency with characteristic of Z. \n");
 return fail; fi;
 
 if EvaluateProperty(X,"type")="chainComplex" then
-xx:=IntegralHomologyOfChainComplex(X,n);
+xx:=HAP_IntegralHomologyOfChainComplex(X,n);
 return xx; fi;
 
 if EvaluateProperty(X,"type")="chainMap" then
-H:= IntegralHomologyOfChainComplex(Source(X),n);
-if H=[] then HH:=IntegralHomologyOfChainComplex(Source(X),n);
+H:= HAP_IntegralHomologyOfChainComplex(Source(X),n);
+if H=[] then HH:=HAP_IntegralHomologyOfChainComplex(Target(X),n);
    H:=AbelianGroup(H); HH:=AbelianGroup(HH);
   return GroupHomomorphismByImagesNC(H,HH,[One(H)],[One(HH)]);
 fi;

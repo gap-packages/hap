@@ -3,7 +3,7 @@
 #####################################################################
 #####################################################################
 #####################################################################
-InstallGlobalFunction(ModularHomology,
+InstallGlobalFunction(HAP_ModularHomology,
 function(X,n)
 local  
 	FasterHomology_Obj,

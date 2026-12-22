@@ -76,7 +76,7 @@ if charac=0 then
    HP:=Range(Homology(F(EquivariantChainMap(R,R,
            ConjugatorIsomorphism(P,One(P)))),n));
 else
-   x:=ModularHomology("HomologyAsFpGroup",n);       #Modified December 2024
+   x:=HAP_ModularHomology("HomologyAsFpGroup",n);       #Modified December 2024
    HP:=x(F(R),n);
    HP:=HP.fpgroup;
 fi;

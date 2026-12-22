@@ -10,7 +10,7 @@
 ##      boundaries and mapping are integer vectors with entries in [0..q-1].
 ##      For a prime q this is TensorWithIntegersModP(X, q).
 ##
-##  HomologyModQ(X, n [, q])
+##  HAP_HomologyModQ(X, n [, q])
 ##      X a chain complex or chain map of characteristic q = p^r (or of
 ##      characteristic 0, with q given; entries may also lie in GF(q) for a
 ##      prime q).  Returns H_n(X; Z/q):
@@ -18,7 +18,7 @@
 ##          powers of p; q for each summand Z/q);
 ##        for a chain map, the induced homomorphism between abelian pcp
 ##          groups.
-##      Homology(X, n) calls HomologyModQ(X, n) when X has characteristic
+##      Homology(X, n) calls HAP_HomologyModQ(X, n) when X has characteristic
 ##      p^r with r >= 2.  For a chain complex with a component
 ##      C!.equivalence = [F,G] (a chain homotopy equivalence to a smaller
 ##      complex D, as made by ChainComplexEquivalence), the computation is
@@ -245,13 +245,13 @@ local y, c, j, i, d;
         i := kind[j];
         d := p^(r - S1.val[i]);
         if y[i] mod d <> 0 then
-            Error("HomologyModQ: input is not a cycle mod q");
+            Error("HAP_HomologyModQ: input is not a cycle mod q");
         fi;
         c[j] := (y[i] / d) mod ords[j];
     od;
     for i in [1..dim] do
         if S1.val[i] = 0 and y[i] <> 0 then
-            Error("HomologyModQ: input is not a cycle mod q");
+            Error("HAP_HomologyModQ: input is not a cycle mod q");
         fi;
     od;
     return c;
@@ -305,9 +305,9 @@ end);
 
 #############################################################################
 ##
-##  HomologyModQ(X, n [, q])
+##  HAP_HomologyModQ(X, n [, q])
 ##
-InstallGlobalFunction(HomologyModQ,
+InstallGlobalFunction(HAP_HomologyModQ,
 function(arg)
 local X, n, q, ch, AC, AD, imgs, f;
 
@@ -315,10 +315,10 @@ X := arg[1]; n := arg[2];
 ch := EvaluateProperty(X, "characteristic");
 if Length(arg) > 2 then q := arg[3]; else q := ch; fi;
 if not (IsPosInt(q) and q > 1 and IsPrimePowerInt(q)) then
-    Error("HomologyModQ: q must be a prime power");
+    Error("HAP_HomologyModQ: q must be a prime power");
 fi;
 if not (ch = 0 or (IsPosInt(ch) and ch mod q = 0)) then
-    Error("HomologyModQ: the characteristic of X must be 0 or a multiple of q");
+    Error("HAP_HomologyModQ: the characteristic of X must be 0 or a multiple of q");
 fi;
 
 if EvaluateProperty(X, "type") = "chainComplex" then
@@ -335,7 +335,7 @@ if EvaluateProperty(X, "type") = "chainMap" then
                                        GeneratorsOfGroup(AC.group), imgs);
 fi;
 
-Error("HomologyModQ: X must be a chain complex or a chain map");
+Error("HAP_HomologyModQ: X must be a chain complex or a chain map");
 end);
 
 
@@ -351,7 +351,7 @@ if not (IsPosInt(q) and q > 1 and IsPrimePowerInt(q)) then
     Error("TensorWithIntegersModQ: q must be a prime power");
 fi;
 ##  for a prime, the existing functor (entries in GF(q), so that Homology
-##  uses ModularHomology)
+##  uses HAP_ModularHomology)
 if IsPrimeInt(q) then return TensorWithIntegersModP(X, q); fi;
 
 Obj := function(R)
