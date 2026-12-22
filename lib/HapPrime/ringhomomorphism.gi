@@ -93,7 +93,7 @@ DeclareRepresentation(
 ##    Type="Representation"/>
 ##  <Description>
 ##  Returns <K>true</K> if the object is in the representation 
-##  used for a <K>IsHAPRingReductionHomomorphismRep</K>, or <K>false</K> otherwise
+##  used for an <K>IsHAPRingReductionHomomorphismRep</K>, or <K>false</K> otherwise
 ##  </Returns>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -114,7 +114,7 @@ DeclareRepresentation(
 ##    Type="Representation"/>
 ##  <Description>
 ##  Returns <K>true</K> if the object is in the representation 
-##  used for a <K>IsHAPZeroRingHomomorphismRep</K>, or <K>false</K> otherwise
+##  used for an <K>IsHAPZeroRingHomomorphismRep</K>, or <K>false</K> otherwise
 ##  </Returns>
 ##  </ManSection>
 ##  <#/GAPDoc>
@@ -251,7 +251,7 @@ InstallMethod(
 ##  </Returns>
 ##  <Description>
 ##    Creates a <K>HAPRingHomomorphism</K> which represents the mapping 
-##    <M>R/I \to S/J</M>. In this form, <A>Rring</A> a polynomial ring <M>R</M>
+##    <M>R/I \to S/J</M>. In this form, <A>Rring</A> is a polynomial ring <M>R</M>
 ##    and <A>Rrels</A> an ideal <M>I</M> in that ring. The image of the indeterminates
 ##    of <A>R</A> under this mapping are given in <A>Simages</A> and generate
 ##    the ring <M>S</M>, while the relations <A>Rrels</A> are mapped to 
@@ -1312,7 +1312,7 @@ InstallGlobalFunction(HAPPRIME_MakeEliminationOrdering,
 ##    nothing
 ##  </Returns>
 ##  <Description>
-##  Checks that the ring homomorphisms <A>phiA</A> and <A>phiB</A> are
+##  Checks that the ring homomorphisms <A>phiA</A> and <A>phiB</A>
 ##  can be composed, i.e. the generators of <A>phiB</A> lie in the image ring of 
 ##  <A>phiA</A>, and the image relations of <A>phiA</A> are the same as the 
 ##  source relations of <A>phiB</A>. If the ring homomorphisms are not

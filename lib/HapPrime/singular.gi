@@ -109,7 +109,7 @@ InstallMethod(SingularSetNormalFormIdealNC,
 ##  in which case it is converted to a Gröbner basis (with respect to the 
 ##  term ordering of the ideal's ring - see 
 ##  <Ref Func="TermOrdering" BookName="singular"/>), or the ideal to use can
-##  be set first be calling <Ref Func="SingularSetNormalFormIdeal"/>, which 
+##  be set first by calling <Ref Func="SingularSetNormalFormIdeal"/>, which 
 ##  is more efficient for repeated use of this function (the latter function 
 ##  also sets the base ring and term ordering).
 ##  </Description>

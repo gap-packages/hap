@@ -87,7 +87,7 @@ if false then
 ##  <M>H_k(G, \mathbb{F}_p)</M> for all <M>k</M> in the range <M>k=1</M> to 
 ##  <M>k=n</M>. If no value is given for <A>n</A> then increasing values of 
 ##  <M>n</M> are tried to find the minimum value which gives a consistent 
-##  Poincaré series, defined as a the minimum value <M>n &gt; 10</M> such that
+##  Poincaré series, defined as the minimum value <M>n &gt; 10</M> such that
 ##  <C>PoincareSeries(G, n) = PoincareSeries(G, n-1) = PoincareSeries(G, n-2)</C>.
 ##  <P/>
 ##  This function uses the &HAP; function 
