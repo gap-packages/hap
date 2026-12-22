@@ -516,7 +516,8 @@ fi;
 ################## KNOTS ##########################################
 ReadPackageHap("/lib/Knots/knotdata.gi");
 ReadPackageHap("/lib/Knots/cubicalKnot.gi");
-ReadPackageHap("/lib/Knots/csvknot.gi");
+#ReadPackageHap("/lib/Knots/csvknot.gi");
+ReadPackageHap("/libAIE/Knots/csvknotAIE.gi");
 ReadPackageHap("/lib/Knots/surface.gi");
 ReadPackageHap("/lib/Knots/identifyKnots.gi");
 
