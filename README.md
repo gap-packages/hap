@@ -22,10 +22,7 @@ using the command "polymake" at the Linux prompt. A few (optional)
 functions rely on Singular software (available from 
 https://www.singular.uni-kl.de/) which should be installed so that it starts 
 using the command "singular" at the Linux prompt. A few (optional) functions
-rely on Graphviz software (available from http://www.graphviz.org/). A few
-(optional) functions rely on Asymptote software (available from 
-https://asymptote.sourceforge.io/) which should be installed so that it starts 
-using the command "asy" at the Linux prompt.
+rely on Graphviz software (available from http://www.graphviz.org/).
 
 Please send your bug reports to graham.ellis(at)nuigalway.ie .
 
@@ -51,19 +48,16 @@ your home directory.)
 * Help on HAP can be found on the HAP home page (a version of which is
 included in directory "pkg/Hap1.79/www" of this distribution).
 
-* Performance of the function ResolutionAnick can be enhanced by compiling a C
-component for it.  To do this, change to the HAP directory inside "pkg/" and 
-type "./configure" followed by "make". (If GAP is not installed two directories
-above HAP, type "./configure path/to/gap" instead, where path/to/gap is the 
-directory containing GAP.) This needs a C compiler. Restart GAP afterwards so 
-that the compiled code is loaded with HAP.
+* Performance can be significantly improved by using a compiled version of the
+HAP library. A compiled version can be created by the following steps.
 
-* The function ResolutionPrimePowerGroup allows for the option of using a 
-Groebner basis algorithm of Simon King and David Green. To enable this option, 
-first run "./configure" in the HAP directory as above, and then type 
-"sh gk/install-groebner.sh". The script downloads Green and King's C code from
- https://github.com/simon-king-jena/SharedMeatAxe and https://github.com/sagemath/modular_resolution 
-(both released under the GNU General Public License), and compiles it into the
-directory "gk/install". It needs an internet connection, git, a C compiler, 
-make, autoconf, automake and libtool, and takes about a minute. It can be run 
-at any time after installing HAP, and run again later to update the code.
+1. Change to the directory "pkg/Hap1.79/" .
+2. Edit the file "compile" so that: PKGDIR is equal to the path to the
+directory "pkg" where your GAP packages are stored; GACDIR is equal to the
+path to the directory where the GAP compiler "gac" is stored.
+3. Type "./compile" .
+
+The next time HAP is loaded a compiled version will be loaded.
+
+* Should you want to return to an uncompiled version, change to the directory
+"pkg/Hap1.79/" and type "./uncompile".
