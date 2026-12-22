@@ -21,6 +21,11 @@ This file describes changes in the HAP package.
 - Fix the cohomology of `HomToIntegers(R)` in the top degree of a finite complex
   `R`, such as `EquivariantCWComplexToResolution(Y)`, which raised an error
 - Fix `Bockstein(C,n,p)` for a chain complex `C`, which always raised an error
+- Fix `NonFreeResolutionFiniteSubgroup(R,K)` for complexes with several orbits of
+  cells in a dimension. It no longer accepts `R,G,K`, and `K` must be a group,
+  not a list of generators
+- Fix `Order` for abelian groups of 2x2 matrices of quadratic numbers: it
+  returned `infinity` if a generator had order 12
 
 ## 1.79 (2026-09-01)
 
