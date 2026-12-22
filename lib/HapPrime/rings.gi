@@ -262,11 +262,11 @@ end
 ##  for cyclic groups is returned without calculation, and for 
 ##  groups which can be expressed as a direct product, the cohomology ring
 ##  is computed as a tensor product of its direct factors (thus the 
-##  cohomology ring of all Abelian groups are also returned with minimal
+##  cohomology rings of all Abelian groups are also returned with minimal
 ##  computation.)
 ##  <P/> 
 ##  When given a <M>p</M>-group <A>G</A> and integer <A>n</A>, this function 
-##  computes the presentation modulo all elements of degree greater <A>n</A>.
+##  computes the presentation modulo all elements of degree greater than <A>n</A>.
 ##  Alternatively, a minimal resolution <A>R</A> (with <A>n</A> terms) can be 
 ##  input, or a structure constant algebra <A>A</A> with embedded degrees
 ##  (from <Ref Func="ModPCohomologyRing" BookName="HAP"/>).
@@ -392,7 +392,7 @@ InstallMethod(Mod2CohomologyRingPresentation,
 ##  sheets of the spectral sequence, or all of the sequence up to convergence,
 ##  if that occurs before the <M>(n+1)</M>th sheet. The Lyndon-Hochschild-Serre
 ##  spectral sequence starts at the <M>E_2</M> sheet, so the first element in
-##  returned list will always be empty. If <A>n</A> is set to 
+##  the returned list will always be empty. If <A>n</A> is set to 
 ##  <K>infinity</K> then the length of the returned list equals the number of 
 ##  sheets for convergence, and the last sheet in the list is the limiting 
 ##  sheet.
@@ -413,7 +413,7 @@ InstallMethod(Mod2CohomologyRingPresentation,
 ##      value in these cases can save time.</Item>
 ##    <Item><C>LargerLHSBicomplexBreak</C> if set to <K>true</K> will 
 ##      force the calculation to enter a break loop before restarting with a 
-##      larger bicomplex, should the bicomplex be found to be too small. The user
+##      larger bicomplex, should the bicomplex be found to be too small. The
 ##      user is prompted to type <C>return;</C> before continuing. The default
 ##      behaviour is <K>false</K>, i.e. no prompt.</Item>
 ##    <Item><C>LargerLHSBicomplexFail</C> if set to <K>true</K> will 
@@ -728,7 +728,7 @@ InstallMethod(ModPRingBasisAsPolynomials,
 ##  <ManSection>
 ##  <Var Name="HAPPRIME_LastLHSBicomplexSize"/>
 ##  <Description>
-##  Stores the last bicomplex size last used by 
+##  Stores the last bicomplex size used by 
 ##  <Ref Func="LHSSpectralSequenceLastSheet"/>. Used for testing and generating
 ##  results for paper.
 ##  </Description>

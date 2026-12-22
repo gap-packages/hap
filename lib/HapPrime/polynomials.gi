@@ -664,7 +664,7 @@ end);
 ##  in <A>new</A>. The returned object is either a polynomial or a list of 
 ##  polynomials in the new indeterminates, depending on the input object.
 ##  The change of variable arguments, <A>old</A> and <A>new</A>, do not 
-##  have to be simply indeterminates: they can be can be lists of polynomials 
+##  have to be simply indeterminates: they can be lists of polynomials 
 ##  which are equivalent in the two different sets of indeterminates.
 ##  If a polynomial cannot be converted (i.e. if it cannot be generated from the
 ##  polynomials in <A>old</A>) then <K>fail</K> is returned for that polynomial.
