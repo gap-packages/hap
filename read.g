@@ -4,9 +4,6 @@
 ##
 #####################################################################
 
-#Copy this file to read.g to avail of efficiencies implemented with 
-#the help of ChatGPT. (AIE = AI Enhanced)
-
 HAPconstant:=2;	
 SetInfoLevel(InfoWarning,0); #We shouldn't really do this!
 ReadPackage("HAP","boolean");
@@ -22,7 +19,7 @@ ReadPackageHap:=function(file)
 local str, i, ln;
 
 #if COMPILED=false then
-if false then
+if false then 
 ReadPackage("HAP", file);
 else
 
@@ -175,9 +172,6 @@ ReadPackageHap( "lib/NonabelianTensor/weak.gi");
 ReadPackageHap( "lib/Resolutions/resAspherical.gi");
 ReadPackageHap( "lib/Resolutions/resAbGroup.gi");
 ReadPackageHap( "lib/Resolutions/resFiniteGroup.gi");
-ReadPackageHap( "libAIE/ResolutionsAIE/resFiniteGroupALT2AIE.gi");
-ReadPackageHap( "libAIE/ResolutionsAIE/anickAIE.gi");
-ReadPackageHap( "libAIE/ResolutionsAIE/anickMonoidAIE.gi");
 ReadPackageHap( "lib/Resolutions/barComplexMonoid.gi");
 ReadPackageHap( "lib/Resolutions/resSmallFpGroup.gi");
 ReadPackageHap( "lib/Resolutions/presentation.gi");
@@ -215,13 +209,10 @@ ReadPackageHap( "lib/Functors/tensorWithZmodP.gi");
 ReadPackageHap( "lib/Functors/various.gi");
 ReadPackageHap( "lib/Functors/myPcgs.gi");
 ReadPackageHap( "lib/Functors/various_extra.gi");
-#ReadPackageHap( "lib/Functors/equiChainMap.gi");
-ReadPackageHap( "libAIE/Functors/equiChainMapAIE.gi");
-#ReadPackageHap( "lib/Functors/modularEquiChainMap.gi");
-ReadPackageHap( "libAIE/Functors/primePartDerivedAIE.gi");
-#ReadPackageHap( "lib/Functors/primePartDerived.gi");
-#ReadPackageHap( "lib/Functors/primePartDerivedvsgc.gi");
-ReadPackageHap( "libAIE/Functors/primePartDerivedvsgcAIE.gi");
+ReadPackageHap( "lib/Functors/equiChainMap.gi");
+ReadPackageHap( "lib/Functors/modularEquiChainMap.gi");
+ReadPackageHap( "lib/Functors/primePartDerived.gi");
+ReadPackageHap( "lib/Functors/primePartDerivedvsgc.gi");
 ReadPackageHap( "lib/Functors/homToZ.gi");
 ReadPackageHap( "lib/Functors/tensorWithRationals.gi");
 ReadPackageHap( "lib/Functors/homToZmodP.gi");
@@ -231,8 +222,7 @@ ReadPackageHap( "lib/Functors/transfer.gi");
 ReadPackageHap( "lib/Functors/bianchiHomogeneousPolys.gi");
 ReadPackageHap( "lib/Functors/homogeneousPolys.gi");
 ReadPackageHap( "lib/Functors/simplify.gi");
-#ReadPackageHap( "lib/Functors/alexander.gi");
-ReadPackageHap( "libAIE/Functors/alexanderAIE.gi");
+ReadPackageHap( "lib/Functors/alexander.gi");
 ReadPackageHap( "lib/Functors/dualComplex.gi");
 ReadPackageHap( "lib/Functors/tensorNonFree.gi");
 
@@ -267,16 +257,12 @@ ReadPackageHap("lib/Wunden/initWunden.gi");
 
 
 
-
 ##################### HOMOLOGY ######################################
-ReadPackageHap( "libAIE/Homology/integralHomologyAIE.gi");
+ReadPackageHap( "lib/Homology/integralHomology.gi");
 #ReadPackageHap( "lib/Homology/integralHomology.may2017working");
 ReadPackageHap( "lib/Homology/lefschetz.gi");
-#ReadPackageHap( "lib/Homology/modularHomology.gi");
-ReadPackageHap( "libAIE/Homology/modularHomologyAIE.gi");
-#ReadPackageHap( "lib/Homology/modularHomologyVectSpace.gi");
-ReadPackageHap( "libAIE/Homology/modularHomologyVectSpaceAIE.gi");
-ReadPackageHap( "libAIE/Homology/homologyModQAIE.gi");   # December 2026
+ReadPackageHap( "lib/Homology/modularHomology.gi");
+ReadPackageHap( "lib/Homology/modularHomologyVectSpace.gi");
 ReadPackageHap( "lib/Homology/homology.gi");
 ReadPackageHap( "lib/Homology/cat1homology.gi");
 ReadPackageHap( "lib/Homology/groupHomology.gi");
@@ -286,11 +272,9 @@ ReadPackageHap( "lib/Homology/syzygy.gi");
 ReadPackageHap( "lib/Homology/cycles.gi");
 ReadPackageHap( "lib/Homology/cocycleCondition.gi");
 ReadPackageHap( "lib/Homology/isSuperperfect.gi");
-#ReadPackageHap( "lib/Homology/modularCohomology.gi");
-ReadPackageHap( "libAIE/Homology/modularCohomologyAIE.gi");
+ReadPackageHap( "lib/Homology/modularCohomology.gi");
 ReadPackageHap( "lib/Homology/solutionsMat.gi");
-#ReadPackageHap( "lib/Homology/groupCohomology.gi");
-ReadPackageHap( "libAIE/Homology/groupCohomologyAIE.gi");
+ReadPackageHap( "lib/Homology/groupCohomology.gi");
 ReadPackageHap( "lib/Homology/integralHomologyObj.gi");
 ReadPackageHap( "lib/Homology/integralCohomologyObj.gi");
 ReadPackageHap( "lib/Homology/persistent.gi");
@@ -299,8 +283,7 @@ ReadPackageHap( "lib/Homology/new_persistent.gi");
 ##################### PERTURBATIONS #################################
 ReadPackageHap( "lib/Perturbations/resExtension.gi");
 ReadPackageHap( "lib/Perturbations/resDirectProd.gi");
-#ReadPackageHap( "lib/Perturbations/twistedTensorProduct.gi");
-ReadPackageHap( "libAIE/Perturbations/twistedTensorProductAIE.gi");
+ReadPackageHap( "lib/Perturbations/twistedTensorProduct.gi");
 ReadPackageHap( "lib/Perturbations/resFiniteExt.gi");
 ReadPackageHap( "lib/Perturbations/resNormalSer.gi");
 ReadPackageHap( "lib/Perturbations/resFiniteDirectProd.gi");
@@ -326,13 +309,10 @@ ReadPackageHap( "lib/ArtinCoxeter/noncrossing.gi");
 
 
 #################### COHOMOLOGY RINGS ###############################
-#ReadPackageHap( "lib/Rings/intCoh.gi");
-ReadPackageHap( "libAIE/Rings/intCohAIE.gi");
-#ReadPackageHap( "lib/Rings/cocycleChainMap.gi");
-ReadPackageHap( "libAIE/Rings/cocycleChainMapAIE.gi");
+ReadPackageHap( "lib/Rings/intCoh.gi");
+ReadPackageHap( "lib/Rings/cocycleChainMap.gi");
 ReadPackageHap( "lib/Rings/cupProduct.gi");
-#ReadPackageHap( "lib/Rings/integralGens.gi");
-ReadPackageHap( "libAIE/Rings/integralGensAIE.gi");
+ReadPackageHap( "lib/Rings/integralGens.gi");
 
 ################### POLYMAKE #######################################
 ReadPackageHap( "lib/Polymake/aspherical.gi");
@@ -353,12 +333,9 @@ ReadPackageHap( "lib/Polycyclic/resNilpotentPcpGrp.gi");
 
 ################### MOD P RINGS ####################################
 ReadPackageHap( "lib/ModPRings/record.gi");
-#ReadPackageHap( "lib/ModPRings/recordPart1.gi");
-ReadPackageHap( "libAIE/ModPRings/recordPart1AIE.gi");
-#ReadPackageHap( "lib/ModPRings/recordPartII.gi");
-ReadPackageHap( "libAIE/ModPRings/recordPartIIAIE.gi");
+ReadPackageHap( "lib/ModPRings/recordPart1.gi");
+ReadPackageHap( "lib/ModPRings/recordPartII.gi");
 ReadPackageHap( "lib/ModPRings/functorial.gi");
-ReadPackageHap( "libAIE/ResolutionsModP/resPrimeGroupGroebnerAIE.gi");
 
 
 ################### GRAPHS OF GROUPS ###############################
@@ -516,14 +493,12 @@ fi;
 ################## KNOTS ##########################################
 ReadPackageHap("/lib/Knots/knotdata.gi");
 ReadPackageHap("/lib/Knots/cubicalKnot.gi");
-#ReadPackageHap("/lib/Knots/csvknot.gi");
-ReadPackageHap("/libAIE/Knots/csvknotAIE.gi");
+ReadPackageHap("/lib/Knots/csvknot.gi");
 ReadPackageHap("/lib/Knots/surface.gi");
 ReadPackageHap("/lib/Knots/identifyKnots.gi");
 
 ################## SPARSE ##########################################
 ReadPackageHap("lib/Sparse/sparse.gi");
-ReadPackageHap("libAIE/Sparse/chainComplexEquivalenceAIE.gi");
 
 
 ################# CRYSTALLOGRAPHIC GROUPS #####################
@@ -541,14 +516,12 @@ ReadPackageHap("lib/Operations/hapOps.gi");
 ################## HAP PRIME ##################################
 if IsPackageMarkedForLoading("singular","06.07.23") then
 ReadPackageHap("lib/HapPrime/singular.gi");
-#ReadPackageHap("lib/HapPrime/rings.gi");
-ReadPackageHap("libAIE/HapPrime/ringsAIE.gi");
+ReadPackageHap("lib/HapPrime/rings.gi");
 ReadPackageHap("lib/HapPrime/ringhomomorphism.gi");
 ReadPackageHap("lib/HapPrime/gradedalgebra.gi");
 ReadPackageHap("lib/HapPrime/polynomials.gi");
 ReadPackageHap("lib/HapPrime/happrime.gi");
-#ReadPackageHap("lib/HapPrime/derivation.gi");
-ReadPackageHap("libAIE/HapPrime/derivationAIE.gi");
+ReadPackageHap("lib/HapPrime/derivation.gi");
 #ReadPackageHap("lib/HapPrime/poincare.gd");
 ReadPackageHap("lib/HapPrime/poincare.gi");
 fi;
@@ -608,30 +581,23 @@ SetInfoLevel(InfoWarning,1); #This is GAP's default level
 ##AFTER THOUGHT######################################################
 ReadPackageHap("lib/hap_afterthought.gd");
 
+##AIE FUNCTIONS######################################################
+InstallGlobalFunction(ResolutionAnick,
+function(arg);
+if Order(arg[1])<24 then return ResolutionFiniteGroup(arg[1],arg[2]); fi;
+return ResolutionNormalSeries(UpperCentralSeries(arg[1]),arg[2]);
+end);
 
-##LOAD ANY COMPILE FILES#################################################
-pkg_name := "hap";;
-
-# Locate the 'src' directory within the package
-pkg_dirs := DirectoriesPackageLibrary( pkg_name, "src" );;
-
-if IsEmpty( pkg_dirs ) then
-    Error( "Could not find the 'src' directory for package: ", pkg_name );
+InstallGlobalFunction(ResolutionFiniteGroup,
+function(arg);
+if Length(arg)=2 then 
+return ResolutionFiniteGroup_alt(arg[1],arg[2]);
+elif Length(arg)=3 then
+return ResolutionFiniteGroup_alt(arg[1],arg[2],arg[3]);
+elif Length(arg)=4 then
+return ResolutionFiniteGroup_alt(arg[1],arg[2],arg[3],arg[4]);
+elif Length(arg)=5 then
+return ResolutionFiniteGroup_alt(arg[1],arg[2],arg[3],arg[4],arg[5]);
 fi;
 
-src_dir := pkg_dirs[1];;
-
-# Read all filenames in the 'src' directory
-files := DirectoryContents( src_dir );;
-
-# Loop through the files, filter for '.so', and load them
-for f in files do
-    if EndsWith( f, ".so" ) then
-        # Construct the full file path cleanly
-        full_path := Filename( src_dir, f );
-        
-        #Print( "Loading dynamic module: ", full_path, "\n" );
-        LoadDynamicModule( full_path );
-    fi;
-od;
-
+end);
