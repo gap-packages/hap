@@ -100,18 +100,22 @@ end);
 ##########################################################
 InstallGlobalFunction(GroupHomologyOfCommutativeDiagram,
 function(arg)
-	local D, deg, prime, Resol, ResLst, Obs, Arrs, tmp, 
+	local D, deg, prime, Resol, Groups, ResLst, Obs, Arrs, tmp, 
 	hom,RG,G,RQ,eqmap,map,HomologyArrs, x,y;;
 
 #####INPUT#################
 D:=arg[1]; #A commutative diagram of groups
 deg:=arg[2]; #The degree in which homology will be calculated.
+Groups:=Concatenation(List(D!.arrows,x->[Source(x[1]),Range(x[1])]));
 if Length(arg)>2 then
 prime:=arg[3];
-else prime:=PrimePGroup(Source(D!.arrows[1][1])); fi;
+else prime:=PrimePGroup(First(Groups,G->Order(G)>1)); fi;
 if Length(arg)>3 then
 Resol:=arg[4]; else
-  if not prime=0 then
+  #ResolutionPrimePowerGroup(G,n) is defined over the field of p elements
+  #for the prime p dividing the order of G. PrimePGroup returns fail for
+  #the trivial group.
+  if ForAll(Groups,G->IsPGroup(G) and PrimePGroup(G) in [prime,fail]) then
   Resol:=ResolutionPrimePowerGroup;
   else
   Resol:=ResolutionFiniteGroup;
