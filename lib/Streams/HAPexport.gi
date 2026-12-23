@@ -87,8 +87,6 @@ InstallOtherMethod(HAPPrintTo,
       "Method for writing a HAP regular CW-complex to a file",
         [IsString, IsHapRegularCWComplex],
 function(file,X)
-local Dims;
-
 
 #Create a gap function
 PrintTo(file,"HAPTEMPORARYFUNCTION:=Objectify(HapRegularCWComplex,rec()); \n\n");
@@ -121,14 +119,7 @@ AppendTo(file,"HAPTEMPORARYFUNCTION!.properties:=\n");
 AppendTo(file,X!.properties);
 AppendTo(file,";\n\n");
 
-Dims:=List([0..Dimension(X)],n->X!.nrCells(n));
-AppendTo(file,"DIMS:=\n");
-AppendTo(file,Dims);
-AppendTo(file,";\n\n");
-
-AppendTo(file,"HAPTEMPORARYFUNCTION!.nrCells:=");
-AppendTo(file,"function(n) if IsBound(DIMS[n+1]) then return DIMS[n+1]; fi; return 0; end;");
-AppendTo(file,";\n\n");
+#HAPRead sets the component nrCells.
 
 end);
 #####################################################################

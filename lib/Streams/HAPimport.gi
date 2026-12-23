@@ -14,7 +14,8 @@ function(file)
 		Dimension,
 		ChangeSign,
 		Boundary,
-		Homotopy;
+		Homotopy,
+		Dims;
 
 ##################### READ FILE TO R ################################
 MakeReadWriteGlobal("HAPTEMPORARYFUNCTION");
@@ -22,7 +23,6 @@ Read(file);
 if IsFunction(HAPTEMPORARYFUNCTION) then
 R:=HAPTEMPORARYFUNCTION();
 else
-Print("YES\n");
 R:=HAPTEMPORARYFUNCTION;
 fi;
 HAPTEMPORARYFUNCTION:=0;
@@ -31,6 +31,14 @@ MakeReadOnlyGlobal("HAPTEMPORARYFUNCTION");
 
 if IsList(R) then return R; fi;
 
+if IsHapRegularCWComplex(R) then
+Dims:=List(R!.boundaries,Length);
+R!.nrCells:=function(n)
+if n<0 or n>=Length(Dims) then return 0; fi;
+return Dims[n+1];
+end;
+return R;
+fi;
 
 if FiltersType(R.type)=FiltersType(HapResolution) then 
 ###########################HapResolution#############################
