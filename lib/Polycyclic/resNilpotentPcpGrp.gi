@@ -43,7 +43,7 @@ fi;
 
 E:=Source(EEhomGG);
 G:=Range(EEhomGG);			#####here
-if Test="TestFiniteness" then
+if Test="TestFiniteness" and IsFinite(N) then
 RN:=ResolutionFiniteGroup(N,K);
 else
 RN:=ResolutionNilpotentGroup(N,K);;

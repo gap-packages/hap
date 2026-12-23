@@ -15,7 +15,7 @@ local
 	MultE,
 	InvE,
 	PreimagesRecordG,PreimagesRecordE,
-	NisFinite,GisFinite,EisFinite,
+	NisFinite,GisFinite,EisFinite,HasAllElts,
 	Lngth,T,
 	AppendToElts,
 	gn,i,j,x,y;
@@ -48,13 +48,15 @@ NisFinite:=false;
 GisFinite:=false;
 EisFinite:=false; 
 if TestFinite then
-if IsFinite(N) then
-	if Order(N)<=Length(RN!.elts) then NisFinite:=true; fi;
-fi;
-
-if IsFinite(G) then
-        if Order(G)<=Length(RG!.elts) then GisFinite:=true; fi;
-fi;
+	#############################################################
+	# The list elts of a resolution can contain repetitions.
+	HasAllElts:=function(H,elts)
+	return IsFinite(H) and not Length(elts)=infinity
+	       and Length(Set(elts))=Order(H);
+	end;
+	#############################################################
+NisFinite:=HasAllElts(N,RN!.elts);
+GisFinite:=HasAllElts(G,RG!.elts);
 
 EisFinite:=IsFinite(E);
 fi;
@@ -124,8 +126,7 @@ else
 fi;
 
 if GisFinite and EisFinite then
-PreimagesRecordE:=List([1..Order(G)],x->
-	Position(EltsE,PreImRep(RG!.elts[x])));
+PreimagesRecordE:=List(RG!.elts,x->Position(EltsE,PreImRep(x)));
 	
 	#########################################
 	GmapE:=function(x)
