@@ -25,7 +25,7 @@ local
     L,i,k,n,q,r,s,t,
     InducedHtpyGen, InducedHtpyWord, DelListSum, #Added Feb 2014 BUI A.T.
     Homotopy, HomotopyGen, NegateListWord, VertHtpy, 
-    InducedHtpyList, IndHtpyRec;    
+    InducedHtpyList, IndHtpyRec, InducedHtpyRep, InducedHtpyRepRec;    
 
     SetInfoLevel(InfoWarning,0);
 
@@ -233,7 +233,7 @@ local
 
         for L in StabGrps do
             Add(StabResls,List(L,    
-                g->ExtendScalars(ResolutionFG(g,i),G,EltsG))
+                g->ExtendScalars(ResolutionFG(g,i),G,EltsG,true))
                 );
             i:=Maximum(0,AbsInt(i-1));
         od;
@@ -241,7 +241,7 @@ local
         for L in StabGrps do
             Add(StabResls,List(L,
             g->ExtendScalars(ResolutionFiniteGroup(g,i,false,prime),
-            G,EltsG)));
+            G,EltsG,true)));
             i:=Maximum(0,AbsInt(i-1));
         od;
     fi;
@@ -689,6 +689,41 @@ local
 
 
 
+    ###################################################################
+    ##  InducedHtpyRep(m,[k,i])
+    ##
+    ##  Rewrites the cell EltsG[i].e_k of dimension m as +-t.e_k, where t
+    ##  is the coset representative that ExtendScalars(...,true) uses for
+    ##  the stabilizer of e_k. Then the vertical homotopy vanishes on the
+    ##  lifted cell, as the homotopy formula in HomotopyGen requires.
+    ##  (Added December 2026.)
+    ##
+    InducedHtpyRepRec:=[];
+    InducedHtpyRep:=function(m,x)
+    local k,H,rc,gg,rr,u,pu,pt,a;
+        k:=AbsInt(x[1]);
+        if not IsBound(InducedHtpyRepRec[m+1]) then InducedHtpyRepRec[m+1]:=[]; fi;
+        if not IsBound(InducedHtpyRepRec[m+1][k]) then
+            H:=StabGrps[m+1][k];
+            InducedHtpyRepRec[m+1][k]:=rec(H:=H,
+                c0:=CanonicalRightCountableCosetElement(H,One(H)),vals:=[]);
+        fi;
+        rc:=InducedHtpyRepRec[m+1][k];
+        if not IsBound(rc.vals[x[2]]) then
+            gg:=EltsG[x[2]];
+            rr:=rc.c0^-1*CanonicalRightCountableCosetElement(rc.H,gg^-1);
+            u:=rr*gg;                     # gg = rr^-1*u with u in H
+            pu:=Position(EltsG,u);
+            if pu=fail then Add(EltsG,u); pu:=Length(EltsG); fi;
+            pt:=Position(EltsG,rr^-1);
+            if pt=fail then Add(EltsG,rr^-1); pt:=Length(EltsG); fi;
+            rc.vals[x[2]]:=[action(m,k,pu),pt];
+        fi;
+        a:=rc.vals[x[2]];
+        return [a[1]*x[1],a[2]];
+    end;
+    ###################################################################
+
     ###################################################################     
     #1
     #F  InducedHtpyGen
@@ -713,7 +748,7 @@ local
             pr:=-r;pt:=-t;
         fi;
 
-        y:=StructuralCopy(P!.homotopy(q,[pr,g]));
+        y:=List(P!.homotopy(q,[pr,g]),x->InducedHtpyRep(q+1,x));
         if pt>0 then 
             Apply(y,x->[x[1],1,x[2]]);
         else 

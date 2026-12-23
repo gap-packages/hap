@@ -593,7 +593,7 @@ local
 	BoundaryS,Boundary,
 	HomotopyS,Homotopy,
 	PseudoBoundary,n,k,PseudoHomotopy,FinalHomotopy,
-	PosG;
+	PosG, c0;
 
 S:=arg[1];
 G:=arg[2];
@@ -641,6 +641,13 @@ end;
 #######################################
 
 GmapTHrec:=[];
+# With the optional 4th argument true, the identity represents the trivial
+# coset, so the homotopy of S is applied at the identity (December 2026).
+if Length(arg)>3 and arg[4]=true then
+c0:=CanonicalRightCountableCosetElement(H,One(H));
+else
+c0:=One(H);
+fi;
 #######################################
 GmapTH:=function(g)    #ht=g^-1 ==> g=t^-1 h^-1
 local t,h,gg,pos1,pos2;
@@ -649,7 +656,7 @@ if IsBound(GmapTHrec[g]) then return GmapTHrec[g]; fi;
 
 gg:=EltsG[g]^-1;
 #t:=CanonicalRightCosetElement(H,gg)^-1;
-t:=CanonicalRightCountableCosetElement(H,gg)^-1;
+t:=(c0^-1*CanonicalRightCountableCosetElement(H,gg))^-1;
 #t:=CanonicalRightCosetElement(H,gg)^-1;
 
 h:=(gg*t)^-1;

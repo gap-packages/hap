@@ -21,15 +21,33 @@ This file describes changes in the HAP package.
 - Fix the cohomology of `HomToIntegers(R)` in the top degree of a finite complex
   `R`, such as `EquivariantCWComplexToResolution(Y)`, which raised an error
 - Fix `Bockstein(C,n,p)` for a chain complex `C`, which always raised an error
-- Fix `NonFreeResolutionFiniteSubgroup(R,K)` for complexes with several orbits of
-  cells in a dimension. It no longer accepts `R,G,K`, and `K` must be a group,
-  not a list of generators
+- Fix `NonFreeResolutionFiniteSubgroup(R,K)` for complexes with several orbits 
+  of cells in a dimension. It no longer accepts `R,G,K`, and `K` must be a 
+  group, not a list of generators
 - Fix `Order` for abelian groups of 2x2 matrices of quadratic numbers: it
   returned `infinity` if a generator had order 12
+- Add the methods listed in the manual for `Homology`, `Bettinumbers`,
+  `CochainComplex` and `Cohomology` of cubical complexes, `Cohomology` of pure
+  cubical and pure permutahedral complexes, `Bettinumbers(K,n)` of simplicial
+  complexes and `Bettinumbers(C)` of chain complexes
+- Fix `SymmetricMatrixToFilteredGraph(S,t,m)`: clique complexes lacked the edges
+  shorter than `m/t`, which gave wrong persistent Betti numbers, and
+  `FiltrationTermOfGraph` included pairs farther apart than `m`
+- Fix `MorseFiltration` with `bool=false`: the last term was not the full
+  complex
+- Fix `GroupHomologyOfCommutativeDiagram(D,n,0)`, which raised an error instead
+  of returning integral homology
+- Fix `ReducedSuspendedChainComplex`, which returned a complex with wrong
+  homology in degree 1
+- Fix `Compose` for FpG-module homomorphisms, which returned a list instead of a
+  homomorphism
 - Rename `IntegralHomology`, `IntegralHomologyOfChainComplex`,
   `ModularHomology`, `IntegralCohomology` and `ModularCohomology` by adding the
   prefix `HAP_`. The previous `HAP_IntegralCohomology` has been removed, and
   that name now refers to the former `IntegralCohomology`
+- Adjusted FreeZGResolution so that coset reps agree with Extend scalars. 
+  Adjusted 1v in ResolutionBoundaryOfWord so that is can handle v being a list 
+  of group elements.
 
 ## 1.79 (2026-09-01)
 

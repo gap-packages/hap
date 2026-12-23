@@ -329,7 +329,8 @@ for i in [1..AbsoluteValue(n)] do
 Append(v,u);
 od;
 
-return 1*v;
+#return 1*v;
+return List(v,ShallowCopy);   #Dec 2026
 end);
 #####################################################################
 
