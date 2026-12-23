@@ -26,6 +26,21 @@ This file describes changes in the HAP package.
   not a list of generators
 - Fix `Order` for abelian groups of 2x2 matrices of quadratic numbers: it
   returned `infinity` if a generator had order 12
+- Add the methods listed in the manual for `Homology`, `Bettinumbers`,
+  `CochainComplex` and `Cohomology` of cubical complexes, `Cohomology` of pure
+  cubical and pure permutahedral complexes, `Bettinumbers(K,n)` of simplicial
+  complexes and `Bettinumbers(C)` of chain complexes
+- Fix `SymmetricMatrixToFilteredGraph(S,t,m)`: clique complexes lacked the edges
+  shorter than `m/t`, which gave wrong persistent Betti numbers, and
+  `FiltrationTermOfGraph` included pairs farther apart than `m`
+- Fix `MorseFiltration` with `bool=false`: the last term was not the full
+  complex
+- Fix `GroupHomologyOfCommutativeDiagram(D,n,0)`, which raised an error instead
+  of returning integral homology
+- Fix `ReducedSuspendedChainComplex`, which returned a complex with wrong
+  homology in degree 1
+- Fix `Compose` for FpG-module homomorphisms, which returned a list instead of a
+  homomorphism
 - Rename `IntegralHomology`, `IntegralHomologyOfChainComplex`,
   `ModularHomology`, `IntegralCohomology` and `ModularCohomology` by adding the
   prefix `HAP_`. The previous `HAP_IntegralCohomology` has been removed, and
