@@ -2,6 +2,12 @@ This file describes changes in the HAP package.
 
 ## Unreleased
 
+Parts of this release were prepared with the assistance of generative AI. The
+changes to core code made with the help of Claude (Anthropic) are listed under
+"AI-assisted changes to core code" below. Many of the other fixes were
+contributed on GitHub in commits marked `Assisted-by: Generative AI`; see the
+commit history for details.
+
 - Add a first implementation of congruence subgroups of SL(4,Z), and faster
   Γ₀(N) coset methods for SL(3,Z) (#161)
 - Update `AmbientPosition` and `AmbientTree` for SL(3,Z)
@@ -45,9 +51,75 @@ This file describes changes in the HAP package.
   `ModularHomology`, `IntegralCohomology` and `ModularCohomology` by adding the
   prefix `HAP_`. The previous `HAP_IntegralCohomology` has been removed, and
   that name now refers to the former `IntegralCohomology`
-- Adjusted FreeZGResolution so that coset reps agree with Extend scalars. 
-  Adjusted 1v in ResolutionBoundaryOfWord so that is can handle v being a list 
-  of group elements.
+- Fix the contracting homotopy of `ResolutionCubicalCrystGroup(G,n)`, which was
+  wrong for some groups, such as the plane group p2mg. (Adjusted coset to reps
+  agree with Extend scalars.)
+- Let `MultiplyWord(n,w)` accept words `w` that contain group elements
+
+### AI-assisted changes to core code
+
+New code, written by Claude to a human specification:
+
+- Add `ResolutionAnick` for finite solvable groups and `ResolutionAnickOfMonoid`
+  for finitely presented monoids. This is one of two places where Claude 
+  contributed a substantial implementation not based on existing HAP code. 
+  Optional C code for `ResolutionAnick` is in `src/anick.c`. The input 
+  and output formats were human specified; Claude referred to the literature 
+  for details of the well documented construction.
+- Add the option `ResolutionPrimePowerGroup(G,n:engine:="groebner")`, which
+  calls C code of David Green and Simon King. That code is not part of HAP; see
+  `gk/README` for how to install it. HAP's wrapper program `gk/resdriver.c` was
+  implemented by Claude.
+- Add 'HAP_HomotopySL3Z(K[,method])' for adding a contracting homotopy to the
+  existing complex K=ContractibleGcomplex("SL(3,Z)c"). The existing 
+  'BuildLocalHomotopy(K,r)' function was provided to Claude as a template. An 
+  algorithm, using the existing VoronoiReduce(SL(3,Integers),M) function, was 
+  human specified. Claude implemented the code and small wrapper function 
+  'ContractibleGcomplexWithHomotopy(K[ ,option])'. This is the second of two 
+  places where Claude contributed a substantial implementation not based on 
+  existing HAP code.
+  
+
+Extensions of existing functions:
+
+- Add `ChainComplexEquivalenceOfChainComplex`, which extends the method of
+  `ChainComplexEquivalenceOfRegularCWComplex` to arbitrary chain complexes of
+  free abelian groups, and to coefficients modulo a prime power
+- Add `TensorWithIntegersModQ`, and extend `Homology` to coefficients modulo a
+  prime power
+
+Corrections:
+
+- Fix a sign in the Bockstein of a product in `ModPSteenrodAlgebra`, which could
+  give errors in odd characteristic
+- Fix a sign in `CupProductOfRegularCWComplexModP`, and orientation signs in
+  chain maps induced by maps of regular CW-complexes. Both could give errors in
+  odd characteristic
+- Fix `LHSSpectralSequence` and the homology of a `HAPDerivation`. These are 
+  used in the test that a mod 2 cohomology ring presentation is complete. The 
+  ring presentation obtained from a given number of terms of a resolution was 
+  not affected
+- Fix `IntegralRingGenerators`, which mixed two different cohomology bases
+- Fix the generator degrees in some tensor products of graded algebra
+  presentations
+- Fix an occasional error in the Tietze reduction of resolutions that have a
+  contracting homotopy
+- Fix the position of entries in the matrix returned by
+  `PersistentCohomologyOfQuotientGroupSeries`
+
+Performance:
+
+- Speed up `ResolutionFiniteGroup`, `ResolutionPrimePowerGroup`,
+  `EquivariantChainMap`, `ModPCohomologyRing`, `IntegralRingGenerators`,
+  `GroupHomology` and `GroupCohomology`, and the computation of integral and
+  modular homology and cohomology of chain complexes
+- Induced maps on finite homology groups are now typically homomorphisms of pc
+  groups rather than of pcp groups
+
+Files in which Claude did not start from an existing HAP file, or substantially
+changed the structure of one, are in the directory `libAIE/`. Original files,
+where they exist, remain in `lib/`. To load the originals, copy `readOriginal.g`
+to `read.g`.
 
 ## 1.79 (2026-09-01)
 

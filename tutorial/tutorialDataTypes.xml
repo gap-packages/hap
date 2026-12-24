@@ -1,0 +1,758 @@
+<Chapter Label="chapDataTypes"><Heading>Representations and data types</Heading>
+
+<P/>The typical <B>HAP</B> user does not need to know the precise details of how mathematical concepts are represented in <B>HAP</B>. However, a user who wishes to extend the package will need such details.
+
+<P/>Some concepts are represented using existing <B>GAP</B> data types. These are described in Section <Ref Sect="secExistingTypes"/>. Other concepts are represented using new <B>GAP</B> data types. These are described in Section <Ref Sect="secNewTypes"/>. Most of the new data types have a boolean valued test function with a name of the form <C>IsHapNameOfDataType(X)</C>. Section <Ref Sect="secMissingTypes"/> lists data types whose descriptions have still to be written.
+
+<P/>Throughout this chapter <M>\mathbb Z</M> denotes the ring of integers or, where the context allows, the ring of integers modulo <M>p</M> or the field of rationals. The group ring of a group <M>G</M> is denoted by <M>\mathbb ZG</M>.
+
+<Section Label="secExistingTypes"><Heading>HAP representations using existing GAP data types</Heading>
+
+<List>
+
+<Mark>Free <M>\mathbb ZG</M>-module (words)</Mark>
+<Item>
+Let <C>elts</C> be a (partial) listing of the elements in some group <M>G</M>, which could be finite or infinite. A word <M>w</M> in a free <M>\mathbb ZG</M>-module <M>M</M> of rank <M>n</M> is represented by a list of integer pairs
+<P/><M>w=[[i_1,g_1], [i_2,g_2], \ldots, [i_k,g_k]].</M>
+<P/>The non-zero integers <M>i_j</M> lie in the range between <M>-n</M> and <M>n</M> and correspond to the free <M>\mathbb ZG</M>-generators of <M>M</M> and their additive inverses. The integers <M>g_j</M> are positive and correspond to the group elements <C>elts[</C><M>g_j</M><C>]</C>. The (partial) listing <C>elts</C> may contain duplicate copies of elements of <M>G</M>.
+</Item>
+
+<Mark>Additive functor (additive contravariant functor)</Mark>
+<Item>
+A functor <M>T</M> is a function which inputs either a <M>\mathbb ZG</M>-resolution <M>R</M> or else an equivariant chain map <M>f\colon R\rightarrow S</M> between resolutions.
+<List>
+<Item>On input <M>R</M> it returns a chain complex <M>T(R)</M>.</Item>
+<Item>On input <M>f\colon R\rightarrow S</M> it returns a chain map <M>T(f)\colon T(R)\rightarrow T(S)</M>.</Item>
+</List>
+A contravariant functor is similar, except that <M>T(R)</M> is a cochain complex and <M>T(f)\colon T(S)\rightarrow T(R)</M> is a cochain map. Examples are <C>TensorWithIntegers</C> and <C>HomToIntegers</C>.
+</Item>
+
+<Mark>Homology group (cohomology group)</Mark>
+<Item>
+A homology group <M>H_n(C)</M> of a chain complex of free <M>\mathbb Z</M>-modules, with <M>\mathbb Z</M> the ring of integers, is a finitely generated abelian group. It is represented by the list of its abelian invariants. A positive entry <M>d</M> in the list denotes a cyclic summand of order <M>d</M>, and an entry <M>0</M> denotes an infinite cyclic summand.
+<P/>A homomorphism <M>H_n(C)\rightarrow H_n(D)</M> of homology groups is represented as a <B>GAP</B> group homomorphism. Its source and range are typically pc groups or pcp groups.
+<P/>Cohomology groups and homomorphisms of cohomology groups are represented similarly.
+</Item>
+
+<Mark>Homology vector space (cohomology vector space)</Mark>
+<Item>
+When the ground ring is the field of <M>p</M> elements or the field of rationals the homology group <M>H_n(C)</M> is a vector space. It is represented by a single integer, namely the dimension of the vector space. (The prime <M>p</M> is omitted in this representation.)
+<P/>A homomorphism <M>H_n(C)\rightarrow H_n(D)</M> of mod <M>p</M> homology vector spaces is however represented as a group homomorphism, as in the case of integral homology.
+<P/>Mod <M>p</M> cohomology groups and their homomorphisms are represented similarly.
+</Item>
+
+<Mark>Mtx-module</Mark>
+<Item>
+A module over the mod <M>p</M> group ring <M>\mathbb FG</M> of a finite group <M>G</M> can be represented using the standard <B>GAP</B> notion of <Q>meat-axe</Q> module. Such a module consists of a record <C>M</C> with the following components.
+<List>
+<Item><C>M.generators</C> is a list of matrices over the field of <M>p</M> elements that generates a homomorphic image of <M>G</M>.</Item>
+<Item><C>M.gens</C> is a list of generators of <M>G</M> corresponding to the matrices in <C>M.generators</C>. (This component is optional. In its absence it is assumed that <C>M.gens</C> equals <C>M.generators</C>.)</Item>
+<Item><C>M.dimension</C> is the dimension of the underlying vector space.</Item>
+<Item><C>M.field</C> is the field <M>\mathbb F=GF(p)</M>.</Item>
+<Item><C>M.isMTXModule</C> is the boolean <K>true</K>.</Item>
+</List>
+All modules in <B>HAP</B> are assumed to act on the left. Care is needed because in <B>GAP</B>'s standard meat-axe functions the matrix action is assumed to be on the right. A left meat-axe module can be converted to a right module by replacing generators with their transposes.
+</Item>
+
+<Mark>Coxeter diagram</Mark>
+<Item>
+A Coxeter diagram is a finite graph, with at most one edge between a pair of vertices, whose edges are labelled by integers <M>n&gt;2</M> or <M>n=\infty</M>. The graph is represented as a list <M>D=[L_1,\ldots,L_t]</M> in which each term is itself a list
+<P/><M>L_k=[v_k, [u_{k1},n_{k1}], [u_{k2},n_{k2}], \ldots, [u_{km},n_{km}]]</M>
+<P/>such that vertex <M>v_k</M> is connected to vertex <M>u_{kj}</M> by an edge with label <M>n_{kj}</M>. It is necessary and sufficient to list just those vertices <M>u_{kj} &gt; v_k</M>. We set <M>n_{kj}=0</M> when the edge label is infinity.
+</Item>
+
+<Mark>Graph of groups</Mark>
+<Item>
+A graph of groups is a finite graph, with at most one edge between a pair of vertices, whose vertices are labelled by groups and whose edges are labelled by pairs <M>[f,g]</M> of group monomorphisms <M>f\colon S\rightarrow G</M>, <M>g\colon S\rightarrow H</M> with common source and with ranges <M>G</M> and <M>H</M> equal to the labels of the boundary vertices of the edge.
+<P/>Such a graph is represented as a list <M>D=[L_1,\ldots,L_t]</M> where each <M>L_i</M> is either a group <M>G</M> or a pair <M>[f,g]</M> of group monomorphisms. Each group <M>G</M> arising as a term in the list, or as the range or source of a monomorphism in the list, must be such that <C>HasName(G)</C> is <K>true</K>. Furthermore, distinct groups must have different names. The function <C>GraphOfGroupsTest(D)</C> tests whether a list <M>D</M> has the required form.
+</Item>
+
+<Mark>Array</Mark>
+<Item>
+An array is defined recursively to be a list <M>A=[A_1,\ldots,A_n]</M> of arrays with equal dimension and equal array size. If no entry <M>A_i</M> is a list then the array is said to have dimension <M>1</M> and array size <M>[n]</M>. In general:
+<List>
+<Item><C>ArrayDimension(A)</C> equals <M>1+</M><C>ArrayDimension(</C><M>A_i</M><C>)</C>.</Item>
+<Item><C>ArrayDimensions(A)</C> equals <C>Concatenation(ArrayDimensions(</C><M>A_i</M><C>),[n])</C>.</Item>
+</List>
+For example, a matrix with <M>2</M> rows and <M>3</M> columns has array size <M>[3,2]</M>.
+</Item>
+
+</List>
+</Section>
+
+
+<Section Label="secNewTypes"><Heading>HAP representations involving new GAP data types</Heading>
+
+<P/>Each of the following data types is represented by a component object. The components listed are those on which <B>HAP</B> functions rely. An object may have further components, and these can be listed using the <B>GAP</B> function <C>NamesOfComponents(X)</C>.
+
+<P/>Many of the objects <C>X</C> have a component <C>X!.properties</C> consisting of a list of pairs <C>["name",value]</C> where <C>"name"</C> is a string and <C>value</C> is typically a number, boolean or string. The command <C>EvaluateProperty(X,"name")</C> returns the corresponding value. Example pairs are:
+<List>
+<Item><C>["length",n]</C> which records that there are <M>n</M> terms in a resolution or chain complex;</Item>
+<Item><C>["characteristic",p]</C> which records the characteristic of <M>\mathbb Z</M> (with <M>0</M> denoting the ring of integers, and <M>-1/2</M> denoting the field of rationals);</Item>
+<Item><C>["reduced",true]</C> which records that the degree <M>0</M> term of a resolution is isomorphic to <M>\mathbb ZG</M>;</Item>
+<Item><C>["type","resolution"]</C> which records the type of the object.</Item>
+</List>
+
+<List>
+
+<Mark><M>\mathbb ZG</M>-resolution</Mark>
+<Item>
+A <E><M>\mathbb ZG</M>-resolution</E> means a <E>free</E> <M>\mathbb ZG</M>-resolution of the trivial <M>\mathbb ZG</M>-module <M>\mathbb Z</M>. A <M>\mathbb ZG</M>-resolution
+<P/><M>\cdots \rightarrow M_n \rightarrow M_{n-1} \rightarrow \cdots \rightarrow M_1 \rightarrow M_0 \twoheadrightarrow \mathbb Z</M>
+<P/>is represented by a component object <C>R</C> with the following components.
+<List>
+<Item><C>R!.dimension(k)</C> is a function which returns the <M>\mathbb ZG</M>-rank of the module <M>M_k</M>.</Item>
+<Item><C>R!.boundary(k,j)</C> is a function which returns the image in <M>M_{k-1}</M> of the <M>j</M>-th free generator of <M>M_k</M>. The image is a word in the sense of Section <Ref Sect="secExistingTypes"/>.</Item>
+<Item><C>R!.homotopy(k,[i,g])</C> is a function which returns the image in <M>M_{k+1}</M>, under a contracting homotopy <M>M_k\rightarrow M_{k+1}</M>, of the element <C>[[i,g]]</C> in <M>M_k</M>. (The elements <C>[[i,g]]</C> with <M>i&gt;0</M> freely generate <M>M_k</M> as an abelian group.) For some resolutions a contracting homotopy is not constructed, in which case <C>R!.homotopy</C> is set equal to <K>fail</K>.</Item>
+<Item><C>R!.elts</C> is a (partial) list of (possibly duplicate) elements in <M>G</M>. In some cases <C>R!.elts</C> is a pseudo list (see below) and not a list.</Item>
+<Item><C>R!.group</C> is the group in question, and could be a permutation group, matrix group, finitely presented group etc.</Item>
+<Item><C>R!.properties</C> is a list of properties.</Item>
+</List>
+The operation <C>IsHapResolution(R)</C> returns <K>true</K> for a resolution.
+</Item>
+
+<Mark>Non-free <M>\mathbb ZG</M>-resolution</Mark>
+<Item>
+A non-free <M>\mathbb ZG</M>-resolution is an exact sequence of <M>\mathbb ZG</M>-modules
+<P/><M>\cdots \rightarrow A_n \rightarrow A_{n-1} \rightarrow \cdots \rightarrow A_1 \rightarrow A_0 \twoheadrightarrow \mathbb Z</M>
+<P/>in which the modules are not necessarily free. We can represent such a sequence (non-uniquely) by first choosing free modules <M>M_k</M> mapping onto the <M>A_k</M> and then lifting the homomorphisms to a sequence
+<P/><M>\cdots \rightarrow M_n \rightarrow M_{n-1} \rightarrow \cdots \rightarrow M_1 \rightarrow M_0</M>
+<P/>of homomorphisms of free <M>\mathbb ZG</M>-modules. Note that in the lifted sequence the composite of two consecutive homomorphisms will not in general be zero. The non-free resolution is represented by a component object <C>R</C> with the following components.
+<List>
+<Item><C>R!.dimension(k)</C>, <C>R!.boundary(k,j)</C>, <C>R!.elts</C>, <C>R!.group</C> and <C>R!.properties</C> are as for a <M>\mathbb ZG</M>-resolution, and refer to the free modules <M>M_k</M>.</Item>
+<Item><C>R!.homotopy(k,[i,g])</C> is as for a <M>\mathbb ZG</M>-resolution. For most non-free resolutions a contracting homotopy is not constructed, in which case <C>R!.homotopy</C> is set equal to <K>fail</K>.</Item>
+<Item><C>R!.stabilizer(k,j)</C> is a function which returns the subgroup of <M>G</M> consisting of those elements that fix, up to sign, the image in <M>A_k</M> of the <M>j</M>-th free generator of <M>M_k</M>.</Item>
+<Item><C>R!.action(k,j,g)</C> is a function which returns <M>+1</M> or <M>-1</M> according to how the group element <C>R!.elts[g]</C>, assumed to lie in the stabilizer, acts on the <Q>orientation</Q> of the <M>j</M>-th generator in dimension <M>k</M>.</Item>
+</List>
+The operation <C>IsHapNonFreeResolution(R)</C> returns <K>true</K> for a non-free resolution.
+</Item>
+
+<Mark>Equivariant chain map</Mark>
+<Item>
+An equivariant chain map <M>f\colon R\rightarrow S</M> from a <M>\mathbb ZG</M>-resolution to a <M>\mathbb ZG'</M>-resolution is represented by a component object <C>F</C> with the following components.
+<List>
+<Item><C>F!.source</C> is the <M>\mathbb ZG</M>-resolution <M>R</M>.</Item>
+<Item><C>F!.target</C> is the <M>\mathbb ZG'</M>-resolution <M>S</M>.</Item>
+<Item><C>F!.mapping(w,k)</C> is a function which returns the image in <M>S_k</M>, under the chain map, of the word <M>w</M> in <M>R_k</M>.</Item>
+<Item><C>F!.properties</C> is a list of properties such as <C>["type","equivariantChainMap"]</C>.</Item>
+</List>
+The operation <C>IsHapEquivariantChainMap(F)</C> returns <K>true</K> for an equivariant chain map.
+</Item>
+
+<Mark>Chain complex (cochain complex)</Mark>
+<Item>
+A <E>chain complex</E> means a chain complex of free <M>\mathbb Z</M>-modules. A chain complex
+<P/><M>\cdots \rightarrow C_n \rightarrow C_{n-1} \rightarrow \cdots \rightarrow C_1 \rightarrow C_0</M>
+<P/>is represented by a component object <C>C</C> with the following components.
+<List>
+<Item><C>C!.dimension(k)</C> is a function which returns the <M>\mathbb Z</M>-rank of the module <M>C_k</M>.</Item>
+<Item><C>C!.boundary(k,j)</C> is a function which returns the image in <M>C_{k-1}</M> of the <M>j</M>-th free generator of <M>C_k</M>. (Elements in <M>C_{k-1}</M> are represented in the obvious way as vectors of length equal to the rank of <M>C_{k-1}</M>.)</Item>
+<Item><C>C!.properties</C> is a list of properties.</Item>
+</List>
+The operation <C>IsHapChainComplex(C)</C> returns <K>true</K> for a chain complex.
+<P/>A cochain complex
+<P/><M>\cdots \leftarrow C_n \leftarrow C_{n-1} \leftarrow \cdots \leftarrow C_1 \leftarrow C_0</M>
+<P/>is represented by a similar component object. The difference is that <C>C!.boundary(k,j)</C> returns an element in <M>C_{k+1}</M>. The operation <C>IsHapCochainComplex(C)</C> returns <K>true</K> for a cochain complex.
+</Item>
+
+<Mark>Chain map (cochain map)</Mark>
+<Item>
+A chain map <M>f\colon C\rightarrow D</M> between chain complexes is represented by a component object <C>F</C> with the following components.
+<List>
+<Item><C>F!.source</C> is the chain complex <M>C</M>.</Item>
+<Item><C>F!.target</C> is the chain complex <M>D</M>.</Item>
+<Item><C>F!.mapping(v,k)</C> is a function which returns the image in <M>D_k</M>, under the chain map, of a vector <M>v</M> in <M>C_k</M>.</Item>
+<Item><C>F!.properties</C> is a list of properties such as <C>["type","chainMap"]</C>.</Item>
+</List>
+The operation <C>IsHapChainMap(F)</C> returns <K>true</K> for a chain map.
+<P/>A cochain map is represented by a similar component object for which <C>IsHapCochainMap(F)</C> returns <K>true</K>.
+</Item>
+
+<Mark>Filtered chain complex</Mark>
+<Item>
+A <E>filtered chain complex</E> means a sequence
+<P/><M>F_0C \le \cdots \le F_{t-1}C \le F_tC</M>
+<P/>of inclusions of chain complexes. We call the integer <M>t</M> the <E>filtration length</E>. A filtered chain complex is represented as a chain complex <C>C</C> with an additional component and additional properties.
+<List>
+<Item><C>C!.filteredDimension(r,n)</C> is a function which gives the number of free generators in degree <M>n</M> of the chain complex <M>F_rC</M>.</Item>
+<Item><C>C!.properties</C> contains the pair <C>["filtration_length",t]</C>.</Item>
+<Item><C>C!.properties</C> may contain a pair <C>["initial_inclusion",bool]</C>. The value <K>true</K> records that generators are ordered such that the first <M>k</M> generators of <M>F_rC_n</M> are also the first <M>k</M> generators of <M>F_sC_n</M> for all <M>s&gt;r</M> and all <M>k</M>. The value <K>false</K> records that the last <M>k</M> generators of <M>F_rC_n</M> are also the last <M>k</M> generators of <M>F_sC_n</M> for all <M>s&gt;r</M> and all <M>k</M>.</Item>
+</List>
+The operations <C>IsHapFilteredChainComplex(C)</C> and <C>IsHapChainComplex(C)</C> both return <K>true</K>.
+</Item>
+
+<Mark><M>\mathbb FG</M>-module</Mark>
+<Item>
+For a finite group <M>G</M>, and the field <M>\mathbb F</M> of <M>p</M> elements, a submodule of the free <M>\mathbb FG</M>-module <M>(\mathbb FG)^n</M> is represented by a component object <C>M</C> with the following components.
+<List>
+<Item><C>M!.group</C> is the finite group <M>G</M>.</Item>
+<Item><C>M!.characteristic</C> is the prime <M>p</M>.</Item>
+<Item><C>M!.matrix</C> is a (semi-)echelon matrix whose rows form a basis for the underlying vector space.</Item>
+<Item><C>M!.action(g,B)</C> is a function that inputs an element <M>g</M> in <M>G</M> and a matrix <M>B</M> whose rows are vectors in a vector space over <M>\mathbb F</M> of dimension any multiple of <M>|G|</M>. It returns the matrix obtained from <M>B</M> by letting <M>g</M> act on each row.</Item>
+<Item><C>M!.dimension</C> is the dimension of the underlying vector space.</Item>
+<Item><C>M!.ambientDimension</C> is the integer <M>n|G|</M>.</Item>
+</List>
+The operation <C>IsHapFPGModule(M)</C> returns <K>true</K> for an <M>\mathbb FG</M>-module.
+</Item>
+
+<Mark><M>\mathbb FG</M>-module homomorphism</Mark>
+<Item>
+A homomorphism <M>\phi\colon M\rightarrow N</M> of <M>\mathbb FG</M>-modules, over a common group <M>G</M> and field <M>\mathbb F</M>, is represented by a component object <C>phi</C> with the following components.
+<List>
+<Item><C>phi!.source</C> is the source module <M>M</M>.</Item>
+<Item><C>phi!.target</C> is the target module <M>N</M>.</Item>
+<Item><C>phi!.matrix</C> is a matrix over the field <M>\mathbb F</M> whose rows are the images in <M>N</M> of those minimal generators of <M>M</M> produced using the function <C>GeneratorsOfFpGModule(M)</C>.</Item>
+</List>
+The operation <C>IsHapFPGModuleHomomorphism(phi)</C> returns <K>true</K> for an <M>\mathbb FG</M>-module homomorphism.
+</Item>
+
+<Mark><M>G</M>-outer group</Mark>
+<Item>
+We say that a group <M>N</M> is a <E><M>G</M>-outer group</E> if there is an associated function <M>\alpha\colon G\rightarrow {\rm Aut}(N)</M> which induces a homomorphism <M>G\rightarrow {\rm Out}(N)</M>. A <M>G</M>-outer group is represented by a component object <C>A</C> with the following components.
+<List>
+<Item><C>A!.ActingGroup</C> is the group <M>G</M>.</Item>
+<Item><C>A!.ActedGroup</C> is the group <M>N</M>.</Item>
+<Item><C>A!.OuterAction</C> is a function which, to each <M>g</M> in <M>G</M> and each <M>n</M> in <M>N</M>, returns an element <C>A!.OuterAction(g,n)</C> in <M>N</M>. The following two mathematical properties hold. (1) For each <M>g</M> in <M>G</M> the function <M>N\rightarrow N, n\mapsto</M> <C>A!.OuterAction(g,n)</C> is an automorphism. (2) The function sending <M>g</M> to this automorphism induces a homomorphism <M>G\rightarrow {\rm Out}(N)</M>.</Item>
+</List>
+These components are <B>GAP</B> attributes and can also be accessed as <C>ActingGroup(A)</C>, <C>ActedGroup(A)</C> and <C>OuterAction(A)</C>. The property <C>IsGOuterGroup(A)</C> is <K>true</K> for a <M>G</M>-outer group.
+<P/>Note that a <M>\mathbb ZG</M>-module <M>N</M> can be viewed as a <M>G</M>-outer group for which <C>IsAbelian(N)</C> returns the value <K>true</K>. For convenience we often refer to an abelian <M>G</M>-outer group as a <M>G</M>-module.
+</Item>
+
+<Mark><M>G</M>-outer group homomorphism</Mark>
+<Item>
+A homomorphism <M>\phi\colon M\rightarrow N</M> of <M>G</M>-outer groups, over a common group <M>G</M>, is represented by a component object <C>phi</C> with the following components.
+<List>
+<Item><C>phi!.Source</C> is the source <M>G</M>-outer group.</Item>
+<Item><C>phi!.Target</C> is the target <M>G</M>-outer group.</Item>
+<Item><C>phi!.Mapping</C> is a <B>GAP</B> group homomorphism from the underlying group of <M>M</M> to the underlying group of <M>N</M>.</Item>
+</List>
+The property <C>IsGOuterGroupHomomorphism(phi)</C> is <K>true</K> for a <M>G</M>-outer group homomorphism.
+</Item>
+
+<Mark><M>G</M>-complex (<M>G</M>-cocomplex)</Mark>
+<Item>
+A <E><M>G</M>-complex</E> is a sequence
+<P/><M>\cdots \rightarrow C_n \rightarrow C_{n-1} \rightarrow \cdots \rightarrow C_1 \rightarrow C_0</M>
+<P/>of <M>G</M>-outer group homomorphisms over a common group <M>G</M> such that <M>{\rm Image}(C_n\rightarrow C_{n-1})</M> is a normal <M>G</M>-invariant subgroup of <M>{\rm Kernel}(C_{n-1}\rightarrow C_{n-2})</M>. In particular, when each <M>C_n</M> is abelian it is a chain complex of <M>G</M>-modules. It is represented by a component object <C>C</C> with the following components.
+<List>
+<Item><C>C!.boundary(n)</C> is a function which returns the homomorphism <M>C_n\rightarrow C_{n-1}</M> for <M>n&gt;0</M>.</Item>
+<Item><C>C!.properties</C> is a list of properties such as <C>["length",n]</C>.</Item>
+</List>
+The operation <C>IsHapGComplex(C)</C> returns <K>true</K> for a <M>G</M>-complex.
+<P/>A <M>G</M>-cocomplex
+<P/><M>\cdots \leftarrow C_n \leftarrow C_{n-1} \leftarrow \cdots \leftarrow C_1 \leftarrow C_0</M>
+<P/>is represented by a similar component object. The difference is that <C>C!.boundary(n)</C> is a homomorphism <M>C_n\rightarrow C_{n+1}</M>. The operation <C>IsHapGCocomplex(C)</C> returns <K>true</K> for a <M>G</M>-cocomplex.
+</Item>
+
+<Mark>Standard <M>N</M>-cocycle</Mark>
+<Item>
+A standard <M>N</M>-cocycle <M>f\colon G\times G\times \cdots \times G\rightarrow M</M> of a group <M>G</M> with coefficients in an abelian <M>G</M>-outer group <M>M</M> (i.e. a <M>G</M>-module <M>M</M>) is represented by a component object <C>F</C> with the following components.
+<List>
+<Item><C>F!.CoefficientModule</C> is the <M>G</M>-module <M>M</M>.</Item>
+<Item><C>F!.Arity</C> is the integer <M>N</M>.</Item>
+<Item><C>F!.Mapping</C> is a function which, for all <M>g_1,\ldots,g_N</M> in <M>G</M>, returns an element <C>F!.Mapping(</C><M>g_1,\ldots,g_N</M><C>)</C> in <M>M</M>. The function satisfies the <M>N</M>-cocycle condition.</Item>
+</List>
+The property <C>IsStandardNCocycle(F)</C> is <K>true</K> for a standard <M>N</M>-cocycle.
+</Item>
+
+<Mark>Simplicial group</Mark>
+<Item>
+A simplicial group is represented by a component object <C>G</C> with the following components. The simplicial group is stored up to some given degree <M>n</M>.
+<List>
+<Item><C>G!.groupsList(k)</C> is a function which returns the group <M>G_k</M> for <M>0\le k\le n</M>.</Item>
+<Item><C>G!.boundariesList(k,j)</C> is a function which returns the <M>j</M>-th boundary homomorphism <M>G_k\rightarrow G_{k-1}</M> for <M>0\le j\le k</M>.</Item>
+<Item><C>G!.degeneraciesList(k,j)</C> is a function which returns the <M>j</M>-th degeneracy homomorphism <M>G_k\rightarrow G_{k+1}</M> for <M>0\le j\le k</M>.</Item>
+<Item><C>G!.properties</C> is a list of properties such as <C>["length",n]</C>.</Item>
+</List>
+The operation <C>IsHapSimplicialGroup(G)</C> returns <K>true</K> for a simplicial group.
+</Item>
+
+<Mark>Cat-1-group</Mark>
+<Item>
+A cat-1-group is a group endowed with a compatible category composition. It can be viewed as a group <M>G</M> with endomorphisms <M>s,t\colon G\rightarrow G</M> satisfying <M>ss=s</M>, <M>ts=s</M>, <M>tt=t</M>, <M>st=t</M> and <M>[{\rm Ker}(s),{\rm Ker}(t)]=1</M>. It is represented by a component object <C>C</C> with the following components.
+<List>
+<Item><C>C!.sourceMap</C> is the group homomorphism <M>s\colon G\rightarrow G</M>.</Item>
+<Item><C>C!.targetMap</C> is the group homomorphism <M>t\colon G\rightarrow G</M>.</Item>
+</List>
+The operation <C>IsHapCatOneGroup(C)</C> returns <K>true</K> for a cat-1-group.
+</Item>
+
+<Mark>Pure cubical complex</Mark>
+<Item>
+In <B>HAP</B> we use the term <E>pure cubical complex</E> to mean a subspace of Euclidean space <M>\mathbb R^n</M> arising as a union of unit <M>n</M>-cubes whose vertices have integer coordinates. Such a space is represented by a component object <C>T</C> with the following components.
+<List>
+<Item><C>T!.binaryArray</C> is an array of dimension <M>n</M>, in the sense of Section <Ref Sect="secExistingTypes"/>, whose entries are each equal to <M>0</M> or <M>1</M>. Each entry <M>1</M> corresponds to an <M>n</M>-cube of the space.</Item>
+<Item><C>T!.properties</C> is a list of properties such as <C>["dimension",2]</C> and <C>["arraySize",[256,512]]</C>.</Item>
+</List>
+The operation <C>IsHapPureCubicalComplex(T)</C> returns <K>true</K> for a pure cubical complex.
+</Item>
+
+<Mark>Filtered pure cubical complex</Mark>
+<Item>
+A filtered pure cubical complex is a pure cubical complex <C>M</C> with the following additional component.
+<List>
+<Item><C>M!.filtration</C> is an array of non-negative integers with the same dimension and array size as <C>M!.binaryArray</C>. A position <C>x</C> in the array corresponds to an <M>n</M>-cube in the <M>t</M>-th term of the filtration if and only if the entry of <C>M!.binaryArray</C> at <C>x</C> equals <M>1</M> and the entry of <C>M!.filtration</C> at <C>x</C> is less than or equal to <M>t</M>.</Item>
+</List>
+Both of the operations <C>IsHapPureCubicalComplex(M)</C> and <C>IsHapFilteredPureCubicalComplex(M)</C> return <K>true</K>.
+</Item>
+
+<Mark>Cubical complex</Mark>
+<Item>
+In <B>HAP</B> we use the term <E>cubical complex</E> to mean a cellular subspace of Euclidean space <M>\mathbb R^n</M> arising as a union of open unit <M>m</M>-cubes of varying degrees <M>m</M>, scaled so that the centre of each cell has integer coordinates. Such a space is represented by a component object <C>T</C> with the following components.
+<List>
+<Item><C>T!.binaryArray</C> is an array of dimension <M>n</M> whose entries are each equal to <M>0</M> or <M>1</M>. Each entry <M>1</M> corresponds to a cell with centre represented by the coordinates of the entry. The dimension of the cell is the number of even coordinates. So if all coordinates are odd then the cell is a vertex, and if all coordinates are even then the cell is an <M>n</M>-cube.</Item>
+<Item><C>T!.properties</C> is a list of properties such as <C>["dimension",2]</C> and <C>["arraySize",[257,513]]</C>.</Item>
+</List>
+The operation <C>IsHapCubicalComplex(T)</C> returns <K>true</K> for a cubical complex.
+</Item>
+
+<Mark>Filtered cubical complex</Mark>
+<Item>
+A filtered cubical complex is a cubical complex <C>M</C> with an additional component <C>M!.filtration</C> defined as for a filtered pure cubical complex, but with cells in place of <M>n</M>-cubes. The operations <C>IsHapCubicalComplex(M)</C> and <C>IsHapFilteredCubicalComplex(M)</C> both return <K>true</K>.
+</Item>
+
+<Mark>Cubical complex with vector field</Mark>
+<Item>
+A discrete vector field on a cubical complex <C>T</C> is represented by adding the following two components to <C>T</C>.
+<List>
+<Item><C>T!.vectors</C> is an array with the same dimension and array size as <C>T!.binaryArray</C>. Let <M>x</M> be the coordinate vector of an array position. The entry at <M>x</M> is the coordinate vector <M>y</M> if there is a vector starting at the cell with coordinates <M>x</M> and ending at the cell with coordinates <M>y</M>. The entry at <M>x</M> is <M>0</M> if no vector starts at <M>x</M>. The cells involved in vectors are removed from <C>T!.binaryArray</C>, so that the entries <M>1</M> remaining in this array correspond to the critical cells.</Item>
+<Item><C>T!.rewrite(w)</C> is a function which inputs a list <M>w=[x_1,\ldots,x_k]</M> of coordinate vectors of cells. It returns a list <M>[y_1,\ldots,y_m]</M> of the coordinate vectors of those critical cells to which the input cells get homotoped.</Item>
+</List>
+</Item>
+
+<Mark>Simplicial complex</Mark>
+<Item>
+A simplicial complex is represented by a component object <C>T</C> with the following components.
+<List>
+<Item><C>T!.vertices</C> is the list of vertices.</Item>
+<Item><C>T!.simplices(n,i)</C> is a function that returns the list of vertices in the <M>i</M>-th <M>n</M>-simplex.</Item>
+<Item><C>T!.nrSimplices(n)</C> is a function which returns the number of <M>n</M>-dimensional simplices.</Item>
+<Item><C>T!.enumeratedSimplex(v)</C> is a function which inputs a list <M>v</M> of vertices representing an <M>n</M>-simplex and returns the position of this simplex in the list of all <M>n</M>-simplices.</Item>
+<Item><C>T!.simplicesLst[n+1]</C> is the list of all <M>n</M>-simplices.</Item>
+<Item><C>T!.properties</C> is a list of properties such as <C>["dimension",2]</C>.</Item>
+</List>
+The operation <C>IsHapSimplicialComplex(T)</C> returns <K>true</K> for a simplicial complex.
+</Item>
+
+<Mark>Regular CW-complex</Mark>
+<Item>
+A regular CW-complex is represented by a component object <C>Y</C> with the following components.
+<List>
+<Item><C>Y!.boundaries[n+1][k]</C> is a list of integers <M>[t,a_1,\ldots,a_t]</M> where the <M>a_i</M> denote the <M>(n-1)</M>-dimensional cells in the boundary of the <M>k</M>-th cell of dimension <M>n</M>. By convention this list is <C>[1,0]</C> when <M>n=0</M>.</Item>
+<Item><C>Y!.coboundaries[n+1][k]</C> is a list of integers <M>[t,a_1,\ldots,a_t]</M> where the <M>a_i</M> denote the <M>(n+1)</M>-dimensional cells in the coboundary of the <M>k</M>-th cell of dimension <M>n</M>.</Item>
+<Item><C>Y!.nrCells(n)</C> is a function returning the number of cells in dimension <M>n</M>.</Item>
+<Item><C>Y!.properties</C> is a list of properties such as <C>["dimension",2]</C>.</Item>
+</List>
+The following optional components may also be present (or else present but set equal to <K>fail</K>).
+<List>
+<Item><C>Y!.vectorField[n][k]</C> is either unbound or equal to an integer <M>k'</M>. The latter case represents a <Q>flow</Q> between the <M>k</M>-th cell of dimension <M>n</M> and the <M>k'</M>-th cell of dimension <M>n-1</M>.</Item>
+<Item><C>Y!.inverseVectorField[n][k']</C> is either unbound or equal to an integer <M>k</M>. The latter case represents a <Q>flow</Q> between the <M>k</M>-th cell of dimension <M>n</M> and the <M>k'</M>-th cell of dimension <M>n-1</M>.</Item>
+<Item><C>Y!.criticalCells</C> is a list of pairs <M>[n,k]</M> representing the fact that the <M>k</M>-th cell in dimension <M>n</M> is <E>critical</E> (i.e. is not involved in any flow).</Item>
+<Item><C>Y!.orientation[n+1][k]</C> is a list of the incidence numbers of the cells in the boundary of the <M>k</M>-th cell of dimension <M>n</M>. So <C>Y!.orientation[n+1][k][j]</C> is the incidence number (<M>+1</M> or <M>-1</M>) of the <M>j</M>-th cell in the boundary.</Item>
+</List>
+The operation <C>IsHapRegularCWComplex(Y)</C> returns <K>true</K> for a regular CW-complex.
+</Item>
+
+<Mark>Pseudo list</Mark>
+<Item>
+A pseudo list <C>L</C> has the same basic functionality as that of a list except for the following.
+<List>
+<Item><C>Position(L,x)</C> uses a binary search rather than a linear search.</Item>
+<Item>The elements in <C>L</C> must be distinct.</Item>
+<Item><C>Add(L,x)</C> adds <C>x</C> as the last entry of <C>L</C> if <C>x</C> is not already in <C>L</C>, and otherwise leaves <C>L</C> unchanged.</Item>
+<Item>Not all list functions and methods apply to <C>L</C>.</Item>
+</List>
+The function <C>ListToPseudoList(L)</C> converts a list to a pseudo list. The operation <C>IsPseudoList(L)</C> returns <K>true</K> for a pseudo list.
+</Item>
+
+<Mark>Sparse matrix</Mark>
+<Item>
+A sparse matrix is represented by a component object <C>M</C> with the following components.
+<List>
+<Item><C>M!.mat</C> is a list of lists. The entries in <C>M!.mat[i]</C> are pairs of integers <M>[j,k]</M> denoting that the represented matrix has entry <M>k</M> in the <M>i</M>-th row and <M>j</M>-th column.</Item>
+<Item><C>M!.characteristic</C> denotes the characteristic of the ring from which the matrix entries are taken.</Item>
+<Item><C>M!.rows</C> is the integer number of rows in the matrix.</Item>
+<Item><C>M!.cols</C> is the integer number of columns in the matrix.</Item>
+</List>
+The operation <C>IsHapSparseMat(M)</C> returns <K>true</K> for a sparse matrix.
+</Item>
+
+<Mark>Sparse chain complex</Mark>
+<Item>
+A <E>sparse chain complex</E> means a chain complex of free <M>\mathbb Z</M>-modules represented by a component object <C>C</C> with the following components.
+<List>
+<Item><C>C!.dimension(k)</C> is a function which returns the <M>\mathbb Z</M>-rank of the module <M>C_k</M>.</Item>
+<Item><C>C!.boundary(k,j)</C> is a function which returns the image in <M>C_{k-1}</M> of the <M>j</M>-th free generator of <M>C_k</M>. The image is represented as a sparse vector, that is, as a list of pairs <M>[i,c]</M> denoting that the <M>i</M>-th free generator of <M>C_{k-1}</M> occurs with coefficient <M>c</M>.</Item>
+<Item><C>C!.properties</C> is a list of properties.</Item>
+</List>
+The operation <C>IsHapSparseChainComplex(C)</C> returns <K>true</K> for a sparse chain complex. The operation <C>IsHapChainComplex(C)</C> returns <K>false</K>.
+</Item>
+
+</List>
+</Section>
+
+
+<Section Label="secMissingTypes"><Heading>Data types still to be included in the above lists</Heading>
+
+<P/>The following data types are used in <B>HAP</B> but are not described in Sections <Ref Sect="secExistingTypes"/> and <Ref Sect="secNewTypes"/>. For ease of reading they are grouped by theme. The third column gives the main components or a brief description. The final column links to the <B>HAP</B> file in which the data type is defined.
+
+<Alt Only="LaTeX">\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}\def\sloppy{\rightskip0pt plus 1fil}\let\haptabular\tabular\def\tabular#1{\haptabular{|p{19mm}|p{61mm}|p{53mm}|p{17mm}|}}</Alt>
+<Table Align="|l|l|l|l|">
+<Caption>Resolutions, chain complexes and their maps</Caption>
+<HorLine/>
+<Row><Item><B>Data type</B></Item> <Item><B>Test</B></Item> <Item><B>Main components or description</B></Item> <Item><B>Definition file</B></Item></Row>
+<HorLine/>
+<Row>
+<Item>Filtered resolution</Item>
+<Item><C>IsHapResolution</C></Item>
+<Item>A resolution <C>R</C> with an extra component <C>R!.filteredDimension(r,n)</C>. See <C>ResolutionNormalSeries</C>.</Item>
+<Item><URL><Link>../lib/Objectifications/types.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Equivariant chain complex</Item>
+<Item><C>IsHapEquivariantChainComplex</C></Item>
+<Item><C>dimension, boundary, group, elts, properties</C>. Free but not necessarily exact. See <C>ChainComplexOfUniversalCover</C>.</Item>
+<Item><URL><Link>../lib/RegularCWComplexes/cwTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item><M>G</M>-chain complex</Item>
+<Item><C>IsHapGChainComplex</C></Item>
+<Item>As for a non-free resolution, but not necessarily exact. See <C>PSubgroupGChainComplex</C>.</Item>
+<Item><URL><Link>../lib/Objectifications/types.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Sparse chain map</Item>
+<Item><C>IsHapSparseChainMap</C></Item>
+<Item><C>source, target, mapping, properties</C>. See <C>SparseChainMapOfCubicalPairs</C>.</Item>
+<Item><URL><Link>../lib/RegularCWComplexes/cwTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Filtered sparse chain complex</Item>
+<Item><C>IsHapFilteredSparseChainComplex</C></Item>
+<Item>A sparse chain complex with an extra component <C>filteredDimension</C>.</Item>
+<Item><URL><Link>../lib/RegularCWComplexes/cwTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item><M>G</M>-complex map</Item>
+<Item><C>IsHapGComplexMap</C></Item>
+<Item><C>source, target, mapping, properties</C>. See <C>HomToGModule</C>.</Item>
+<Item><URL><Link>../lib/GOuterGroups/functorialGouter.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Projective resolution for <M>SL_n(\mathbb Z[1/p])</M></Item>
+<Item><C>IsHapSLnZ1pProjectiveResolution</C></Item>
+<Item>See <C>SLnZ1pProjectiveResolution</C>.</Item>
+<Item><URL><Link>../lib/Wunden/slnz1p_projres.gi</Link><LinkText>gi file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Torsion subcomplex</Item>
+<Item><C>IsHapTorsionSubcomplex</C></Item>
+<Item><C>torsion, groupname, torsionCells, celldata</C>. See <C>TorsionSubcomplex</C>.</Item>
+<Item><URL><Link>../lib/TorsionSubcomplexes/torsionsubcomplex.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Equivariant spectral sequence page</Item>
+<Item><C>IsHapEquivariantSpectralSequencePage</C></Item>
+<Item><C>page, differential, groupname, torsion</C>. See <C>EquivariantSpectralSequencePage</C>.</Item>
+<Item><URL><Link>../lib/TorsionSubcomplexes/torsionsubcomplex.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+</Table>
+<Alt Only="LaTeX">\endgroup</Alt>
+
+<Alt Only="LaTeX">\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}\def\sloppy{\rightskip0pt plus 1fil}\let\haptabular\tabular\def\tabular#1{\haptabular{|p{23mm}|p{51mm}|p{59mm}|p{17mm}|}}</Alt>
+<Table Align="|l|l|l|l|">
+<Caption>Spaces, maps of spaces, graphs and knots</Caption>
+<HorLine/>
+<Row><Item><B>Data type</B></Item> <Item><B>Test</B></Item> <Item><B>Main components or description</B></Item> <Item><B>Definition file</B></Item></Row>
+<HorLine/>
+<Row>
+<Item>Regular CW-map</Item>
+<Item><C>IsHapRegularCWMap</C></Item>
+<Item><C>source, target, mapping</C>. See <C>BoundaryMap</C>.</Item>
+<Item><URL><Link>../lib/RegularCWComplexes/cwTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>CW-subcomplex</Item>
+<Item>(existing type)</Item>
+<Item>A pair <M>[X,S]</M> where <M>S</M> lists the positions in <M>X</M> of the cells of the subcomplex. See <C>RegularCWMapToCWSubcomplex</C>.</Item>
+<Item></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Filtered regular CW-complex</Item>
+<Item><C>IsHapFilteredRegularCWComplex</C></Item>
+<Item>As for a regular CW-complex, with an extra component <C>filteredDimension</C>.</Item>
+<Item><URL><Link>../lib/RegularCWComplexes/cwTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Equivariant CW-complex</Item>
+<Item><C>IsHapEquivariantCWComplex</C></Item>
+<Item><C>dimension, boundary, stabilizer, group, elts, properties</C>. See <C>UniversalCover</C>.</Item>
+<Item><URL><Link>../lib/RegularCWComplexes/cwTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Simplicial map</Item>
+<Item><C>IsHapSimplicialMap</C></Item>
+<Item><C>source, target, mapping, properties</C>. See <C>SimplicialMap</C>.</Item>
+<Item><URL><Link>../lib/PureComplexes/complexTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Filtered simplicial complex</Item>
+<Item><C>IsHapFilteredSimplicialComplex</C></Item>
+<Item>As for a simplicial complex, with extra components <C>filteredDimension</C> and <C>filtrationLength</C>.</Item>
+<Item><URL><Link>../lib/PureComplexes/complexTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Pure permutahedral complex</Item>
+<Item><C>IsHapPurePermutahedralComplex</C></Item>
+<Item><C>binaryArray, properties</C>. See <C>PurePermutahedralComplex</C>.</Item>
+<Item><URL><Link>../lib/PureComplexes/complexTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Graph</Item>
+<Item><C>IsHapGraph</C></Item>
+<Item><C>incidenceMatrix, properties</C>. See <C>SymmetricMatrixToGraph</C>.</Item>
+<Item><URL><Link>../lib/Objectifications/types.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Filtered graph</Item>
+<Item><C>IsHapFilteredGraph</C></Item>
+<Item><C>incidenceMatrix, filtrationLength, properties</C>. See <C>SymmetricMatrixToFilteredGraph</C>.</Item>
+<Item><URL><Link>../lib/Objectifications/types.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Pure cubical link</Item>
+<Item><C>IsHapPureCubicalLink</C></Item>
+<Item>A pure cubical complex with an extra component <C>name</C>. See <C>PureCubicalKnot</C>.</Item>
+<Item><URL><Link>../lib/Knots/knots.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Arc presentation, Gauss code, planar diagram</Item>
+<Item>(existing type)</Item>
+<Item>Lists of integers representing a knot or link. See <C>ArcPresentation</C>, <C>GaussCodeKnot</C> and <C>PlanarDiagramKnot</C>.</Item>
+<Item></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Persistent Betti numbers</Item>
+<Item>(existing type)</Item>
+<Item>A matrix whose <M>(i,j)</M> entry is the rank of the map in homology from the <M>i</M>-th to the <M>j</M>-th term of a filtration.</Item>
+<Item></Item>
+</Row>
+<HorLine/>
+</Table>
+<Alt Only="LaTeX">\endgroup</Alt>
+
+<Alt Only="LaTeX">\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}\def\sloppy{\rightskip0pt plus 1fil}\let\haptabular\tabular\def\tabular#1{\haptabular{|p{25mm}|p{55mm}|p{53mm}|p{17mm}|}}</Alt>
+<Table Align="|l|l|l|l|">
+<Caption>Groups with extra structure, and their morphisms</Caption>
+<HorLine/>
+<Row><Item><B>Data type</B></Item> <Item><B>Test</B></Item> <Item><B>Main components or description</B></Item> <Item><B>Definition file</B></Item></Row>
+<HorLine/>
+<Row>
+<Item>Crossed module</Item>
+<Item><C>IsHapCrossedModule</C></Item>
+<Item><C>map, action</C>. See <C>CrossedModuleByCatOneGroup</C>.</Item>
+<Item><URL><Link>../lib/SimplicialGroups/simpTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Crossed module morphism</Item>
+<Item><C>IsHapCrossedModuleMorphism</C></Item>
+<Item><C>source, target, mapping</C>.</Item>
+<Item><URL><Link>../lib/SimplicialGroups/simpTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Cat-1-group morphism</Item>
+<Item><C>IsHapCatOneGroupMorphism</C></Item>
+<Item><C>source, target, mapping</C>.</Item>
+<Item><URL><Link>../lib/SimplicialGroups/simpTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Simplicial group morphism</Item>
+<Item><C>IsHapSimplicialGroupMorphism</C></Item>
+<Item><C>source, target, mapping, properties</C>.</Item>
+<Item><URL><Link>../lib/SimplicialGroups/simpTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Simplicial free abelian group</Item>
+<Item><C>IsHapSimplicialFreeAbelianGroup</C></Item>
+<Item><C>dimension, boundary, degeneracy, properties</C>. Used to model Eilenberg-Mac Lane spaces of free abelian groups.</Item>
+<Item><URL><Link>../lib/SimplicialGroups/simpTypes.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Cocyclic group and its elements</Item>
+<Item><C>IsCcGroup</C>, <C>IsCcElement</C></Item>
+<Item>A group extension stored as <C>Base, HapFibre, OuterGroup, Cocycle</C>. See <C>CcGroup</C>.</Item>
+<Item><URL><Link>../lib/HapCocyclic/gap/ccgroup.gd</Link><LinkText>gd file</LinkText></URL>, <URL><Link>../lib/HapCocyclic/gap/ccelms.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Category object</Item>
+<Item><C>IsCategoryObject</C></Item>
+<Item><C>CategoryName, Object</C>. See <C>CategoricalEnrichment</C>.</Item>
+<Item><URL><Link>../lib/CategoryTheory/categories.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Category arrow</Item>
+<Item><C>IsCategoryArrow</C></Item>
+<Item><C>CategoryName, Source, Target, Mapping</C>. See <C>CategoricalEnrichment</C>.</Item>
+<Item><URL><Link>../lib/CategoryTheory/categories.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Commutative diagram</Item>
+<Item><C>IsHapCommutativeDiagram</C></Item>
+<Item><C>objects, arrows, properties</C>.</Item>
+<Item><URL><Link>../lib/CategoryTheory/commutativeDiagrams.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Opposite element, quotient element</Item>
+<Item><C>IsHapOppositeElement</C>, <C>IsHapQuotientElement</C></Item>
+<Item><C>element</C>. See <C>OppositeGroup</C> and <C>QuotientGroup</C>.</Item>
+<Item><URL><Link>../lib/Objectifications/types.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Quandle</Item>
+<Item><C>IsQuandle</C></Item>
+<Item>A <B>GAP</B> magma satisfying the quandle axioms. See <C>Quandle</C>.</Item>
+<Item><URL><Link>../lib/Quandles/quandles.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Conjugation quandle element</Item>
+<Item><C>IsHapConjQuandElt</C></Item>
+<Item><C>element, power</C>. See <C>ConjugationQuandle</C>.</Item>
+<Item><URL><Link>../lib/Quandles/quandles.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Quandle presentation</Item>
+<Item><C>IsHapQuandlePresentation</C></Item>
+<Item><C>generators, relators</C>. See <C>PresentationKnotQuandle</C>.</Item>
+<Item><URL><Link>../lib/Quandles/quandles.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+</Table>
+<Alt Only="LaTeX">\endgroup</Alt>
+
+<Alt Only="LaTeX">\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}\def\sloppy{\rightskip0pt plus 1fil}\let\haptabular\tabular\def\tabular#1{\haptabular{|p{23mm}|p{55.5mm}|p{54.5mm}|p{17mm}|}}</Alt>
+<Table Align="|l|l|l|l|">
+<Caption>Rings, number theory and arithmetic groups</Caption>
+<HorLine/>
+<Row><Item><B>Data type</B></Item> <Item><B>Test</B></Item> <Item><B>Main components or description</B></Item> <Item><B>Definition file</B></Item></Row>
+<HorLine/>
+<Row>
+<Item>Mod <M>p</M> cohomology ring</Item>
+<Item>(existing type)</Item>
+<Item>A <B>GAP</B> algebra <C>A</C> with an extra component <C>A!.degree(x)</C>. See <C>ModPCohomologyRing</C>.</Item>
+<Item></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Graded algebra presentation</Item>
+<Item><C>IsGradedAlgebraPresentation</C></Item>
+<Item><C>ring, relations, degrees</C>. See <C>GradedAlgebraPresentation</C>.</Item>
+<Item><URL><Link>../lib/HapPrime/gradedalgebra.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Ring homomorphism</Item>
+<Item><C>IsHAPRingHomomorphism</C></Item>
+<Item>Homomorphism of quotients of polynomial rings. See <C>HAPRingToSubringHomomorphism</C>.</Item>
+<Item><URL><Link>../lib/HapPrime/ringhomomorphism.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Derivation</Item>
+<Item><C>IsHAPDerivation</C></Item>
+<Item><C>ring, relations, images</C>. See <C>HAPDerivation</C>.</Item>
+<Item><URL><Link>../lib/HapPrime/derivation.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Quadratic number</Item>
+<Item><C>IsHapQuadraticNumber</C></Item>
+<Item><C>rational, irrational, bianchiInteger</C>. See <C>QuadraticNumber</C>.</Item>
+<Item><URL><Link>../lib/Congruence/quadraticIntegers.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Ring of quadratic integers, and its ideals</Item>
+<Item><C>IsRingOfQuadraticIntegers</C>, <C>IsIdealOfQuadraticIntegers</C></Item>
+<Item>See <C>RingOfIntegers</C> and <C>QuadraticIdeal</C>.</Item>
+<Item><URL><Link>../lib/Congruence/quadraticIntegers.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Element of a ring modulo an ideal</Item>
+<Item><C>IsHAPRingModIdealObj</C></Item>
+<Item>A residue, stored as a positional object. See <C>HAPRingModIdeal</C>.</Item>
+<Item><URL><Link>../lib/Congruence/residues.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Congruence subgroup</Item>
+<Item><C>IsHAPCongruenceSubgroup</C></Item>
+<Item>A matrix group with attributes such as <C>AmbientGroupOfCongruenceSubgroup</C> and <C>LevelOfCongruenceSubgroup</C>. See <C>CongruenceSubgroupGamma0</C>.</Item>
+<Item><URL><Link>../lib/CongruenceGroups/congGroups.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Subgroup of <M>SL_2({\cal O})</M></Item>
+<Item><C>IsHapSL2Subgroup</C></Item>
+<Item>An older representation with components <C>membership, tree, generators, level</C>. See <C>HAP_CongruenceSubgroupGamma0</C>.</Item>
+<Item><URL><Link>../lib/Objectifications/types.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Transversal</Item>
+<Item><C>IsHapRightTransversalSLnZSubgroup</C></Item>
+<Item><C>group, subgroup, cosets, poscan</C>. See <C>AmbientTransversal</C>.</Item>
+<Item><URL><Link>../lib/Objectifications/types.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Bianchi polyhedron</Item>
+<Item><C>IsHapBianchiPolyhedron</C></Item>
+<Item><C>unimodularPairs, bianchiInteger, ring, cusps</C>. See <C>BianchiPolyhedron</C>.</Item>
+<Item><URL><Link>../lib/Congruence/quadraticIntegers.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+<Row>
+<Item>Lazy list</Item>
+<Item><C>IsPseudoListWithFunction</C></Item>
+<Item>A pseudo list whose entries are given by a function. See <C>LazyList</C>.</Item>
+<Item><URL><Link>../lib/hap.gd</Link><LinkText>gd file</LinkText></URL></Item>
+</Row>
+<HorLine/>
+</Table>
+<Alt Only="LaTeX">\endgroup</Alt>
+
+</Section>
+</Chapter>

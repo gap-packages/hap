@@ -314,8 +314,8 @@ ReadPackageHap( "lib/Perturbations/filteredChainComplex.gi");
 ReadPackageHap( "lib/Perturbations/resDirectProdLazy.gi"); 
 ReadPackageHap( "lib/Perturbations/conrad.gi");
 ReadPackageHap( "lib/Perturbations/nonFreeResSubgroup.gi");
-
-
+ReadPackageHap( "libAIE/Perturbations/contractibleGcomplexWithHomotopyAIE.gi");
+#TO DO: The global variables in the preceding file must be converted to global functions defined in a .gd file
 
 #################### ARTIN COXETER ##################################
 ReadPackageHap( "lib/ArtinCoxeter/diagrams.gi");
