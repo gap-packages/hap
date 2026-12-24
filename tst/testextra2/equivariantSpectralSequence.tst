@@ -31,4 +31,6 @@ es whose d2 differentials are trivial
 # A name must say which prime the torsion subcomplex belongs to.
 gap> EquivariantSpectralSequencePage("SL(2,O-2)",3);
 Error, the name <C> must end in _ptorsion for a prime p
+gap> EquivariantSpectralSequencePage("SL(2,O-2)_4torsion",3);
+Error, the name <C> must end in _ptorsion for a prime p
 gap> STOP_TEST( "tst.tst", 1000 );
