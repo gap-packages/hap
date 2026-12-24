@@ -160,6 +160,7 @@ function(X)
 local S,T,F,G, mapS, mapT,Deform,Crits,n, Htpy, bij;;
 
 S:=ChainComplexOfRegularCWComplex(X);
+CriticalCells(X);
 T:=ChainComplexOfRegularCWComplexWithVectorField(X,"anything");
 Deform:=T!.deform;
 Htpy:=T!.htpy;

@@ -836,6 +836,7 @@ DeclareGlobalFunction("EquivariantEuclideanSpace");
 DeclareGlobalFunction("EquivariantOrbitPolytope");
 DeclareGlobalFunction("EquivariantTwoComplex");
 DeclareGlobalFunction("HAPRemoveVectorField");
+DeclareGlobalFunction("HAP_IsCompleteVectorField");
 DeclareGlobalFunction("IsPureRegularCWComplex");
 DeclareGlobalFunction("BoundaryOfPureRegularCWComplex");
 DeclareGlobalFunction("BoundaryPairOfPureRegularCWComplex");
