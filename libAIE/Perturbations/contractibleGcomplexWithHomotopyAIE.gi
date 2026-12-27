@@ -2,10 +2,12 @@
 ##
 ##  Wrapper for contracting homotopies on non-free resolutions / G-complexes
 ##
-##  Written with the help of Claude Opus 5.6
+##  Written with the help of Claude Opus 5.6 and then modified and further 
+##  commented by Graham Ellis.
 ##
 ##  Conventions. A generator of K in degree n is a pair [k,i] representing
 ##  the cell  K!.elts[i].e^n_k , with -k denoting the opposite orientation.
+##  This is standard convention throughout HAP.
 ##  A homotopy h must satisfy
 ##
 ##      d h(x) = x - b            (n=0, b a fixed base vertex)
@@ -17,7 +19,10 @@
 #############################################################################
 ##  HAP_CellTools(K)
 ##
-##  Cells are handled here as pairs [k,g] with g a group ELEMENT.
+##  Cells are handled here as pairs [k,g] with g a group ELEMENT. This 
+##  contrasts with other HAP functions where g would be the position of a
+##  group element in K!.elts. The idea of bundling several tool function under
+##  onw name is nice and really could have been used more elsewhere in HAP.
 ##
 ##  position(g)         position of g in K!.elts (g is appended if missing)
 ##  standard(n,[k,g])   the same oriented cell, with g replaced by the
@@ -25,7 +30,7 @@
 ##  boundary(n,[k,g])   boundary, as a list of pairs [k',g']
 ##  collect(n,w)        w in standard form with cancellations performed
 ##
-BindGlobal("HAP_CellTools",function(K)
+InstallGlobalFunction("HAP_CellTools",function(K)
 local dict, synced, stab, position, standard, boundary, collect;
 
 stab:=[];
@@ -33,7 +38,7 @@ stab:=[];
 dict:=NewDictionary(K!.elts[1],true);
 synced:=0;
 
-    #####################
+    #####################Standard idea in HAP
     position:=function(g)
     local p;
     # other functions may have appended to K!.elts since the last call
@@ -54,7 +59,7 @@ synced:=0;
     end;
     #####################
 
-    #####################
+    #####################This function is based on a function in bruteforce.gi.
     # The preferred representative of g.Stab(e_k) is the least of the
     # matrices g*u, u in the (finite) stabilizer. If it is g*u then
     # g.e_k = +t.e_k or -t.e_k according as u preserves orientation.
@@ -93,7 +98,8 @@ synced:=0;
     end;
     #####################
 
-    #####################
+    #####################This combines its own implementation of 
+    ## AlgebraicReduction (wasteful!!) and standard. 
     collect:=function(n,w)
     local cells,coeffs,x,p,c,ans,i;
     cells:=[]; coeffs:=[];
@@ -133,7 +139,7 @@ end);
 ##  Sets K!.homotopy to the usual HAP function(n,[k,i]) with i a position in
 ##  K!.elts. Signs, coset representatives, K!.elts and caching are done here.
 ##
-BindGlobal("InstallContractingHomotopy",function(K,homotopy)
+InstallGlobalFunction("InstallContractingHomotopy",function(K,homotopy)
 local tools, cache;
 
 tools:=HAP_CellTools(K);
@@ -167,14 +173,16 @@ end);
 
 
 #############################################################################
-##  CheckContractingHomotopy(K,n,w)
+##  HAP_CheckContractingHomotopy(K,n,w)
 ##
+##  The argument K must be a NonFreeResolution with a contracting homotopy.
+##  The function is only used for development purposes.
 ##  Returns true if K!.homotopy satisfies the homotopy identity on the
 ##  generator w=[k,i] of degree n, false if it does not, and fail if the
 ##  homotopy is not defined there. In degree 0 it returns true if
 ##  w-d(h(w)) is a single vertex b, and that b is fixed by h (i.e. h(b)=0).
 ##
-BindGlobal("CheckContractingHomotopy",function(K,n,w)
+InstallGlobalFunction("HAP_CheckContractingHomotopy",function(K,n,w)
 local tools,word,h,rest,dx,y,b;
 
 tools:=HAP_CellTools(K);
@@ -220,16 +228,26 @@ end);
 ##
 ##    "cone" (the default): the descending link of v is a cone with apex
 ##       e_v. A cell x not containing e_v is matched with the cell spanned
-##       by x and e_v, one dimension up.
+##       by x and e_v, one dimension up. Graham: This is the version I wanted 
+##       Claude to implement.
 ##    "greedy": the descending link of v is collapsed onto e_v by removing
-##       free faces in a fixed order.
+##       free faces in a fixed order. Graham: my initial algorithm 
+##       specification was not sufficiently precise and this version, which 
+##       seems quite good though not as good as the more geometric "cone" 
+##       version, was what Claude initially implemented. It has been 
+##       retained as an option since it provides an independent check on the 
+##       "cone" method.
 ##
 ##  Either way, a cell that cannot be matched raises an error naming v.
 ##  If x is matched with a coface y, and d(y) = eps*x + R, then
 ##        h(x) = eps*y - eps*h(R),
 ##  and h(x)=0 if x is matched with a face, or is the base vertex.
 ##
-BindGlobal("HAP_HomotopySL3Z",function(arg)
+##  Graham: If there were an error in the maths then it would result in an
+##  infinite recursion, not a wrong answer. At the end of the day, homotopies 
+##  are only ever used to lift element in the image of a boundary map. I 
+##  suppose, to be sure to be sure, we could always check every lift! 
+InstallGlobalFunction("HAP_HomotopySL3Zc",function(arg)
 local K,method,G,H,gens,S0,tools,one,dim,n,k,y,t,s,
       vcanon,key,height,vkey,baseVerts,starE0,cellVerts,maxVertex,
       boundaryKeys,lowerStars,LowerStarMatching,homotopy,
@@ -345,7 +363,7 @@ if method="cone" or v=vcanon(one) then
                     od;
                     if Length(up)<>1 or AbsInt(up[1][2])<>1
                        or LookupMap(match,[n+1,up[1][1][1],up[1][1][2]])<>fail then
-                        Error("HAP_HomotopySL3Z: the descending link of ",v,
+                        Error("HAP_HomotopySL3Zc: the descending link of ",v,
                               " is not a cone on its tree edge");
                     fi;
                     AddMap(match,[n,c[1],c[2]],[up[1][1],1,up[1][2]]);
@@ -356,7 +374,7 @@ if method="cone" or v=vcanon(one) then
         ## every cell of the lower star must now be matched
         for n in [1..dim] do for c in cells[n+1] do
             if LookupMap(match,[n,c[1],c[2]])=fail then
-                Error("HAP_HomotopySL3Z: the descending link of ",v,
+                Error("HAP_HomotopySL3Zc: the descending link of ",v,
                       " is not a cone on its tree edge");
             fi;
         od; od;
@@ -392,7 +410,7 @@ else
         od; od;
     until not found;
     if ForAny(alive,a->ForAny(a,x->true)) then
-        Error("HAP_HomotopySL3Z: the descending link of ",v," does not collapse");
+        Error("HAP_HomotopySL3Zc: the descending link of ",v," does not collapse");
     fi;
 fi;
 AddMap(lowerStars,v,match);
@@ -429,21 +447,29 @@ end);
 #############################################################################
 ##  ContractibleGcomplexWithHomotopy(str[,method])
 ##
-##  method is "cone" (the default) or "greedy": see HAP_HomotopySL3Z.
+##  For str="SL(3,Z)" we choose the complex for "SL3Zc" and the available
+##  methods are "cone" (the default) or "greedy": see HAP_HomotopySL3Zc.
 ##
-BindGlobal("ContractibleGcomplexWithHomotopy",function(arg)
+##  For other strings we use K=ContractibleGcomplex(str) and, at present, we 
+##  apply BuildLocalHomotopy(K,r) where the integer r>0 is viewed as the method.
+InstallGlobalFunction("ContractibleGcomplexWithHomotopy",function(arg)
 local str,K;
 
 str:=arg[1];
 if str="SL(3,Z)" then
     K:=ContractibleGcomplex("SL(3,Z)c");
     if Length(arg)>1 then
-        return InstallContractingHomotopy(K,HAP_HomotopySL3Z(K,arg[2]));
+        return InstallContractingHomotopy(K,HAP_HomotopySL3Zc(K,arg[2]));
     fi;
-    return InstallContractingHomotopy(K,HAP_HomotopySL3Z(K));
+    return InstallContractingHomotopy(K,HAP_HomotopySL3Zc(K));
 fi;
 
-Print("Contracting homotopies are implemented for the following groups only:  SL(3,Z)\n");
-return fail;
+Print("Full contracting homotopies are implemented for the following groups only:  SL(3,Z). For other groups a local contracting homotopy is used with integer parameter r>0 supplied as the second argument \n\n");
+
+   K:=ContractibleGcomplex(str);  #This iline should be improved since we have 
+                                  #BianchiGcomplex, Sebatian Schoennenbeck's 
+                                  #code and Julia code that we can also use.
+   BuildLocalHomotopy(K,arg[2]);
+return K;
 end);
 #############################################################################

@@ -343,7 +343,7 @@ end);
 #####################################################################
 InstallGlobalFunction(SparseChainComplexToChainComplex,
 function(C)
-local Boundary,zero, char;
+local Boundary,zero, char,D;
 
 char:=EvaluateProperty(C,"characteristic");
 if char<=0 or not IsPrimeInt(char) then zero:=0; else zero:=Zero(GF(char)); fi;
@@ -358,7 +358,7 @@ od;
 return B;
 end;
 ########################################
-return  Objectify(HapChainComplex,
+D:=  Objectify(HapChainComplex,
                 rec(
                 dimension:=C!.dimension,
                 boundary:=Boundary,
@@ -367,7 +367,10 @@ return  Objectify(HapChainComplex,
                 ["connected",EvaluateProperty(C,"connected")],
                 ["type", "chainComplex"],
                 ["characteristic", char] ]));
-
+if IsBound(C!.homologyExponent) then
+D!.homologyExponent:=C!.homologyExponent;
+fi;
+return D;
 end);
 #####################################################################
 #####################################################################
@@ -376,7 +379,7 @@ end);
 #####################################################################
 InstallGlobalFunction(ChainComplexToSparseChainComplex,
 function(C)
-local Boundary,zero, char,bound;
+local Boundary,zero, char,bound,D;
 
 char:=EvaluateProperty(C,"characteristic");
 if char<=0 then zero:=0; else zero:=Zero(GF(char)); fi;
@@ -399,7 +402,7 @@ fi;
 return bound[n][k];
 end;
 ########################################
-return  Objectify(HapSparseChainComplex,
+D:=  Objectify(HapSparseChainComplex,
                 rec(
                 dimension:=C!.dimension,
                 boundary:=Boundary,
@@ -408,7 +411,11 @@ return  Objectify(HapSparseChainComplex,
                 ["connected",EvaluateProperty(C,"connected")],
                 ["type", "chainComplex"],
                 ["characteristic", char] ]));
+if IsBound(C!.homologyExponent) then
+D!.homologyExponent:=C!.homologyExponent;
+fi;
 
+return D;
 end);
 #####################################################################
 #####################################################################

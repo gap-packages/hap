@@ -1001,9 +1001,13 @@ InstallOtherMethod(ContractedComplex,
 "contracted sparse chain complex",
 [IsHapSparseChainComplex],
 function(C)
+local D;
 
 if not StartlineFunc(ChainComplexEquivalenceOfChainComplex)=fail then
-return Target( ChainComplexEquivalenceOfChainComplex(C)[1] );
+if IsBound(C!.lazyContracted) and C!.lazyContracted=true then return C; fi;
+D:=Target( ChainComplexEquivalenceOfChainComplex(C)[1] );
+D!.lazyContracted:=true;
+return D;
 else
 return
 SimplifiedSparseChainComplex(C);
@@ -1032,12 +1036,15 @@ InstallOtherMethod(ContractedComplex,
 [IsHapChainComplex],
 function(C)
 local D;
+
+if IsBound(C!.lazyContracted) and C!.lazyContracted=true then return C; fi;
 D:=ChainComplexToSparseChainComplex(C);
 
 if not StartlineFunc(ChainComplexEquivalenceOfChainComplex)=fail then
    D:=ChainComplexToSparseChainComplex(C);
    D:=ChainComplexEquivalenceOfChainComplex(D);
    D:=SparseChainComplexToChainComplex(Target(D[1]));
+   D!.lazyContracted:=true;
 else
    D:=ContractedComplex(D);
 fi;

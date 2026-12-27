@@ -313,6 +313,11 @@ DeclareGlobalFunction("ResolutionAbelianGroup_alt");
 DeclareGlobalFunction("HAP_ElementsSL2Zfn");
 DeclareGlobalFunction("ElementsLazy");
 DeclareGlobalFunction("NonFreeResolutionFiniteSubgroup");
+DeclareGlobalFunction("HAP_CellTools");
+DeclareGlobalFunction("InstallContractingHomotopy");
+DeclareGlobalFunction("HAP_CheckContractingHomotopy");
+DeclareGlobalFunction("HAP_HomotopySL3Zc");
+DeclareGlobalFunction("ContractibleGcomplexWithHomotopy");
 
 
 ## ARTIN COXETER ####################################################

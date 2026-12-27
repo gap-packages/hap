@@ -381,6 +381,9 @@ else
         rec(dimension:=DDimension, boundary:=DBoundary, properties:=props));
 fi;
 
+if IsBound(C!.homologyExponent) then
+D!.homologyExponent:=C!.homologyExponent;
+fi;
 #############################################################################
 ## G : D -> C on a critical n-cell number j (sparse vector in C_n), memoised.
 ## The upper cells reachable from c along gradient paths are collected, then
