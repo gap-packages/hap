@@ -5,7 +5,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
 <head>
-<title>GAP (HAP commands) - Chapter 7: Cohomology of groups (and Lie Algebras)</title>
+<title>GAP (HAP tutorial) - Chapter 7: Cohomology of groups (and Lie Algebras)</title>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="generator" content="GAPDoc2HTML" />
 <link rel="stylesheet" type="text/css" href="manual.css" />
@@ -15,7 +15,7 @@
 <body class="chap7"  onload="jscontent()">
 
 
-<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chap12.html">12</a>  <a href="chap13.html">13</a>  <a href="chap14.html">14</a>  <a href="chap15.html">15</a>  <a href="chap16.html">16</a>  <a href="chap17.html">17</a>  <a href="chap18.html">18</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chap12.html">12</a>  <a href="chap13.html">13</a>  <a href="chap14.html">14</a>  <a href="chap15.html">15</a>  <a href="chap16.html">16</a>  <a href="chap17.html">17</a>  <a href="chap18.html">18</a>  <a href="chap19.html">19</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
 
 <div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap6.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap8.html">[Next Chapter]</a>&nbsp;  </div>
 
@@ -143,7 +143,7 @@
 
 </pre></div>
 
-<p>However, this approach is of limited applicability since the normalized bar resolution involves <span class="SimpleMath">|G-1|^k</span> free generators in degree <span class="SimpleMath">k</span>. A range of techniques, tailored to specific classes of groups, can be used to compute the (co)homology of larger finite groups.</p>
+<p>However, this approach is of limited applicability since the normalized bar resolution involves <span class="SimpleMath">(|G|-1)^k</span> free generators in degree <span class="SimpleMath">k</span>. A range of techniques, tailored to specific classes of groups, can be used to compute the (co)homology of larger finite groups.</p>
 
 <p>The naive approach does have the merit of being applicable to arbitrary small monoids. The following calculates the homology in degrees <span class="SimpleMath">≤ 7</span> of a monoid of order 8, the monoid being specified by its multiplication table.</p>
 
@@ -176,7 +176,7 @@
 
 <h5>7.1-2 <span class="Heading">Other resolutions</span></h5>
 
-<p>The Anick resolution builds a free <span class="SimpleMath">ZG</span>-resolution from a complete rewriting system for a monoid or group <span class="SimpleMath">G</span>. An overview is given <span class="URL"><a href="../www/SideLinks/About/anick_resolution.html">here</a></span>. The resolution is straighforward to implement and a practical tool for polycyclic groups whose polycyclic generating sets <em>pcgs</em>, viewed as rewriting systems, guarantee polynomial growth of the resolution.</p>
+<p>The Anick resolution builds a free <span class="SimpleMath">ZG</span>-resolution from a complete rewriting system for a monoid or group <span class="SimpleMath">G</span>. An overview is given <span class="URL"><a href="../www/SideLinks/About/anick_resolution.html">here</a></span>. The resolution is straightforward to implement and a practical tool for polycyclic groups whose polycyclic generating sets <em>pcgs</em>, viewed as rewriting systems, guarantee polynomial growth of the resolution.</p>
 
 <p>The following commands use GAP's default pcgs for the quaternion group <span class="SimpleMath">Q_4</span> to build <span class="SimpleMath">20</span> terms of the Anick resolution and compute <span class="SimpleMath">H_19(Q_4, Z)= Z_8</span>. The calculation is then repeated with a more carefully chosen rewrite system that produces a resolution of rank <span class="SimpleMath">n+1</span> in degree <span class="SimpleMath">n</span>.</p>
 
@@ -201,7 +201,7 @@
 
 </pre></div>
 
-<p>For a non-cyclic finite monoid/group the least number of generators in degree <span class="SimpleMath">n</span> of the Anick resolution is <span class="SimpleMath">n+1</span>. But other resolutions can have fewer generators. Continuing with the <span class="SimpleMath">Q_8</span> example, the following commands produce a smaller resolution.</p>
+<p>For a non-cyclic finite monoid/group the least number of generators in degree <span class="SimpleMath">n</span> of the Anick resolution is <span class="SimpleMath">n+1</span>. But other resolutions can have fewer generators. Continuing with the <span class="SimpleMath">Q_4</span> example, the following commands produce a smaller resolution.</p>
 
 
 <div class="example"><pre>
@@ -214,7 +214,7 @@
 
 </pre></div>
 
-<p>For groups that are not polycylic the Anick resolution can be less effective. As an example, a search through several thousand random rewrite systems for the alternating group <span class="SimpleMath">A_5</span> produced only Anick resolutions that seem to grow exponentially. For instance:</p>
+<p>For groups that are not polycyclic the Anick resolution can be less effective. As an example, a search through several thousand random rewrite systems for the alternating group <span class="SimpleMath">A_5</span> produced only Anick resolutions that seem to grow exponentially. For instance:</p>
 
 
 <div class="example"><pre>
@@ -222,7 +222,8 @@
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A5 := F / [[a^2, One(F)], [b^3, One(F)], [(a*b)^5, One(F)]];;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(A5);</span>
 60
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ord := WreathProductOrdering(F, [a, b], [1, 2]);;   # j on the higher levelgap&gt; rws := KnuthBendixRewritingSystem(A5, ord);; MakeConfluent(rws);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ord := WreathProductOrdering(F, [a, b], [1, 2]);;   # b on the higher level</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rws := KnuthBendixRewritingSystem(A5, ord);; MakeConfluent(rws);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionAnickOfMonoid(rws,10);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..9],R!.dimension);</span>
 [ 1, 2, 6, 19, 73, 278, 1088, 4241, 16589, 64832 ]
@@ -255,7 +256,7 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(TensorWithIntegers(T),8);</span>
 [ 2, 2 ]
 
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S:=ResolutionSmallGroup(AlternatingGroup,7);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S:=ResolutionSmallGroup(AlternatingGroup(5),7);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..7],S!.dimension);</span>
 [ 1, 2, 3, 4, 6, 7, 5, 4 ]
 
@@ -263,7 +264,7 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 
 <p>It is worth noting that for an infinite group such as <span class="SimpleMath">SL_3( Z)</span> no finite complete rewrite system seems to be known (or maybe even if one exists). So methods complementary to Anick's resolution are needed. A range of methods for constructing resolutions of finite groups, and infinite groups, can be found in Section <a href="chap11.html#X7C0B125E7D5415B4"><span class="RefLink">11</span></a>.</p>
 
-<p>The above resolutions <span class="SimpleMath">S</span> and <span class="SimpleMath">T</span> for <span class="SimpleMath">G=A_5</span> suggests that there should be a full resolution whose number of generators grows linearly with degree. To construct such a resolution one can note that <span class="SimpleMath">A_5</span> acts on the regular icosohedron by permuting cells in a way that all cell stabilizers are cyclic. Using a perturbation technique of C.T.C. Wall outlined in Section 2.2 of these <span class="URL"><a href="https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf">notes</a></span>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <span class="SimpleMath">G=A_5</span> on an <span class="SimpleMath">11</span>-dimensional simplex, is performed by the following commands-</p>
+<p>The above resolutions <span class="SimpleMath">S</span> and <span class="SimpleMath">T</span> for <span class="SimpleMath">G=A_5</span> suggest that there should be a full resolution whose number of generators grows linearly with degree. To construct such a resolution one can note that <span class="SimpleMath">A_5</span> acts on the regular icosahedron by permuting cells in a way that all cell stabilizers are cyclic. Using a perturbation technique of C.T.C. Wall outlined in Section 2.2 of these <span class="URL"><a href="https://github.com/gap-packages/hap/blob/gh-pages/tutorial/comp.pdf">notes</a></span>, and periodic resolutions for the stabilizer groups, one obtains a linear growth resolution. A variation of this, using instead an action of <span class="SimpleMath">G=A_5</span> on an <span class="SimpleMath">11</span>-dimensional simplex, is performed by the following commands.</p>
 
 
 <div class="example"><pre>
@@ -304,7 +305,7 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 
 
 <ul>
-<li><p><code class="code">R:=ResolutionFiniteGroup(G,n)</code> with <span class="SimpleMath">G</span> a finite group and <span class="SimpleMath">n≥ 0</span> is a default call for building a free <span class="SimpleMath">ZG</span>-resolution of <span class="SimpleMath">Z</span> up to degree <span class="SimpleMath">n</span>. The function is meant for small groups, currently hard wired in the code at <span class="SimpleMath">|G|lt 5096</span>, and uses the multiplication table. (One number in the source code would need to be altered to change this hard wiring.) For larger groups no multiplication table is constructed and the function is much slower. The default call chooses generators. It takes <code class="code">MinimalGeneratingSet(G)</code> if <span class="SimpleMath">G</span> is solvable and <code class="code">SmallGeneratingSet(G)</code> otherwise.</p>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n)</code> with <span class="SimpleMath">G</span> a finite group and <span class="SimpleMath">n≥ 0</span> is a default call for building a free <span class="SimpleMath">ZG</span>-resolution of <span class="SimpleMath">Z</span> up to degree <span class="SimpleMath">n</span>. The function is meant for small groups, currently hard wired in the code at <span class="SimpleMath">|G|&lt; 5096</span>, and uses the multiplication table. (One number in the source code would need to be altered to change this hard wiring.) For larger groups no multiplication table is constructed and the function is much slower. The default call chooses generators. It takes <code class="code">MinimalGeneratingSet(G)</code> if <span class="SimpleMath">G</span> is solvable and <code class="code">SmallGeneratingSet(G)</code> otherwise.</p>
 
 </li>
 <li><p><code class="code">R:=ResolutionFiniteGroup(gens,n)</code> with <span class="SimpleMath">gens</span> a generating set for a finite group <span class="SimpleMath">G</span> and <span class="SimpleMath">n≥ 0</span> is also a default call for building a free <span class="SimpleMath">ZG</span>-resolution of <span class="SimpleMath">Z</span> up to degree <span class="SimpleMath">n</span>. The supplied generating set is used instead of default choices. Typically one chooses <span class="SimpleMath">gens</span> to be a minimal or small generating set for <span class="SimpleMath">G</span>. In the subsequent description we use <span class="SimpleMath">G</span> to refer to either a finite group or a generating set for a finite group.</p>
@@ -316,7 +317,7 @@ Resolution of length 10 in characteristic 0 for Group([ (3,4,5), (1,2,3,4,5)
 <li><p><code class="code">R:=ResolutionFiniteGroup(G,n : modulus := p)</code> builds a resolution over GF(p).</p>
 
 </li>
-<li><p><code class="code">R:=ResolutionFiniteGroup(G,n : saveMemory := true)</code> saves memory by freeing cached contractions. The contracting homotopy is still available, just recomputed when needed, so it's slower.</p>
+<li><p><code class="code">R:=ResolutionFiniteGroup(G,n : saveSpace := true)</code> saves memory by freeing cached contractions. The contracting homotopy is still available, just recomputed when needed, so it's slower.</p>
 
 </li>
 <li><p><code class="code">R:=ResolutionFiniteGroup(G,n : extendible := true)</code> provides a function <code class="code">R!.extend</code> which, when run, extends the resolution by one degree.</p>
@@ -359,9 +360,9 @@ Resolution of length 20 in characteristic 2 for &lt;pc group of size 64 with
 
 </pre></div>
 
-<p>Finally, we mention that even for finite <span class="SimpleMath">p</span>-groups, where the Anick resolution performs well, it tends to produce a resolution with more generators than <code class="code">ResolutionFiniteGroup(G,n)</code>. The following example illustrates this by computing <span class="SimpleMath">30</span> terms of an Anick resolution and <span class="SimpleMath">40</span> terms of a finite gorup resolution.</p>
+<p>Finally, we mention that even for finite <span class="SimpleMath">p</span>-groups, where the Anick resolution performs well, it tends to produce a resolution with more generators than <code class="code">ResolutionFiniteGroup(G,n)</code>. The following example illustrates this by computing <span class="SimpleMath">30</span> terms of an Anick resolution and <span class="SimpleMath">40</span> terms of a finite group resolution.</p>
 
-<p>The examples uses the function <code class="code">GeneratorsForResolutionFiniteGroup(G, k, deg)</code> to try to produce a 'good' generating set. It tries the default generators and k random generating sets of the same size, each with "fifo" and "newest", up to the given degree. A trial is abandoned if it takes more than three times as long as the fastest trial so far, with a minimum of 1 s. The default's trials and the three best other trials are built two degrees further. Each of these runs has a time limit too. The smallest total rank, then the fewest boundary terms, at degree+2 wins, and a tie goes to the default generators. If every look-ahead run is abandoned, it returns the default generators with strategy "best" and r.found = false. Options such as modulus are passed on to the trials. To repeat a search, start with <code class="code">Reset(GlobalMersenneTwister, s)</code>.</p>
+<p>The example uses the function <code class="code">GeneratorsForResolutionFiniteGroup(G, k, deg)</code> to try to produce a 'good' generating set. It tries the default generators and k random generating sets of the same size, each with "fifo" and "newest", up to the given degree. A trial is abandoned if it takes more than three times as long as the fastest trial so far, with a minimum of 1 s. The default's trials and the three best other trials are built two degrees further. Each of these runs has a time limit too. The smallest total rank, then the fewest boundary terms, at degree+2 wins, and a tie goes to the default generators. If every look-ahead run is abandoned, it returns the default generators with strategy "best" and r.found = false. Options such as modulus are passed on to the trials. To repeat a search, start with <code class="code">Reset(GlobalMersenneTwister, s)</code>.</p>
 
 
 <div class="example"><pre>
@@ -372,7 +373,7 @@ Resolution of length 20 in characteristic 2 for &lt;pc group of size 64 with
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=ResolutionFiniteGroup(r.generators, 40 : strategy:=r.strategy);</span>
 Resolution of length 40 in characteristic 
 0 for &lt;permutation group of size 128 with 7 generators&gt; .
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..20],R!.dimension);</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List([0..40],R!.dimension);</span>
 [ 1, 4, 11, 24, 46, 80, 130, 200, 295, 420, 581, 784, 1036, 1344, 1716, 2160, 
   2685, 3300, 4015, 4840, 5786, 6864, 8086, 9464, 11011, 12740, 14665, 16800, 
   19160, 21760, 24616, 27744, 31161, 34884, 38931, 43320, 48070, 53200, 
@@ -397,7 +398,7 @@ Resolution of length 30 in characteristic
 
 <p><span class="SimpleMath">H_7(M_23, Z) = Z_16⊕ Z_15</span></p>
 
-<p>and fourth integral cohomomogy</p>
+<p>and fourth integral cohomology</p>
 
 <p><span class="SimpleMath">H^4(M_24, Z) = Z_12</span></p>
 
@@ -486,7 +487,7 @@ Resolution of length 30 in characteristic
 
 <h5>7.1-4 <span class="Heading">Cup products</span></h5>
 
-<p>Mod-<span class="SimpleMath">p</span> cohomology rings are discussed in Section <a href="chap8.html#X7ED29A58858AAAF2"><span class="RefLink">8</span></a>. Integral cup products can also be computed. For example, the following commands begin by showing that the integral cohomology ring of the alternating group <span class="SimpleMath">A_5</span> has a minimal generating set with one element in degree <span class="SimpleMath">3</span>, one element in degree <span class="SimpleMath">4</span>, one element in degree <span class="SimpleMath">5</span> and no other generators in degrees <span class="SimpleMath">lt 20</span>. (It can be shown by hand that there are indeed no generators needed in degrees <span class="SimpleMath">gt 6</span>.) Then it is shown that the integral cohomology ring of SmallGroup(64,138) has a minimal generating set with <span class="SimpleMath">23</span> generators in degrees <span class="SimpleMath">≤ 9</span> and no generators in degrees <span class="SimpleMath">10 - 17</span>. Degrees higher than <span class="SimpleMath">17</span> are not considered.</p>
+<p>Mod-<span class="SimpleMath">p</span> cohomology rings are discussed in Section <a href="chap8.html#X7ED29A58858AAAF2"><span class="RefLink">8</span></a>. Integral cup products can also be computed. For example, the following commands begin by showing that the integral cohomology ring of the alternating group <span class="SimpleMath">A_5</span> has a minimal generating set with one element in degree <span class="SimpleMath">3</span>, one element in degree <span class="SimpleMath">4</span>, one element in degree <span class="SimpleMath">6</span> and no other generators in degrees <span class="SimpleMath">&lt; 20</span>. (It can be shown by hand that there are indeed no generators needed in degrees <span class="SimpleMath">&gt; 6</span>.) Then it is shown that the integral cohomology ring of SmallGroup(64,138) has a minimal generating set with <span class="SimpleMath">23</span> generators in degrees <span class="SimpleMath">≤ 9</span> and no generators in degrees <span class="SimpleMath">10 - 17</span>. Degrees higher than <span class="SimpleMath">17</span> are not considered.</p>
 
 
 <div class="example"><pre>
@@ -553,7 +554,7 @@ Number of minimal generators of degree 17 = 0
 
 <p><span class="SimpleMath">coker( H_3(A_7, Z) → H_3(S_10, Z)) ≅ Z_2⊕ Z_2</span></p>
 
-<p>of the degree-3 integral homomogy homomorphism induced by the canonical inclusion <span class="SimpleMath">A_7 → S_10</span> of the alternating group on <span class="SimpleMath">7</span> letters into the symmetric group on <span class="SimpleMath">10</span> letters. The analogous cokernel with <span class="SimpleMath">Z_2</span> homology coefficients is also computed.</p>
+<p>of the degree-3 integral homology homomorphism induced by the canonical inclusion <span class="SimpleMath">A_7 → S_10</span> of the alternating group on <span class="SimpleMath">7</span> letters into the symmetric group on <span class="SimpleMath">10</span> letters. The analogous cokernel with <span class="SimpleMath">Z_2</span> homology coefficients is also computed.</p>
 
 
 <div class="example"><pre>
@@ -655,7 +656,7 @@ Chain complex of length 5 in characteristic 0 .
 
 <p><span class="SimpleMath">p(x)=frac1-x^3+3*x^2-3*x+1</span></p>
 
-<p>for the cohomology <span class="SimpleMath">H^∗(Syl_2(M_12, F_2)</span>. The coefficient of <span class="SimpleMath">x^n</span> in the expansion of <span class="SimpleMath">p(x)</span> is equal to the dimension of the vector space <span class="SimpleMath">H^n(Syl_2(M_12, F_2)</span>. The computation involves <strong class="button">Singular</strong>'s Groebner basis algorithms and the Lyndon-Hochschild-Serre spectral sequence.</p>
+<p>for the cohomology <span class="SimpleMath">H^∗(Syl_2(M_12), F_2)</span>. The coefficient of <span class="SimpleMath">x^n</span> in the expansion of <span class="SimpleMath">p(x)</span> is equal to the dimension of the vector space <span class="SimpleMath">H^n(Syl_2(M_12), F_2)</span>. The computation involves <strong class="button">Singular</strong>'s Groebner basis algorithms and the Lyndon-Hochschild-Serre spectral sequence.</p>
 
 
 <div class="example"><pre>
@@ -674,7 +675,7 @@ Chain complex of length 5 in characteristic 0 .
 
 </pre></div>
 
-<p>to determine that <span class="SimpleMath">H_1000(Syl_2(M_12, Z)</span> is a direct sum of 251000 non-trivial cyclic <span class="SimpleMath">2</span>-groups.</p>
+<p>to determine that <span class="SimpleMath">H_1000(Syl_2(M_12), Z)</span> is a direct sum of 251000 non-trivial cyclic <span class="SimpleMath">2</span>-groups.</p>
 
 <p>The following example constructs the series</p>
 
@@ -685,6 +686,7 @@ Chain complex of length 5 in characteristic 0 .
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PoincareSeriesPrimePart(MathieuGroup(11),2,14);</span>
+The series is guaranteed correct for group cohomology in degrees &lt; 15
 (x_1^4-x_1^3+x_1^2-x_1+1)/(x_1^6-x_1^5+x_1^4-2*x_1^3+x_1^2-x_1+1)
 
 </pre></div>
@@ -695,7 +697,7 @@ Chain complex of length 5 in characteristic 0 .
 
 <p>The following example computes</p>
 
-<p><span class="SimpleMath">H_4(N, Z) = (Z_3)^4 ⊕ Z^84</span></p>
+<p><span class="SimpleMath">H_4(N, Z) = ( Z_3)^4 ⊕ Z^84</span></p>
 
 <p>for the free nilpotent group <span class="SimpleMath">N</span> of class <span class="SimpleMath">2</span> on four generators.</p>
 
@@ -720,7 +722,7 @@ Chain complex of length 5 in characteristic 0 .
 
 <p><span class="SimpleMath">H_5(G, Z) = Z_2 ⊕ Z_2</span></p>
 
-<p>for the <span class="SimpleMath">3</span>-dimensional crystallographic space group <span class="SimpleMath">G</span> with Hermann-Mauguin symbol "P62"</p>
+<p>for the <span class="SimpleMath">3</span>-dimensional crystallographic space group <span class="SimpleMath">G</span> with Hermann-Mauguin symbol "P62".</p>
 
 
 <div class="example"><pre>
@@ -850,9 +852,9 @@ Chain complex of length 5 in characteristic 0 .
 
 </pre></div>
 
-<p>For the ideal <span class="SimpleMath">I</span> in the ring of integers <span class="SimpleMath">mathcal O_-5=mathcal O( Q(sqrt-5))</span> generated by <span class="SimpleMath">-5+6sqrt-5</span> and the congruence subgroup <span class="SimpleMath">Γ_0(I) &lt; SL_3(mathcal O_-5)</span> of index <span class="SimpleMath">252</span> the following example computes</p>
+<p>For the ideal <span class="SimpleMath">I</span> in the ring of integers <span class="SimpleMath">mathcal O_-5=mathcal O( Q(sqrt-5))</span> generated by <span class="SimpleMath">-5+6sqrt-5</span> and the congruence subgroup <span class="SimpleMath">Γ_0(I) &lt; SL_2(mathcal O_-5)</span> of index <span class="SimpleMath">252</span> the following example computes</p>
 
-<p><span class="SimpleMath">H_1(Γ_0(I), Z )= {beginarrayll ( Z_2)^6 ⊕ Z_4 ⊕ ( Z_12)^2 ⊕ Z_120 ⊕ Z_480 ⊕ Z_1510538400⊕ Z^16, &amp; n=1 ( Z_2)^27 ⊕ Z_4 ⊕ Z^15, &amp; n=2. endarray.</span></p>
+<p><span class="SimpleMath">H_n(Γ_0(I), Z )= {beginarrayll ( Z_2)^6 ⊕ Z_4 ⊕ ( Z_12)^2 ⊕ Z_120 ⊕ Z_480 ⊕ Z_1510538400⊕ Z^16, &amp; n=1 ( Z_2)^27 ⊕ Z_4 ⊕ Z^15, &amp; n=2. endarray.</span></p>
 
 
 <div class="example"><pre>
@@ -877,7 +879,7 @@ Chain complex of length 5 in characteristic 0 .
 
 </pre></div>
 
-<p>For the ideal <span class="SimpleMath">I</span> in the ring of integers <span class="SimpleMath">mathcal O_-5=mathcal O( Q(sqrt-5))</span> generated by <span class="SimpleMath">1+sqrt-5</span> and the congruence subgroup <span class="SimpleMath">Γ_0(I) &lt; SL_3(mathcal O_-5)</span> of index <span class="SimpleMath">12</span> the following example computes <span class="SimpleMath">H^n(Γ_0(I),P_{mathcal O_-5}(2))</span> for <span class="SimpleMath">n=1,2</span>.</p>
+<p>For the ideal <span class="SimpleMath">I</span> in the ring of integers <span class="SimpleMath">mathcal O_-5=mathcal O( Q(sqrt-5))</span> generated by <span class="SimpleMath">1+sqrt-5</span> and the congruence subgroup <span class="SimpleMath">Γ_0(I) &lt; SL_2(mathcal O_-5)</span> of index <span class="SimpleMath">12</span> the following example computes <span class="SimpleMath">H^n(Γ_0(I),P_{mathcal O_-5}(2))</span> for <span class="SimpleMath">n=1,2</span>.</p>
 
 
 <div class="example"><pre>
@@ -904,7 +906,7 @@ Chain complex of length 5 in characteristic 0 .
 
 <h5>7.4-2 <span class="Heading">A well-rounded retract</span></h5>
 
-<p>In the preceding code <span class="SimpleMath">K</span> is a representation of a <span class="SimpleMath">3</span>-dimensional contractible regular CW-complex (a 'well-rounded retract') on which <span class="SimpleMath">SL_3( Z)</span> acts by permuting cells and for which every cell stabilizer is a finite group. The following code shows that there is just one orbit of <span class="SimpleMath">3</span>-cells and displays the <span class="SimpleMath">1</span>-skeleton of the closure of a <span class="SimpleMath">3</span>-cell. (Further investigation of <span class="SimpleMath">K</span> shows that the 2-cells are either hexagonal or triangular. Each hexagonal <span class="SimpleMath">2</span>-cell is incident with three <span class="SimpleMath">3</span>-cells; each triangular <span class="SimpleMath">2</span>-cell is incident with four <span class="SimpleMath">3</span>-cells.)</p>
+<p>In the following code <span class="SimpleMath">K</span> is a representation of a <span class="SimpleMath">3</span>-dimensional contractible regular CW-complex (a 'well-rounded retract') on which <span class="SimpleMath">SL_3( Z)</span> acts by permuting cells and for which every cell stabilizer is a finite group. The code shows that there is just one orbit of <span class="SimpleMath">3</span>-cells and displays the <span class="SimpleMath">1</span>-skeleton of the closure of a <span class="SimpleMath">3</span>-cell. (Further investigation of <span class="SimpleMath">K</span> shows that the 2-cells are either hexagonal or triangular. Each hexagonal <span class="SimpleMath">2</span>-cell is incident with three <span class="SimpleMath">3</span>-cells; each triangular <span class="SimpleMath">2</span>-cell is incident with four <span class="SimpleMath">3</span>-cells.)</p>
 
 
 <div class="example"><pre>
@@ -919,7 +921,7 @@ Chain complex of length 5 in characteristic 0 .
 
 <p><img src="images/sl3ztopcell.gif" align="center" height="200" alt="1-skeleton of a 3-cell"/></p>
 
-<p>The command <code class="code">Y:=GComplexToFiniteRegularCWRegion(K,r)</code> returns a 'ball of radius <span class="SimpleMath">r</span>' in the contractible CW-complex represented by <span class="SimpleMath">K</span> for any integer <span class="SimpleMath">r≥ 0</span>. The 'ball' is returned as a finite regular CW-complex. For instance, the following code constructs a ball of radius <span class="SimpleMath">r=7</span> and builds a contracting disctete vector field on this ball. The component <code class="code">Y!.G_Cells[n+1][k]</code> returns a pair <span class="SimpleMath">[e,g]</span> with integer <span class="SimpleMath">e</span> specifying a representative of an orbit of <span class="SimpleMath">n</span>-cells in <span class="SimpleMath">K</span> and <span class="SimpleMath">g</span> an element in <span class="SimpleMath">SL(3, Z)</span> such that the <span class="SimpleMath">k</span>th <span class="SimpleMath">n</span>-cell of <span class="SimpleMath">Y</span> corresponds to <span class="SimpleMath">g.e</span> .</p>
+<p>The command <code class="code">Y:=GComplexToFiniteRegularCWRegion(K,r)</code> returns a 'ball of radius <span class="SimpleMath">r</span>' in the contractible CW-complex represented by <span class="SimpleMath">K</span> for any integer <span class="SimpleMath">r≥ 0</span>. The 'ball' is returned as a finite regular CW-complex. For instance, the following code constructs a ball of radius <span class="SimpleMath">r=7</span> and builds a contracting discrete vector field on this ball. The component <code class="code">Y!.G_Cells[n+1][k]</code> returns a pair <span class="SimpleMath">[e,g]</span> with integer <span class="SimpleMath">e</span> specifying a representative of an orbit of <span class="SimpleMath">n</span>-cells in <span class="SimpleMath">K</span> and <span class="SimpleMath">g</span> an element in <span class="SimpleMath">SL(3, Z)</span> such that the <span class="SimpleMath">k</span>th <span class="SimpleMath">n</span>-cell of <span class="SimpleMath">Y</span> corresponds to <span class="SimpleMath">g.e</span> .</p>
 
 
 <div class="example"><pre>
@@ -959,11 +961,11 @@ Chain complex of length 5 in characteristic 0 .
 
 <p><span class="SimpleMath">H^ν-k(SL_n( Z),D) ≅ H_k(SL_n( Z),St_n ⊗_ Z D)</span></p>
 
-<p>where <span class="SimpleMath">St_n=St_n( Q) = tildeH_n-2(mathcal T_n( Q); Z)</span> is the integral Steinberg module of the rational Tits buildng for <span class="SimpleMath">G</span> and where <span class="SimpleMath">D= Q</span> or, more generally, <span class="SimpleMath">D= Z[S^-1]</span> is the ring of integers localized at the set <span class="SimpleMath">S</span> of primes dividing the order of some finite subgroup of <span class="SimpleMath">SL_n( Z)</span> . This means that computations on the cohomology of <span class="SimpleMath">G</span> over <span class="SimpleMath">D</span> can be performed using a projective <span class="SimpleMath">DG</span>-resolution <span class="SimpleMath">V_∗</span> of the <span class="SimpleMath">DG</span>-module <span class="SimpleMath">St_n ⊗_ Z D</span>.</p>
+<p>where <span class="SimpleMath">St_n=St_n( Q) = tildeH_n-2(mathcal T_n( Q); Z)</span> is the integral Steinberg module of the rational Tits building for <span class="SimpleMath">G</span> and where <span class="SimpleMath">D= Q</span> or, more generally, <span class="SimpleMath">D= Z[S^-1]</span> is the ring of integers localized at the set <span class="SimpleMath">S</span> of primes dividing the order of some finite subgroup of <span class="SimpleMath">SL_n( Z)</span> . This means that computations on the cohomology of <span class="SimpleMath">G</span> over <span class="SimpleMath">D</span> can be performed using a projective <span class="SimpleMath">DG</span>-resolution <span class="SimpleMath">V_∗</span> of the <span class="SimpleMath">DG</span>-module <span class="SimpleMath">St_n ⊗_ Z D</span>.</p>
 
-<p>Recall that in general a group <span class="SimpleMath">G</span> is said to be a duality group, of dimension <span class="SimpleMath">n≥ 0</span>, with respect to a right <span class="SimpleMath">G</span>-module <span class="SimpleMath">S</span> if there is an element <span class="SimpleMath">e∈ H_n(G,S)</span> such that the cap-product with <span class="SimpleMath">e</span> induces isomorphisms <span class="SimpleMath">H^k(G,A) ≅ H_n-k(G,S⊗ A)</span> for all integers <span class="SimpleMath">k</span> and all left <span class="SimpleMath">G</span>-modules <span class="SimpleMath">A</span>. A group <span class="SimpleMath">G</span> has a dualizing module <span class="SimpleMath">S</span> if <span class="SimpleMath">Z</span> admits a finite length projective <span class="SimpleMath">ZG</span>- resolution <span class="SimpleMath">R_∗</span> and two sufficient conditions hold: (a) <span class="SimpleMath">H^k(G, ZG)=0</span> for <span class="SimpleMath">kne n</span>; (b) <span class="SimpleMath">H^n(G, ZG)</span> is torsion free. Then <span class="SimpleMath">S≅ H^n(G, ZG)</span> as <span class="SimpleMath">G</span>-modules. A resolution for <span class="SimpleMath">S</span> is given by <span class="SimpleMath">V_∗ =Hom_ ZG(R_∗, ZG)</span>. These statements extend to <span class="SimpleMath">G=SL_n( Z)</span> with <span class="SimpleMath">Z</span> replaced by <span class="SimpleMath">D= Z[S^-1]</span> from the preceeding paragraph <a href="chapBib.html#biBbieri">[Bie81]</a>.</p>
+<p>Recall that in general a group <span class="SimpleMath">G</span> is said to be a duality group, of dimension <span class="SimpleMath">n≥ 0</span>, with respect to a right <span class="SimpleMath">G</span>-module <span class="SimpleMath">S</span> if there is an element <span class="SimpleMath">e∈ H_n(G,S)</span> such that the cap-product with <span class="SimpleMath">e</span> induces isomorphisms <span class="SimpleMath">H^k(G,A) ≅ H_n-k(G,S⊗ A)</span> for all integers <span class="SimpleMath">k</span> and all left <span class="SimpleMath">G</span>-modules <span class="SimpleMath">A</span>. A group <span class="SimpleMath">G</span> has a dualizing module <span class="SimpleMath">S</span> if <span class="SimpleMath">Z</span> admits a finite length projective <span class="SimpleMath">ZG</span>- resolution <span class="SimpleMath">R_∗</span> and two sufficient conditions hold: (a) <span class="SimpleMath">H^k(G, ZG)=0</span> for <span class="SimpleMath">kne n</span>; (b) <span class="SimpleMath">H^n(G, ZG)</span> is torsion free. Then <span class="SimpleMath">S≅ H^n(G, ZG)</span> as <span class="SimpleMath">G</span>-modules. A resolution for <span class="SimpleMath">S</span> is given by <span class="SimpleMath">V_∗ =Hom_ ZG(R_∗, ZG)</span>. These statements extend to <span class="SimpleMath">G=SL_n( Z)</span> with <span class="SimpleMath">Z</span> replaced by <span class="SimpleMath">D= Z[S^-1]</span> from the preceding paragraph <a href="chapBib.html#biBbieri">[Bie81]</a>.</p>
 
-<p>If one is interested in computing cohomology of finite index subgoups of <span class="SimpleMath">SL_n( Z)</span> with coefficients in <span class="SimpleMath">D= Q</span> or <span class="SimpleMath">D= Z[S^-1]</span> then it suffices to use the non free chain complex <span class="SimpleMath">V_∗ = Hom_DG(C_∗(K),DG) ≅ Hom^c_ Z(C_∗(K), Z) ⊗_ Z D</span> where <span class="SimpleMath">K</span> is a well-rounded retract and <span class="SimpleMath">C_∗(K)</span> its cellular chain complex and <span class="SimpleMath">Hom^c_ Z(C_n(K), Z)</span> is the group of those <span class="SimpleMath">Z</span>-linear homomorphisms <span class="SimpleMath">C_n(K) → Z</span> having finite support (i.e. trivial on all but finitely many basis elements).</p>
+<p>If one is interested in computing cohomology of finite index subgroups of <span class="SimpleMath">SL_n( Z)</span> with coefficients in <span class="SimpleMath">D= Q</span> or <span class="SimpleMath">D= Z[S^-1]</span> then it suffices to use the non free chain complex <span class="SimpleMath">V_∗ = Hom_DG(C_∗(K),DG) ≅ Hom^c_ Z(C_∗(K), Z) ⊗_ Z D</span> where <span class="SimpleMath">K</span> is a well-rounded retract and <span class="SimpleMath">C_∗(K)</span> its cellular chain complex and <span class="SimpleMath">Hom^c_ Z(C_n(K), Z)</span> is the group of those <span class="SimpleMath">Z</span>-linear homomorphisms <span class="SimpleMath">C_n(K) → Z</span> having finite support (i.e. trivial on all but finitely many basis elements).</p>
 
 <p>For <span class="SimpleMath">G=SL_4( Z)</span> we have <span class="SimpleMath">ν=6</span>. The following commands construct a non free <span class="SimpleMath">V_∗</span> and compute <span class="SimpleMath">H_k(V_∗ ⊗_ ZG Q)</span>.</p>
 
@@ -986,7 +988,7 @@ Chain complex of length 5 in characteristic 0 .
 
 <p><span class="SimpleMath">H^3(Γ_0(501), Z)_(7) ≅ Z_7 ⊕ Z_7 ⊕ Z_7 ⊕ Z_7 ⊕ Z_7 ⊕ Z_7</span> ,</p>
 
-<p><span class="SimpleMath">H^3(Γ_0(501), Z)_(p) ≅ Z_p ⊕ Z_p</span> for primes <span class="SimpleMath">p=7, 773, 191249, 81127067460894029326373198387</span>.</p>
+<p><span class="SimpleMath">H^3(Γ_0(501), Z)_(p) ≅ Z_p ⊕ Z_p</span> for primes <span class="SimpleMath">p=773, 191249, 81127067460894029326373198387</span>.</p>
 
 <p>The <span class="SimpleMath">p</span>-part is trivial for all other primes <span class="SimpleMath">p &gt; 3</span>. The computation does not determine the <span class="SimpleMath">2</span>-part or <span class="SimpleMath">3</span>-part.</p>
 
@@ -1020,7 +1022,7 @@ Chain complex of length 5 in characteristic 0 .
 
 </pre></div>
 
-<p>The group <span class="SimpleMath">Γ_0(501)</span> is of index <span class="SimpleMath">364741</span> in <span class="SimpleMath">SL_3( Z)</span>. The above computation uses <code class="code">ContractedComplexViaChild(C,r)</code> which creates a child process, calls <code class="code">ContractibleComplex(C,r)</code> in the child, and then kills the child. This provides a simple method for avoiding the build-up of unnecessarily retained data in memory caused by the current naive implementation of the function <code class="code">ContractibleComplex(C,r)</code>. The initial version of the chain complex <span class="SimpleMath">C=C_∗</span> has <span class="SimpleMath">C_0= Z^364741</span> while the quasi-isomorphic version of this complex after <span class="SimpleMath">r=200</span> reduction attempts has <span class="SimpleMath">C_0= Z^741</span>.</p>
+<p>The group <span class="SimpleMath">Γ_0(501)</span> is of index <span class="SimpleMath">364741</span> in <span class="SimpleMath">SL_3( Z)</span>. The above computation uses <code class="code">ContractedComplexViaChild(C,r)</code> which creates a child process, calls <code class="code">ContractedComplex(C,r)</code> in the child, and then kills the child. This provides a simple method for avoiding the build-up of unnecessarily retained data in memory caused by the current naive implementation of the function <code class="code">ContractedComplex(C,r)</code>. The initial version of the chain complex <span class="SimpleMath">C=C_∗</span> has <span class="SimpleMath">C_0= Z^364741</span> while the quasi-isomorphic version of this complex after <span class="SimpleMath">r=200</span> reduction attempts has <span class="SimpleMath">C_0= Z^741</span>.</p>
 
 <p>A similar computation gives:</p>
 
@@ -1082,7 +1084,7 @@ Chain complex of length 5 in characteristic 0 .
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">C:=ContractedComplexViaChild(C,r);;</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
 
-Homology(C,0);
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(C,0);</span>
 [ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 
   2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 6, 6, 6, 6, 6, 18, 18, 18, 18, 
   14574272748332562519126602132425986851137745473252230639812547826590, 
@@ -1142,11 +1144,19 @@ Homology(C,0);
 
 <p>Such a resolution can be viewed as the cellular chain complex of a contractible cellular space, and clearly the contraction is applied to only finitely many cells in any finite computation. It thus suffices to have the contraction implemented on a suitable finite subspace -- that is, <em>locally implemented</em>.</p>
 
-<p>The following example begins by constructing a <span class="SimpleMath">4</span>-dimensional cellular space <span class="SimpleMath">K</span> on which <span class="SimpleMath">G=GL(mathcal O_2)</span> acts cellularly with finite stabilizers where <span class="SimpleMath">mathcal O_2</span> denotes the ring of integers of <span class="SimpleMath">Q(sqrt2)</span>. This construction calls Magma code written by Sebastian Schoennenbeck (see <a href="chap14.html#X85F5853D819AE0E1"><span class="RefLink">14.13</span></a>). Alternatively, a call could be made to Julia code written by Dima Pasechnik (see <a href="chap14.html#X8211C13386CE0F3B"><span class="RefLink">14.14</span></a>).</p>
+<p>The following example begins by constructing a <span class="SimpleMath">4</span>-dimensional cellular space <span class="SimpleMath">K</span> on which <span class="SimpleMath">G=GL_2(mathcal O_2)</span> acts cellularly with finite stabilizers where <span class="SimpleMath">mathcal O_2</span> denotes the ring of integers of <span class="SimpleMath">Q(sqrt2)</span>. This construction calls Magma code written by Sebastian Schoennenbeck (see <a href="chap14.html#X85F5853D819AE0E1"><span class="RefLink">14.13</span></a>). Alternatively, a call could be made to Julia code written by Dima Pasechnik (see <a href="chap14.html#X8211C13386CE0F3B"><span class="RefLink">14.14</span></a>).</p>
 
 <p>The example then builds part of a contracting homotopy on a finite subspace <span class="SimpleMath">K'⊂ K</span>. More precisely, the space <span class="SimpleMath">K</span> has a single orbit of <span class="SimpleMath">4</span>-cells. A representative <span class="SimpleMath">e^4</span> of this orbit is chosen and added to <span class="SimpleMath">K'</span>. Then all those <span class="SimpleMath">4</span>-cells with a facet in common with <span class="SimpleMath">e^4</span> are added to <span class="SimpleMath">K'</span>. Then all <span class="SimpleMath">4</span>-cells with a facet in <span class="SimpleMath">K'</span> are added to <span class="SimpleMath">K'</span>. At this stage <span class="SimpleMath">K'</span> may not be contractible, so we remove enough cells from <span class="SimpleMath">K'</span> to ensure that it is in fact collapsible. We think of <span class="SimpleMath">K'</span> constructed in this way as a kind of 'ball' of 'radius' <span class="SimpleMath">2</span>.</p>
 
-<p>Then a free <span class="SimpleMath">ZG</span>-resolution is constructed from <span class="SimpleMath">K</span> and used to compute cohomology additively. $$H^n(GL_2({\mathcal O}_2),\mathbb Z) =\left\{\begin{array}{ll} \mathbb Z, &amp; n=1\\ (\mathbb Z_2)^2, &amp; n=2\\ (\mathbb Z_2)^6, &amp; n=3\\ (\mathbb Z_2)^7\oplus \mathbb Z_{48}, &amp; n=4\\ (\mathbb Z_2)^{11}\oplus \mathbb Z_{24}, &amp; n=5\\ \end{array}\right.$$</p>
+<p>Then a free <span class="SimpleMath">ZG</span>-resolution is constructed from <span class="SimpleMath">K</span> and used to compute cohomology additively.</p>
+
+<p class="pcenter">H^n(GL_2({\mathcal O}_2),\mathbb Z) =\left\{\begin{array}{ll}
+	\mathbb Z, &amp; n=1\\
+	(\mathbb Z_2)^2, &amp; n=2\\
+	(\mathbb Z_2)^6, &amp; n=3\\
+	(\mathbb Z_2)^7\oplus \mathbb Z_{48}, &amp; n=4\\
+	(\mathbb Z_2)^{11}\oplus \mathbb Z_{24}, &amp; n=5\\
+	\end{array}\right.</p>
 
 <p>During the construction of the free resolution the locally implemented contracting homotopy has been transferred to a locally implemented contraction on the resolution. This local homotopy is sufficient to allow for the computation of cup products (as composition products). The final commands show that the cohomology ring has a minimal generating set involving one generator in degree <span class="SimpleMath">1</span>, two generators in degree <span class="SimpleMath">2</span>, five generators in degree <span class="SimpleMath">3</span>, four generators in degree <span class="SimpleMath">4</span>. The computation stops there and says nothing about the elements in the minimal generating set of degree <span class="SimpleMath">&gt; 4</span>.</p>
 
@@ -1332,11 +1342,11 @@ H_7= [ 3, 3, 6, 24 ]
 
 </pre></div>
 
-<p>This completely determines the additive homology of <span class="SimpleMath">SL_2( Z[1/58])</span> because, for any product <span class="SimpleMath">m=p_1p_2... p_k</span> of <span class="SimpleMath">k</span> distinct primes, the cohomology (and hence homology) of <span class="SimpleMath">G=SL_2( Z[1/m])</span> is periodic of period <span class="SimpleMath">2</span> in degrees <span class="SimpleMath">&gt;k+1</span>. To see this recall the isomorphism <span class="SimpleMath">G=SL_2( Z[1/m]) ≅ SL_2( Z[1/m']) ∗_Γ_0(p_k) SL_2( Z[1/m'])</span> for <span class="SimpleMath">m'=m/p_k</span>. By Bass-Serre theory (or by <a href="chapBib.html#biBkmoss">[Mos80]</a>) there exists a cellular space <span class="SimpleMath">X</span> of dimension <span class="SimpleMath">k+1</span> on which the group <span class="SimpleMath">G</span> acts with finite stabilizer groups. The group <span class="SimpleMath">G</span> also acts (non-discretely) on <span class="SimpleMath">Y= R^2∖ {0} ≃ S^1</span>. The finite subgroups of <span class="SimpleMath">G</span> are cyclic and act fixed-point freely on <span class="SimpleMath">Y</span>. The group <span class="SimpleMath">G</span> acts freely on <span class="SimpleMath">X× Y</span>. Since <span class="SimpleMath">X</span> is contractible the Borel construction <span class="SimpleMath">Y_hG = (X× Y)/G</span> fibres over the classifying space <span class="SimpleMath">BG</span> with fibre <span class="SimpleMath">S^1</span>. The action is orientation preserving. The oriented <span class="SimpleMath">S^1</span> fibre bundle <span class="SimpleMath">Y_hG ⟶ B</span> with euler class <span class="SimpleMath">e∈ H^2(BG, Z)</span> gives rise to the exact Gysin sequence</p>
+<p>This completely determines the additive homology of <span class="SimpleMath">SL_2( Z[1/58])</span> because, for any product <span class="SimpleMath">m=p_1p_2... p_k</span> of <span class="SimpleMath">k</span> distinct primes, the cohomology (and hence homology) of <span class="SimpleMath">G=SL_2( Z[1/m])</span> is periodic of period <span class="SimpleMath">2</span> in degrees <span class="SimpleMath">&gt;k+1</span>. To see this recall the isomorphism <span class="SimpleMath">G=SL_2( Z[1/m]) ≅ SL_2( Z[1/m']) ∗_Γ_0(p_k) SL_2( Z[1/m'])</span> for <span class="SimpleMath">m'=m/p_k</span>. By Bass-Serre theory (or by <a href="chapBib.html#biBkmoss">[Mos80]</a>) there exists a cellular space <span class="SimpleMath">X</span> of dimension <span class="SimpleMath">k+1</span> on which the group <span class="SimpleMath">G</span> acts with finite stabilizer groups. The group <span class="SimpleMath">G</span> also acts (non-discretely) on <span class="SimpleMath">Y= R^2∖ {0} ≃ S^1</span>. The finite subgroups of <span class="SimpleMath">G</span> are cyclic and act fixed-point freely on <span class="SimpleMath">Y</span>. The group <span class="SimpleMath">G</span> acts freely on <span class="SimpleMath">X× Y</span>. Since <span class="SimpleMath">X</span> is contractible the Borel construction <span class="SimpleMath">Y_hG = (X× Y)/G</span> fibres over the classifying space <span class="SimpleMath">BG</span> with fibre <span class="SimpleMath">S^1</span>. The action is orientation preserving. The oriented <span class="SimpleMath">S^1</span> fibre bundle <span class="SimpleMath">Y_hG ⟶ BG</span> with Euler class <span class="SimpleMath">e∈ H^2(BG, Z)</span> gives rise to the exact Gysin sequence</p>
 
 <p><span class="SimpleMath">⋯ → H^i(BG, Z) stackrel∪ e⟶ H^i+2(BG, Z) → H^i+2(Y_hG, Z) → H^i+1(BG, Z) → ⋯</span> .</p>
 
-<p>Since <span class="SimpleMath">Y_hG</span> has trivial cohomology in degrees <span class="SimpleMath">&gt;k+1</span> we obtain the periodicity of period <span class="SimpleMath">2</span>.</p>
+<p>Since <span class="SimpleMath">Y_hG</span> has trivial cohomology in degrees <span class="SimpleMath">&gt;k+2</span> we obtain the periodicity of period <span class="SimpleMath">2</span>.</p>
 
 <p><a id="X80BDB09386A9583B" name="X80BDB09386A9583B"></a></p>
 
@@ -1468,7 +1478,7 @@ true
 
 <p><span class="SimpleMath">H_n(G, Z) ={ beginarrayll Z &amp;n=0,1,7,8 Z_2, &amp;n=2,3 Z_2⊕ Z_6, &amp;n=4,6 Z_3 ⊕ Z_6,&amp; n=5 0, &amp;n&gt;8 endarray.</span></p>
 
-<p>for <span class="SimpleMath">G</span> the Artin group of type <span class="SimpleMath">E_8</span>. (Similar commands can be used to compute a resolution and homology of arbitrary Artin monoids and, in thoses cases such as the spherical cases where the <span class="SimpleMath">K(π,1)</span>-conjecture is known to hold, the homology is equal to that of the corresponding Artin group.)</p>
+<p>for <span class="SimpleMath">G</span> the Artin group of type <span class="SimpleMath">E_8</span>. (Similar commands can be used to compute a resolution and homology of arbitrary Artin monoids and, in those cases such as the spherical cases where the <span class="SimpleMath">K(π,1)</span>-conjecture is known to hold, the homology is equal to that of the corresponding Artin group.)</p>
 
 
 <div class="example"><pre>
@@ -1587,11 +1597,11 @@ true
 
 <h4>7.7 <span class="Heading">Lie algebra homology and free nilpotent groups</span></h4>
 
-<p>One method of producting a Lie algebra <span class="SimpleMath">L</span> from a group <span class="SimpleMath">G</span> is by forming the direct sum <span class="SimpleMath">L(G) = G/γ_2G ⊕ γ_2G/γ_3G ⊕ γ_3G/γ_4G ⊕ ⋯</span> of the quotients of the lower central series <span class="SimpleMath">γ_1G=G</span>, <span class="SimpleMath">γ_n+1G=[γ_nG,G]</span>. Commutation in <span class="SimpleMath">G</span> induces a Lie bracket <span class="SimpleMath">L(G)× L(G) → L(G)</span>.</p>
+<p>One method of producing a Lie algebra <span class="SimpleMath">L</span> from a group <span class="SimpleMath">G</span> is by forming the direct sum <span class="SimpleMath">L(G) = G/γ_2G ⊕ γ_2G/γ_3G ⊕ γ_3G/γ_4G ⊕ ⋯</span> of the quotients of the lower central series <span class="SimpleMath">γ_1G=G</span>, <span class="SimpleMath">γ_n+1G=[γ_nG,G]</span>. Commutation in <span class="SimpleMath">G</span> induces a Lie bracket <span class="SimpleMath">L(G)× L(G) → L(G)</span>.</p>
 
 <p>The homology <span class="SimpleMath">H_n(L)</span> of a Lie algebra (with trivial coefficients) can be calculated as the homology of the Chevalley-Eilenberg chain complex <span class="SimpleMath">C_∗(L)</span>. This chain complex is implemented in <strong class="button">HAP</strong> in the cases where the underlying additive group of <span class="SimpleMath">L</span> is either finitely generated torsion free or finitely generated of prime exponent <span class="SimpleMath">p</span>. In these two cases the ground ring for the Lie algebra/ Chevalley-Eilenberg complex is taken to be <span class="SimpleMath">Z</span> and <span class="SimpleMath">Z_p</span> respectively.</p>
 
-<p>For example, consider the quotient <span class="SimpleMath">G=F/γ_8F</span> of the free group <span class="SimpleMath">F=F(x,y)</span> on two generators by eighth term of its lower central series. So <span class="SimpleMath">G</span> is the <em>free nilpotent group of class 7 on two generators</em>. The following commands compute <span class="SimpleMath">H_4(L(G)) = Z_2^77 ⊕ Z_6^8 ⊕ Z_12^51 ⊕ Z_132^11 ⊕ Z^2024</span> and show that the fourth homology in this case contains 2-, 3- and 11-torsion. (The commands take an hour or so to complete.)</p>
+<p>For example, consider the quotient <span class="SimpleMath">G=F/γ_8F</span> of the free group <span class="SimpleMath">F=F(x,y)</span> on two generators by the eighth term of its lower central series. So <span class="SimpleMath">G</span> is the <em>free nilpotent group of class 7 on two generators</em>. The following commands compute <span class="SimpleMath">H_4(L(G)) = Z_2^77 ⊕ Z_6^8 ⊕ Z_12^51 ⊕ Z_132^11 ⊕ Z^2024</span> and show that the fourth homology in this case contains 2-, 3- and 11-torsion. (The commands take an hour or so to complete.)</p>
 
 
 <div class="example"><pre>
@@ -1603,13 +1613,13 @@ true
 
 </pre></div>
 
-<p>For a free nilpotent group <span class="SimpleMath">G</span> the additive homology <span class="SimpleMath">H_n(L(G))</span> of the Lie algebra can be computed more quickly in <strong class="button">HAP</strong> than the integral group homology <span class="SimpleMath">H_n(G, Z)</span>. Clearly there are isomorphisms<span class="SimpleMath">H_1(G) ≅ H_1(L(G)) ≅ G_ab</span> of abelian groups in homological degree <span class="SimpleMath">n=1</span>. Hopf's formula can be used to establish an isomorphism <span class="SimpleMath">H_2(G) ≅ H_2(L(G))</span> also in degree <span class="SimpleMath">n=2</span>. The following two theorems provide further isomorphisms that allow for the homology of a free nilpotent group to be calculated more efficiently as the homology of the associated Lie algebra.</p>
+<p>For a free nilpotent group <span class="SimpleMath">G</span> the additive homology <span class="SimpleMath">H_n(L(G))</span> of the Lie algebra can be computed more quickly in <strong class="button">HAP</strong> than the integral group homology <span class="SimpleMath">H_n(G, Z)</span>. Clearly there are isomorphisms <span class="SimpleMath">H_1(G) ≅ H_1(L(G)) ≅ G_ab</span> of abelian groups in homological degree <span class="SimpleMath">n=1</span>. Hopf's formula can be used to establish an isomorphism <span class="SimpleMath">H_2(G) ≅ H_2(L(G))</span> also in degree <span class="SimpleMath">n=2</span>. The following two theorems provide further isomorphisms that allow for the homology of a free nilpotent group to be calculated more efficiently as the homology of the associated Lie algebra.</p>
 
 <p><strong class="button">Theorem 1.</strong> <a href="chapBib.html#biBkuzmin">[KS98]</a> <em>Let <span class="SimpleMath">G</span> be a finitely generated free nilpotent group of class 2. Then the integral group homology <span class="SimpleMath">H_n(G, Z)</span> is isomorphic to the integral Lie algebra homology <span class="SimpleMath">H_n(L(G), Z)</span> in each degree <span class="SimpleMath">n≥0</span>.</em></p>
 
 <p><strong class="button">Theorem 2.</strong> <a href="chapBib.html#biBigusa">[IO01]</a> <em>Let <span class="SimpleMath">G</span> be a finitely generated free nilpotent group (of any class). Then the integral group homology <span class="SimpleMath">H_n(G, Z)</span> is isomorphic to the integral Lie algebra homology <span class="SimpleMath">H_n(L(G), Z)</span> in degrees <span class="SimpleMath">n=0, 1, 2, 3</span>.</em></p>
 
-<p>We should remark that experimentation on free nilpotent groups of class <span class="SimpleMath">≥ 4</span> has not yielded a group for which the isomorphism <span class="SimpleMath">H_n(G, Z) ≅ H_n(L(G), G)</span> fails. For instance, the isomorphism holds in degree <span class="SimpleMath">n=4</span> for the free nilpotent group of class 5 on two generators, and for the free nilpotent group of class 2 on four generators:</p>
+<p>We should remark that experimentation on free nilpotent groups in degrees <span class="SimpleMath">n≥ 4</span> has not yielded a group for which the isomorphism <span class="SimpleMath">H_n(G, Z) ≅ H_n(L(G), Z)</span> fails. For instance, the isomorphism holds in degree <span class="SimpleMath">n=4</span> for the free nilpotent group of class 5 on two generators, and for the free nilpotent group of class 2 on four generators:</p>
 
 
 <div class="example"><pre>
@@ -1635,7 +1645,7 @@ true
 
 <p>There are various ways to represent a <span class="SimpleMath">ZG</span>-module <span class="SimpleMath">A</span> with action <span class="SimpleMath">G× A → A, (g,a)↦ α(g,a)</span>.</p>
 
-<p>One possibility is to use the data type of a <em><span class="SimpleMath">G</span>-Outer Group</em> which involves three components: an <span class="SimpleMath">ActedGroup</span> <span class="SimpleMath">A</span>; an <span class="SimpleMath">Acting Group</span> <span class="SimpleMath">G</span>; a <span class="SimpleMath">Mapping</span> <span class="SimpleMath">(g,a)↦ α(g,a)</span>. The following example uses this data type to compute the cohomology <span class="SimpleMath">H^4(G,A) = Z_2 ⊕ Z_10</span> of the symmetric group <span class="SimpleMath">G=S_6</span> with coefficients in the integers <span class="SimpleMath">A= Z</span> where odd permutations act non-trivially on <span class="SimpleMath">A</span>.</p>
+<p>One possibility is to use the data type of a <em><span class="SimpleMath">G</span>-Outer Group</em> which involves three components: an <span class="SimpleMath">ActedGroup</span> <span class="SimpleMath">A</span>; an <span class="SimpleMath">ActingGroup</span> <span class="SimpleMath">G</span>; an <span class="SimpleMath">OuterAction</span> <span class="SimpleMath">(g,a)↦ α(g,a)</span>. The following example uses this data type to compute the cohomology <span class="SimpleMath">H^4(G,A) = Z_2 ⊕ Z_10</span> of the symmetric group <span class="SimpleMath">G=S_6</span> with coefficients in the integers <span class="SimpleMath">A= Z</span> where odd permutations act non-trivially on <span class="SimpleMath">A</span>.</p>
 
 
 <div class="example"><pre>
@@ -1659,7 +1669,7 @@ G-cocomplex of length 5 .
 
 <p><span class="SimpleMath">G× A → A, (g, v) ↦ ρ(g) v</span></p>
 
-<p>where <span class="SimpleMath">ρ: G→ Gl_n( Z)</span> is a (not necessarily faithful) matrix representation of degree <span class="SimpleMath">n</span> then we can avoid the use of <span class="SimpleMath">G</span>-outer groups and use just the homomorphism <span class="SimpleMath">ρ</span> instead. The following example uses this data type to compute the cohomology</p>
+<p>where <span class="SimpleMath">ρ: G→ GL_n( Z)</span> is a (not necessarily faithful) matrix representation of degree <span class="SimpleMath">n</span> then we can avoid the use of <span class="SimpleMath">G</span>-outer groups and use just the homomorphism <span class="SimpleMath">ρ</span> instead. The following example uses this data type to compute the cohomology</p>
 
 <p><span class="SimpleMath">H^6(G,A) = Z_2</span></p>
 
@@ -1691,7 +1701,7 @@ Chain complex of length 7 in characteristic 0 .
 
 </pre></div>
 
-<p>If <span class="SimpleMath">V=K^d</span> is a vetor space of dimension <span class="SimpleMath">d</span> over the field <span class="SimpleMath">K=GF(p)</span> with <span class="SimpleMath">p</span> a prime and <span class="SimpleMath">G</span> acts on <span class="SimpleMath">V</span> via a homomorphism <span class="SimpleMath">ρ: G→ GL_d(K)</span> then the homology <span class="SimpleMath">H^n(G,V)</span> can again be computed without the use of G-outer groups. As an example, the following commands compute</p>
+<p>If <span class="SimpleMath">V=K^d</span> is a vector space of dimension <span class="SimpleMath">d</span> over the field <span class="SimpleMath">K=GF(p)</span> with <span class="SimpleMath">p</span> a prime and <span class="SimpleMath">G</span> acts on <span class="SimpleMath">V</span> via a homomorphism <span class="SimpleMath">ρ: G→ GL_d(K)</span> then the cohomology <span class="SimpleMath">H^n(G,V)</span> can again be computed without the use of G-outer groups. As an example, the following commands compute</p>
 
 <p><span class="SimpleMath">H^4(GL(3,2),V) =K^2</span></p>
 
@@ -1708,7 +1718,7 @@ Chain complex of length 7 in characteristic 0 .
 
 </pre></div>
 
-<p>The following example constructs the Artin braid group <span class="SimpleMath">G=B_3</span> on three strings, the surjection <span class="SimpleMath">G↠ S_3</span>, a complex representation <span class="SimpleMath">S_3→ GL_2( C)</span> and the composite representation <span class="SimpleMath">ρ: G→ GL_2( C)</span>. The group <span class="SimpleMath">G</span> acts on the vector space <span class="SimpleMath">V= C⊕ C</span> via <span class="SimpleMath">ρ</span>. Then the dimensions of the cohomology groups <span class="SimpleMath">H^n(G,V)</span> are computed.</p>
+<p>The following example constructs the Artin braid group <span class="SimpleMath">G=B_4</span> on four strings, the surjection <span class="SimpleMath">G↠ S_4</span>, a complex representation <span class="SimpleMath">S_4→ GL_2( C)</span> and the composite representation <span class="SimpleMath">ρ: G→ GL_2( C)</span>. The group <span class="SimpleMath">G</span> acts on the vector space <span class="SimpleMath">V= C⊕ C</span> via <span class="SimpleMath">ρ</span>. Then the dimensions of the cohomology groups <span class="SimpleMath">H^n(G,V)</span> are computed.</p>
 
 
 <div class="example"><pre>
@@ -1843,7 +1853,7 @@ CompositionMapping( [ (5,7)(6,8), (2,3,5)(4,7,6) ] -&gt;
 
 <p>In order to induce a homomorphism in (co)homology from a group homomorphism <span class="SimpleMath">ϕ: G_1→ G_2</span> HAP requires the resolution for the target group <span class="SimpleMath">G_2</span> to be endowed with a contracting homotopy. Certain functions, such as <code class="code">ResolutionFiniteGroup(G,n)</code> and <code class="code">ResolutionNilpotentGroup(G,n)</code>, build a contracting homotopy during the construction of the resolution. Other resolution functions construct no contracting homotopy and can not be used to compute induced homomorphisms.</p>
 
-<p>Resolutions for groups of finite virtual cohomological dimension are typically constructued by first building a contractible G-CW complex <span class="SimpleMath">K</span> and then combining <span class="SimpleMath">K</span> with free resolutions for the cell stabilizers. If the cell stabilizer resolutions have contracting homotopies, and if <span class="SimpleMath">K</span> has a contracting homotopy, then so too does the combined resolution. If <span class="SimpleMath">K</span> is not endowed with a contracting homotopy then one can try to use a 'brute force' method to implement a contracting homotopy on a finite 'ball' in <span class="SimpleMath">K</span> of some 'radius' <span class="SimpleMath">r</span>. The resulting combined resolution will then have a contracting homotopy implemented on a finite 'ball' in the associated cell complex. If <span class="SimpleMath">r</span> is chosen large enough one can then induce (co)homology homomorphisms. To illustrate this we consider a <span class="SimpleMath">2</span>-dimensional crystallographic group <span class="SimpleMath">G</span> and a non-inner automorphism <span class="SimpleMath">ϕ: G→ G</span>. The group <span class="SimpleMath">G</span> has virtual cohomological dimension <span class="SimpleMath">2</span>. A tessellation for <span class="SimpleMath">K= R^2</span> can be produced using the following commands which call Polymake computational geometry software in the construction of a fundamental domain (with non-trivial stabilizer).</p>
+<p>Resolutions for groups of finite virtual cohomological dimension are typically constructed by first building a contractible G-CW complex <span class="SimpleMath">K</span> and then combining <span class="SimpleMath">K</span> with free resolutions for the cell stabilizers. If the cell stabilizer resolutions have contracting homotopies, and if <span class="SimpleMath">K</span> has a contracting homotopy, then so too does the combined resolution. If <span class="SimpleMath">K</span> is not endowed with a contracting homotopy then one can try to use a 'brute force' method to implement a contracting homotopy on a finite 'ball' in <span class="SimpleMath">K</span> of some 'radius' <span class="SimpleMath">r</span>. The resulting combined resolution will then have a contracting homotopy implemented on a finite 'ball' in the associated cell complex. If <span class="SimpleMath">r</span> is chosen large enough one can then induce (co)homology homomorphisms. To illustrate this we consider a <span class="SimpleMath">2</span>-dimensional crystallographic group <span class="SimpleMath">G</span> and a non-inner automorphism <span class="SimpleMath">ϕ: G→ G</span>. The group <span class="SimpleMath">G</span> has virtual cohomological dimension <span class="SimpleMath">2</span>. A tessellation for <span class="SimpleMath">K= R^2</span> can be produced using the following commands which call Polymake computational geometry software in the construction of a fundamental domain (with non-trivial stabilizer).</p>
 
 
 <div class="example"><pre>
@@ -1909,6 +1919,44 @@ Pcgs([  ]) -&gt; [  ]
 
 </pre></div>
 
+<p>As a second example of the use of contracting homotopies we consider the outer automorphism <span class="SimpleMath">f: SL_3( Z) → SL_3( Z), x ↦ (x^t)^-1</span>. For any matrix <span class="SimpleMath">A∈ SL_3( Z)</span> the outer automomorphism <span class="SimpleMath">f_A: SL_3( Z) → SL_3( Z), x ↦ A(x^t)^-1A^-1</span> induces the same homology homomorphism as <span class="SimpleMath">f</span>. So we first look for a matrix <span class="SimpleMath">A</span> for which the chain mapping induced by <span class="SimpleMath">f_A</span> might send free generators to smaller expressions than the chain mapping induced by <span class="SimpleMath">f</span>. Such an <span class="SimpleMath">f_A</span> should speed up computations and might possibly require a smaller value of <span class="SimpleMath">r</span> in the local contracting homotopy <code class="code">BuildLocalHomotopy(K,r)</code>.</p>
+
+<p>The following commands show that the outer automorphism <span class="SimpleMath">f</span> acts non trivially on the integral homology of <span class="SimpleMath">SL_3( Z)</span> in degrees <span class="SimpleMath">5</span>, <span class="SimpleMath">8</span> and <span class="SimpleMath">9</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SL(3,Integers);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f:=GroupHomomorphismByFunction(G,G,x-&gt;TransposedMat(x)^-1);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K:=ContractibleGcomplex("SL(3,Z)c");;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">BuildLocalHomotopy(K,4);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=FreeZGResolution(K,10);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"></span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#Look for good conjugate f_A of f</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H:=K!.stabilizer(0,1);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">gens:=VoronoiGenerators(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S0:=VoronoiBaseMatrix(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ht:=g-&gt;Sum(VoronoiCoordinates(G,TransposedMat(g)*S0*g));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">fA:=NiceConjugate(f,gens,H,ht);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"></span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F:=EquivariantChainMap(R,R,fA);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T:=TensorWithIntegers(F);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for n in [1..9] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">Print("n= ",n,"  ",Homology(T,n),"\n");</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+n= 1  Pcgs([  ]) -&gt; [  ]
+n= 2  Pcgs([ f1, f2 ]) -&gt; [ f1, f2 ]
+n= 3  Pcgs([ f1, f2, f3, f4, f5, f6 ]) -&gt; [ f1, f2, f3, f4, f5, f6 ]
+n= 4  Pcgs([ f1 ]) -&gt; [ f1 ]
+n= 5  Pcgs([ f1, f2, f3, f4 ]) -&gt; [ f1*f3, f2*f3, f3, f3*f4 ]
+n= 6  Pcgs([ f1, f2, f3 ]) -&gt; [ f1, f2, f3 ]
+n= 7  Pcgs([ f1, f2, f3, f4, f5, f6, f7 ]) -&gt; [ f1, f2, f3, f4, f5, f6, f7 ]
+n= 8  Pcgs([ f1, f2, f3, f4, f5 ]) -&gt; [ f1, f2, f3, f2*f4, f5 ]
+n= 9  Pcgs([ f1, f2, f3, f4, f5 ]) -&gt; [ f1, f2*f3*f5, f5, f4, f3 ]
+
+</pre></div>
+
+<p>The same calculations can be computed, in principle, using a full contracting homotopy obtained from the function <code class="code">ContractibleGcomplexWithHomotopy("SL(3,Z)")</code>. This uses Voronoi reduction, as described in <a href="chap13.html#X79523C637B227329"><span class="RefLink">13.18-2</span></a>, to construct a full contracting homotopy on the complex for <span class="SimpleMath">G=SL_3( Z)</span> stored in the file "hap/lib/Perturbations/Gcomplexes/SL3Zc.gz". The implementation still needs optimization for speed and memory consumption. The current version of this full contracting homotopy is slower than the above local homotopy and runs out of memory in degree-<span class="SimpleMath">9</span> homology. Nevertheless, it is a different homotopy and provides independent confirmation of the calculations to degree <span class="SimpleMath">8</span>.</p>
+
 <p><a id="X796731727A7EBE59" name="X796731727A7EBE59"></a></p>
 
 <h4>7.10 <span class="Heading">Cohomology as a functor of the second variable and the long exact coefficient sequence</span></h4>
@@ -1951,7 +1999,7 @@ Pcgs([  ]) -&gt; [  ]
 
 <p><span class="SimpleMath">H^3(S_4, Z_8) → H^3(S_4, Z_2)</span></p>
 
-<p>induced by <span class="SimpleMath">Z_4 ↣ Z_8 ↠ Z_2</span>, and determine that the kernel of this homomorphsim has order <span class="SimpleMath">8</span>.</p>
+<p>induced by <span class="SimpleMath">Z_4 ↣ Z_8 ↠ Z_2</span>, and determine that the kernel of this homomorphism has order <span class="SimpleMath">8</span>.</p>
 
 
 <div class="example"><pre>
@@ -1992,7 +2040,7 @@ Pcgs([  ]) -&gt; [  ]
 
 <h4>7.11 <span class="Heading">Transfer Homomorphism</span></h4>
 
-<p>Consider the action of the symmetric group <span class="SimpleMath">G=S_5</span> on <span class="SimpleMath">A= Z^5</span> which permutes the canonical basis. The action restricts to the sylow <span class="SimpleMath">2</span>-subgroup <span class="SimpleMath">P=Syl_2(G)</span>. The following commands compute the cohomology transfer homomorphism <span class="SimpleMath">t^4: H^4(P,A) → H^4(S_5,A)</span> and determine its kernel and image. The integral homology transfer <span class="SimpleMath">t_4: H_4(S_5, Z) → H_4(P, Z)</span> is also computed.</p>
+<p>Consider the action of the symmetric group <span class="SimpleMath">G=S_5</span> on <span class="SimpleMath">A= Z^5</span> which permutes the canonical basis. The action restricts to the Sylow <span class="SimpleMath">2</span>-subgroup <span class="SimpleMath">P=Syl_2(G)</span>. The following commands compute the cohomology transfer homomorphism <span class="SimpleMath">t^4: H^4(P,A) → H^4(S_5,A)</span> and determine its kernel and image. The integral homology transfer <span class="SimpleMath">t_4: H_4(S_5, Z) → H_4(P, Z)</span> is also computed.</p>
 
 
 <div class="example"><pre>
@@ -2049,7 +2097,11 @@ Chain Map between complexes of length 5 .
 
 <p>The cohomology of the cyclic group is well-known, and the cohomology of a direct product can be obtained from that of the factors using the Kunneth formula.</p>
 
-<p>In the icosahedral case with <span class="SimpleMath">m=1</span> the following commands yield $$H^\ast(\Gamma,\mathbb Z)=Z[t]/(120t=0)$$ with generator <span class="SimpleMath">t</span> of degree 4. The final command demonstrates that a periodic resolution is used in the computation.</p>
+<p>In the icosahedral case with <span class="SimpleMath">m=1</span> the following commands yield</p>
+
+<p class="pcenter">H^\ast(\Gamma,\mathbb Z)=\mathbb Z[t]/(120t=0)</p>
+
+<p>with generator <span class="SimpleMath">t</span> of degree 4. The final command demonstrates that a periodic resolution is used in the computation.</p>
 
 
 <div class="example"><pre>
@@ -2076,7 +2128,11 @@ Chain Map between complexes of length 5 .
 
 </pre></div>
 
-<p>In the octahedral case with <span class="SimpleMath">m=1</span> we obtain $$H^\ast(\Gamma,\mathbb Z) = \mathbb Z[s,t]/(s^2=24t, 2s=0, 48t=0)$$ where <span class="SimpleMath">s</span> has degree 2 and <span class="SimpleMath">t</span> has degree 4, from the following commands.</p>
+<p>In the octahedral case with <span class="SimpleMath">m=1</span> we obtain</p>
+
+<p class="pcenter">H^\ast(\Gamma,\mathbb Z) = \mathbb Z[s,t]/(s^2=24t, 2s=0, 48t=0)</p>
+
+<p>where <span class="SimpleMath">s</span> has degree 2 and <span class="SimpleMath">t</span> has degree 4, from the following commands.</p>
 
 
 <div class="example"><pre>
@@ -2100,7 +2156,11 @@ Chain Map between complexes of length 5 .
 
 </pre></div>
 
-<p>In the tetrahedral case with <span class="SimpleMath">m=1</span> we obtain $$H^\ast(\Gamma,\mathbb Z) = \mathbb Z[s,t]/(s^2=16t, 3s=0, 24t=0)$$ where <span class="SimpleMath">s</span> has degree 2 and <span class="SimpleMath">t</span> has degree 4, from the following commands.</p>
+<p>In the tetrahedral case with <span class="SimpleMath">m=1</span> we obtain</p>
+
+<p class="pcenter">H^\ast(\Gamma,\mathbb Z) = \mathbb Z[s,t]/(s^2=16t, 3s=0, 24t=0)</p>
+
+<p>where <span class="SimpleMath">s</span> has degree 2 and <span class="SimpleMath">t</span> has degree 4, from the following commands.</p>
 
 
 <div class="example"><pre>
@@ -2146,10 +2206,10 @@ Chain Map between complexes of length 5 .
 
 
 <ul>
-<li><p>Let <span class="SimpleMath">G</span> be a finite group and <span class="SimpleMath">k</span> a field of characteristic <span class="SimpleMath">0</span>. The group algebra <span class="SimpleMath">k(G)</span>, and the algebra <span class="SimpleMath">F(G)</span> of functions <span class="SimpleMath">d_g: G→ k, h→ d_g,h</span>, are both Hopf algebras. The tensor product <span class="SimpleMath">F(G) ⊗ k(G)</span> also admits a Hopf algebra structure known as the quantum double <span class="SimpleMath">D(G)</span>. A twisted quantum double <span class="SimpleMath">D_f(G)</span> was introduced by R. Dijkraaf, V. Pasquier &amp; P. Roche <a href="chapBib.html#biBdpr">[DPR91]</a>. The twisted double is a quasi-Hopf algebra depending on a <span class="SimpleMath">3</span>-cocycle <span class="SimpleMath">f: G× G× G→ k</span>. The multiplication is given by <span class="SimpleMath">(d_g ⊗ x)(d_h ⊗ y) = d_gx,xhβ_g(x,y)(d_g ⊗ xy)</span> where <span class="SimpleMath">β_a</span> is defined by <span class="SimpleMath">β_a(h,g) = f(a,h,g) f(h,h^-1ah,g)^-1 f(h,g,(hg)^-1ahg)</span> . Although the algebraic structure of <span class="SimpleMath">D_f(G)</span> depends very much on the particular <span class="SimpleMath">3</span>-cocycle <span class="SimpleMath">f</span>, representation-theoretic properties of <span class="SimpleMath">D_f(G)</span> depend only on the cohomology class of <span class="SimpleMath">f</span>.</p>
+<li><p>Let <span class="SimpleMath">G</span> be a finite group and <span class="SimpleMath">k</span> a field of characteristic <span class="SimpleMath">0</span>. The group algebra <span class="SimpleMath">k(G)</span>, and the algebra <span class="SimpleMath">F(G)</span> of functions <span class="SimpleMath">d_g: G→ k, h→ d_g,h</span>, are both Hopf algebras. The tensor product <span class="SimpleMath">F(G) ⊗ k(G)</span> also admits a Hopf algebra structure known as the quantum double <span class="SimpleMath">D(G)</span>. A twisted quantum double <span class="SimpleMath">D_f(G)</span> was introduced by R. Dijkgraaf, V. Pasquier &amp; P. Roche <a href="chapBib.html#biBdpr">[DPR91]</a>. The twisted double is a quasi-Hopf algebra depending on a <span class="SimpleMath">3</span>-cocycle <span class="SimpleMath">f: G× G× G→ k</span>. The multiplication is given by <span class="SimpleMath">(d_g ⊗ x)(d_h ⊗ y) = d_gx,xhβ_g(x,y)(d_g ⊗ xy)</span> where <span class="SimpleMath">β_a</span> is defined by <span class="SimpleMath">β_a(h,g) = f(a,h,g) f(h,h^-1ah,g)^-1 f(h,g,(hg)^-1ahg)</span> . Although the algebraic structure of <span class="SimpleMath">D_f(G)</span> depends very much on the particular <span class="SimpleMath">3</span>-cocycle <span class="SimpleMath">f</span>, representation-theoretic properties of <span class="SimpleMath">D_f(G)</span> depend only on the cohomology class of <span class="SimpleMath">f</span>.</p>
 
 </li>
-<li><p>An explicit <span class="SimpleMath">2</span>-cocycle <span class="SimpleMath">f: G× G→ A</span> is needed to construct the multiplication <span class="SimpleMath">(a,g)(a',g') = (a + g⋅ a' + f(g,g'), gg')</span> in the extension a group <span class="SimpleMath">G</span> by a <span class="SimpleMath">ZG</span>-module <span class="SimpleMath">A</span> determined by the cohomology class of <span class="SimpleMath">f</span> in <span class="SimpleMath">H^2(G,A)</span>. See <a href="chap6.html#X8333413B838D787D"><span class="RefLink">6.7</span></a>.</p>
+<li><p>An explicit <span class="SimpleMath">2</span>-cocycle <span class="SimpleMath">f: G× G→ A</span> is needed to construct the multiplication <span class="SimpleMath">(a,g)(a',g') = (a + g⋅ a' + f(g,g'), gg')</span> in the extension of a group <span class="SimpleMath">G</span> by a <span class="SimpleMath">ZG</span>-module <span class="SimpleMath">A</span> determined by the cohomology class of <span class="SimpleMath">f</span> in <span class="SimpleMath">H^2(G,A)</span>. See <a href="chap6.html#X8333413B838D787D"><span class="RefLink">6.7</span></a>.</p>
 
 </li>
 <li><p>In work on coding theory and Hadamard matrices a number of papers have investigated square matrices <span class="SimpleMath">(a_ij)</span> whose entries <span class="SimpleMath">a_ij=f(g_i,g_j)</span> are the values of a <span class="SimpleMath">2</span>-cocycle <span class="SimpleMath">f: G× G → Z_2</span> where <span class="SimpleMath">G</span> is a finite group acting trivially on <span class="SimpleMath">Z_2</span>. See for instance <a href="chapBib.html#biBhoradam">[Hor00]</a> and <a href="chap6.html#X7C60E2B578074532"><span class="RefLink">6.10</span></a>.</p>
@@ -2158,7 +2218,7 @@ Chain Map between complexes of length 5 .
 </ul>
 <p>Given a <span class="SimpleMath">ZG</span>-resolution <span class="SimpleMath">R_∗</span> (with contracting homotopy) and a <span class="SimpleMath">ZG</span>-module <span class="SimpleMath">A</span> one can use HAP commands to compute explicit standard <span class="SimpleMath">n</span>-cocycles <span class="SimpleMath">f: G^n → A</span>. With the twisted quantum double in mind, we illustrate the computation for <span class="SimpleMath">n=3</span>, <span class="SimpleMath">G=S_3</span>, and <span class="SimpleMath">A=U(1)</span> the group of complex numbers of modulus <span class="SimpleMath">1</span> with trivial <span class="SimpleMath">G</span>-action.</p>
 
-<p>We first compute a <span class="SimpleMath">ZG</span>-resolution <span class="SimpleMath">R_∗</span>. The Universal Coefficient Theorem gives an isomorphism <span class="SimpleMath">H_3(G,U(1)) = Hom_ Z(H_3(G, Z), U(1))</span>, The multiplicative group <span class="SimpleMath">U(1)</span> can thus be viewed as <span class="SimpleMath">Z_m</span> where <span class="SimpleMath">m</span> is a multiple of the exponent of <span class="SimpleMath">H_3(G, Z)</span>.</p>
+<p>We first compute a <span class="SimpleMath">ZG</span>-resolution <span class="SimpleMath">R_∗</span>. The Universal Coefficient Theorem gives an isomorphism <span class="SimpleMath">H^3(G,U(1)) = Hom_ Z(H_3(G, Z), U(1))</span>. The multiplicative group <span class="SimpleMath">U(1)</span> can thus be viewed as <span class="SimpleMath">Z_m</span> where <span class="SimpleMath">m</span> is a multiple of the exponent of <span class="SimpleMath">H_3(G, Z)</span>.</p>
 
 
 <div class="example"><pre>
@@ -2174,7 +2234,7 @@ Chain Map between complexes of length 5 .
 
 </pre></div>
 
-<p>We thus replace the very infinite group U(1) by the finite cyclic group <span class="SimpleMath">Z_6</span>. Since the resolution <span class="SimpleMath">R_∗</span> has <span class="SimpleMath">4</span> generators in degree <span class="SimpleMath">3</span>, a homomorphism <span class="SimpleMath">f: R^3→ U(1)</span> can be represented by a list <span class="SimpleMath">f=[f_1, f_2, f_3, f_4]</span> with <span class="SimpleMath">f_i</span> the image in <span class="SimpleMath">Z_6</span> of the <span class="SimpleMath">i</span>th generator. The cocycle condition on <span class="SimpleMath">f</span> can be expressed as a matrix equation</p>
+<p>We thus replace the very infinite group U(1) by the finite cyclic group <span class="SimpleMath">Z_6</span>. Since the resolution <span class="SimpleMath">R_∗</span> has <span class="SimpleMath">4</span> generators in degree <span class="SimpleMath">3</span>, a homomorphism <span class="SimpleMath">f: R_3→ U(1)</span> can be represented by a list <span class="SimpleMath">f=[f_1, f_2, f_3, f_4]</span> with <span class="SimpleMath">f_i</span> the image in <span class="SimpleMath">Z_6</span> of the <span class="SimpleMath">i</span>th generator. The cocycle condition on <span class="SimpleMath">f</span> can be expressed as a matrix equation</p>
 
 <p><span class="SimpleMath">Mf^t = 0 mod 6</span>.</p>
 
@@ -2191,12 +2251,12 @@ Chain Map between complexes of length 5 .
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SolutionsMod2:=NullspaceModQ(TransposedMat(M),2);</span>
-[ [ 0, 0, 0, 0 ], [ 0, 0, 1, 1 ], [ 1, 1, 0, 0 ], [ 1, 1, 1, 1 ] ]
+[ [ 0, 0, 0, 0 ], [ 0, 0, 0, 1 ], [ 1, 0, 0, 0 ], [ 1, 0, 0, 1 ] ]
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SolutionsMod3:=NullspaceModQ(TransposedMat(M),3);</span>
-[ [ 0, 0, 0, 0 ], [ 0, 0, 0, 1 ], [ 0, 0, 0, 2 ], [ 0, 0, 1, 0 ],
-  [ 0, 0, 1, 1 ], [ 0, 0, 1, 2 ], [ 0, 0, 2, 0 ], [ 0, 0, 2, 1 ],
-  [ 0, 0, 2, 2 ] ]
+[ [ 0, 0, 0, 0 ], [ 0, 0, 0, 1 ], [ 0, 0, 0, 2 ], [ 0, 1, 0, 0 ], 
+  [ 0, 1, 0, 1 ], [ 0, 1, 0, 2 ], [ 0, 2, 0, 0 ], [ 0, 2, 0, 1 ], 
+  [ 0, 2, 0, 2 ] ]
 
 </pre></div>
 
@@ -2204,8 +2264,8 @@ Chain Map between complexes of length 5 .
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f:=3*SolutionsMod2[3] - SolutionsMod3[5];   #An example solution to Mf=0 mod 6.</span>
-[ 3, 3, -1, -1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f:=3*SolutionsMod2[3] - 2*SolutionsMod3[5];   #An example solution to Mf=0 mod 6.</span>
+[ 3, -2, 0, -2 ]
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Standard_f:=StandardCocycle(R,f,3,6);;</span>
 
@@ -2215,7 +2275,7 @@ Chain Map between complexes of length 5 .
 (1,3)
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Standard_f(g,h,k);</span>
-3
+0
 
 </pre></div>
 
@@ -2223,55 +2283,55 @@ Chain Map between complexes of length 5 .
 
 <p><span class="SimpleMath">g⋅ f(h,k,l) - f(gh,k,l) + f(g,hk,l) - f(g,h,kl) + f(g,h,k) = 0</span></p>
 
-<p>for all <span class="SimpleMath">g,h,k,l ∈ G</span>. In the above example the group <span class="SimpleMath">G=S_3</span> acts trivially on <span class="SimpleMath">A=Z_6</span>. The following commands show that the standard <span class="SimpleMath">3</span>-cocycle produced in the example really does satisfy this <span class="SimpleMath">3</span>-cocycle condition.</p>
+<p>for all <span class="SimpleMath">g,h,k,l ∈ G</span>. In the above example the group <span class="SimpleMath">G=S_3</span> acts trivially on <span class="SimpleMath">A= Z_6</span>. The following commands show that the standard <span class="SimpleMath">3</span>-cocycle produced in the example really does satisfy this <span class="SimpleMath">3</span>-cocycle condition.</p>
 
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sf:=Standard_f;;</span>
 
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Test:=function(g,h,k,l);</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CocycleTest:=function(g,h,k,l);</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">return sf(h,k,l) - sf(g*h,k,l) + sf(g,h*k,l) - sf(g,h,k*l) + sf(g,h,k);</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">end;</span>
 function( g, h, k, l ) ... end
 
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for g in G do for h in G do for k in G do for l in G do</span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">Print(Test(g,h,k,l),",");</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">Print(CocycleTest(g,h,k,l),",");</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">od;od;od;od;</span>
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,6,0,0,6,
-0,0,0,0,0,6,6,6,0,6,0,12,12,6,12,6,0,12,6,0,6,6,0,0,0,0,0,0,0,12,12,6,6,6,0,
-6,6,0,6,6,0,0,-6,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,0,0,0,0,0,0,6,0,0,6,6,0,6,6,
-0,6,0,0,6,6,6,0,0,0,0,0,0,0,-6,0,0,-6,0,-6,0,0,0,0,0,0,0,0,6,6,0,6,0,0,6,0,0,
-0,0,0,6,6,6,0,0,0,6,6,6,0,0,0,0,-6,0,6,6,0,0,0,0,0,0,0,12,6,6,0,6,0,0,0,0,12,
-6,0,0,0,0,0,0,0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,6,0,0,6,0,0,0,0,0,6,6,
-6,0,0,0,6,12,6,6,0,0,0,-6,0,0,6,0,0,0,0,0,0,0,12,12,6,6,6,0,0,0,0,6,6,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,6,0,6,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,
-6,6,0,6,6,0,12,12,6,12,12,0,0,0,0,0,0,0,6,6,0,0,0,0,6,6,6,12,12,0,-6,-6,0,0,
-0,0,6,6,0,0,6,0,0,6,0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,
-0,6,0,0,6,0,0,0,0,0,0,0,0,0,0,0,6,6,0,6,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,6,6,0,6,6,0,6,0,0,6,6,6,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,0,0,0,0,0,0,0,6,6,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,-6,0,6,0,6,0,6,0,0,0,0,0,0,0,12,12,6,12,12,0,6,6,0,6,6,0,
-0,0,0,0,0,0,12,12,6,12,12,0,6,6,0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,
-0,0,0,0,0,0,6,0,0,6,6,0,6,6,0,6,0,0,6,6,6,0,0,0,-6,0,0,0,-6,0,0,-6,0,-6,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,6,6,0,0,0,0,0,0,0,6,6,0,0,0,
-0,0,0,0,6,6,0,-6,0,0,-6,0,0,12,6,0,-6,-6,0,0,0,0,6,6,0,0,6,0,0,6,0,6,6,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,-6,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,6,12,0,6,0,0,6,0,0,0,6,0,0,0,0,0,0,
-0,6,12,0,0,0,0,0,0,0,6,6,0,-6,-6,0,0,0,0,0,0,0,0,6,0,0,6,0,6,6,0,0,0,0,0,0,0,
-6,0,0,0,6,0,0,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,
-0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,6,6,0,6,6,0,6,6,6,12,12,0,0,0,0,0,0,0,6,6,0,
-6,6,0,6,6,6,12,12,0,0,0,0,0,0,0,6,6,0,0,6,0,0,6,0,6,6,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,0,0,6,0,6,6,6,0,6,0,0,0,
+6,0,0,0,0,6,0,6,0,0,6,12,0,6,6,0,0,0,0,0,0,0,6,6,0,6,6,0,6,6,0,0,0,0,6,6,0,6,
+6,0,0,6,0,-6,0,0,0,0,0,-6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,0,0,
+0,-6,0,0,0,0,0,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,-6,0,0,6,0,6,6,0,0,0,-6,0,-6,0,0,
+6,6,6,6,0,0,-6,0,-6,0,0,0,0,0,0,0,0,6,6,0,0,6,0,6,12,6,6,6,0,0,0,0,0,0,0,0,0,
+6,0,0,0,6,6,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,-6,0,6,0,12,6,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,6,
+12,0,0,6,0,0,0,0,0,0,0,6,12,0,0,6,0,6,6,0,0,6,0,6,0,0,0,6,0,0,6,0,0,0,0,12,6,
+0,0,12,0,0,0,0,0,0,0,6,6,0,0,6,0,0,0,-6,-6,0,0,0,0,0,0,0,0,0,-6,0,0,-6,0,6,6,
+0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,0,6,12,0,0,0,0,0,-6,0,0,0,0,0,6,0,0,0,0,
+-6,0,0,0,0,0,0,0,0,12,6,6,0,12,0,6,12,0,0,6,0,-6,0,0,0,0,0,0,0,0,0,0,0,6,6,0,
+0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,-6,0,0,0,6,0,6,0,0,0,0,0,0,0,0,0,0,6,0,6,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,-6,0,0,0,6,6,0,6,6,0,0,0,0,-6,0,0,6,0,6,0,6,0,0,0,0,0,
+0,0,6,6,0,6,6,0,0,0,0,-6,-6,0,6,0,6,6,6,0,0,-6,0,-6,-6,0,0,6,0,6,6,0,0,0,0,0,
+0,0,0,0,6,0,0,0,0,6,0,6,6,0,0,0,0,0,0,0,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,6,
+0,6,0,0,0,0,6,6,6,6,0,-6,0,0,0,-6,0,0,0,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-6,0,0,0,
+0,0,0,6,0,-6,0,0,6,6,6,6,0,0,0,0,0,0,0,-6,6,0,6,0,0,0,0,0,0,0,0,0,6,-6,0,0,0,
+0,0,-6,0,0,0,0,0,-6,0,0,0,0,0,6,0,0,0,6,0,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+6,0,0,0,6,6,6,6,6,0,0,0,0,0,0,0,0,6,0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,6,
+0,-6,0,-6,0,-6,0,0,6,6,6,6,0,0,-6,6,-6,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,6,0,6,6,
+0,0,0,6,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,6,0,6,6,6,0,0,0,0,6,6,6,6,
+0,0,6,0,0,0,0,0,6,0,0,6,0,0,0,0,0,0,0,6,6,-6,0,6,0,6,6,0,0,0,0,6,6,0,6,6,0,0,
+0,6,-6,0,0,6,6,6,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,0,-6,
+0,-6,0,0,0,6,6,6,6,0,0,0,0,0,0,0,0,0,6,0,0,0,0,6,0,6,6,0,-6,0,0,0,-6,0,0,0,6,
+6,6,0,0,0,6,0,0,0,0,0,0,0,0,0,6,6,6,0,6,0,6,12,6,6,12,0,0,0,6,0,0,0,0,6,6,6,6,
+0,6,6,0,0,6,
 
 </pre></div>
 
@@ -2281,7 +2341,7 @@ function( g, h, k, l ) ... end
 
 <p>Let <span class="SimpleMath">G</span> be a finite group with order divisible by prime <span class="SimpleMath">p</span>. Let <span class="SimpleMath">mathcal A=mathcal A_p(G)</span> denote Quillen's simplicial complex arising as the order complex of the poset of non-trivial elementary abelian <span class="SimpleMath">p</span>-subgroups of <span class="SimpleMath">G</span>. The group <span class="SimpleMath">G</span> acts on <span class="SimpleMath">mathcal A</span>. Denote the orbit of a <span class="SimpleMath">k</span>-simplex <span class="SimpleMath">e^k</span> by <span class="SimpleMath">[e^k]</span>, and the stabilizer of <span class="SimpleMath">e^k</span> by <span class="SimpleMath">Stab(e^k) ≤ G</span>. For a finite abelian group <span class="SimpleMath">H</span> let <span class="SimpleMath">H_p</span> denote the Sylow <span class="SimpleMath">p</span>-subgroup or the "<span class="SimpleMath">p</span>-part". In Theorem 3.3 of <a href="chapBib.html#biBWebb">[Web87]</a> P.J. Webb proved the following.</p>
 
-<p><strong class="button">Theorem.</strong><a href="chapBib.html#biBWebb">[Web87]</a> For any <span class="SimpleMath">G</span>-module <span class="SimpleMath">M</span> there is a (non natural) isomomorphism</p>
+<p><strong class="button">Theorem.</strong><a href="chapBib.html#biBWebb">[Web87]</a> For any <span class="SimpleMath">G</span>-module <span class="SimpleMath">M</span> there is a (non natural) isomorphism</p>
 
 <p><span class="SimpleMath">H_n(G,M)_p ⊕ ⨁_[e^k] : k~ odd~H_n(Stab(e^k),M)_p ≅ ⨁_[e^k] : k~ even~H_n(Stab(e^k),M)_p</span></p>
 
@@ -2299,13 +2359,13 @@ function( g, h, k, l ) ... end
 
 <p><span class="SimpleMath">H_n(SL_3( Z_2), Z) ≅ H_n(S_4, Z)_2 ⊕ H_n(S_4, Z)_2 ⊖ H_n(D_8, Z)_2 ⊕ H_n(S_3, Z)_3 ⊕ H_n(C_7 : C_3, Z)_7</span></p>
 
-<p>where <span class="SimpleMath">n≥ 1</span>, <span class="SimpleMath">S_k</span> denotes the symmetric group on <span class="SimpleMath">n</span> letters, <span class="SimpleMath">D_8</span> the dihedral group of order <span class="SimpleMath">8</span> and <span class="SimpleMath">C_7 : C_3</span> a nonabelian semi-direct product of cyclic groups. Furthermore, for <span class="SimpleMath">n≥ 1</span></p>
+<p>where <span class="SimpleMath">n≥ 1</span>, <span class="SimpleMath">S_k</span> denotes the symmetric group on <span class="SimpleMath">k</span> letters, <span class="SimpleMath">D_8</span> the dihedral group of order <span class="SimpleMath">8</span> and <span class="SimpleMath">C_7 : C_3</span> a nonabelian semi-direct product of cyclic groups. Furthermore, for <span class="SimpleMath">n≥ 1</span></p>
 
 <p><span class="SimpleMath">H_n(C_7 : C_3, Z)_7 ={beginarrayll Z_7, n ≡ 5 mod 6 0, otherwise endarray.</span></p>
 
 <p>and</p>
 
-<p><span class="SimpleMath">H_n(S_3, Z)_3 ={beginarrayll Z_3, n ≡ 3 mod 4 0, n ~otherwise . endarray.</span></p>
+<p><span class="SimpleMath">H_n(S_3, Z)_3 ={beginarrayll Z_3, n ≡ 3 mod 4 0, otherwise . endarray.</span></p>
 
 <p>Formulas for <span class="SimpleMath">H_n(S_4, Z)</span> and <span class="SimpleMath">H_n(D_8, Z)</span> can be found in the literature. Alternatively, they can be computed using <strong class="button">GAP</strong> for a given value of <span class="SimpleMath">n</span>. For <span class="SimpleMath">n=27</span> we find</p>
 
@@ -2532,7 +2592,7 @@ Sparse chain complex of length 4 in characteristic 0 .
 
 <p><span class="SimpleMath">M ↣ C ↠ L</span></p>
 
-<p>(over a field <span class="SimpleMath">k</span>) is said to be a <em>stem extension</em> of <span class="SimpleMath">L</span> if <span class="SimpleMath">M</span> lies both in the centre <span class="SimpleMath">Z(C)</span> and in the derived subalgeba <span class="SimpleMath">C^2</span>. If, in addition, the rank of the vector space <span class="SimpleMath">M</span> is equal to the rank of the second Chevalley-Eilenberg homology <span class="SimpleMath">H_2(L,k)</span> then the Lie algebra <span class="SimpleMath">C</span> is said to be a <em>cover</em> of <span class="SimpleMath">L</span>.</p>
+<p>(over a field <span class="SimpleMath">k</span>) is said to be a <em>stem extension</em> of <span class="SimpleMath">L</span> if <span class="SimpleMath">M</span> lies both in the centre <span class="SimpleMath">Z(C)</span> and in the derived subalgebra <span class="SimpleMath">C^2</span>. If, in addition, the rank of the vector space <span class="SimpleMath">M</span> is equal to the rank of the second Chevalley-Eilenberg homology <span class="SimpleMath">H_2(L,k)</span> then the Lie algebra <span class="SimpleMath">C</span> is said to be a <em>cover</em> of <span class="SimpleMath">L</span>.</p>
 
 <p>Each finite dimensional Lie algebra <span class="SimpleMath">L</span> admits a cover <span class="SimpleMath">C</span>, and this cover can be shown to be unique up to Lie isomorphism.</p>
 
@@ -2592,7 +2652,7 @@ Sparse chain complex of length 4 in characteristic 0 .
 <div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap6.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap8.html">[Next Chapter]</a>&nbsp;  </div>
 
 
-<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chap12.html">12</a>  <a href="chap13.html">13</a>  <a href="chap14.html">14</a>  <a href="chap15.html">15</a>  <a href="chap16.html">16</a>  <a href="chap17.html">17</a>  <a href="chap18.html">18</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chap12.html">12</a>  <a href="chap13.html">13</a>  <a href="chap14.html">14</a>  <a href="chap15.html">15</a>  <a href="chap16.html">16</a>  <a href="chap17.html">17</a>  <a href="chap18.html">18</a>  <a href="chap19.html">19</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
 
 <hr />
 <p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
