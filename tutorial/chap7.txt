@@ -2133,11 +2133,59 @@
   [10XContractibleGcomplexWithHomotopy("SL(3,Z)")[110X. This uses Voronoi reduction, as
   described  in  [14X13.19-2[114X,  to  construct  a  full  contracting homotopy on the
   complex      for      [22XG=SL_3(      Z)[122X      stored      in      the      file
-  "hap/lib/Perturbations/Gcomplexes/SL3Zc.gz".  The implementation still needs
-  optimization  for  speed and memory consumption. The current version of this
-  full  contracting  homotopy is slower than the above local homotopy and runs
-  out of memory in degree-[22X9[122X homology. Nevertheless, it is a different homotopy
-  and provides independent confirmation of the calculations to degree [22X8[122X.[133X
+  "hap/lib/Perturbations/Gcomplexes/SL3Zc.gz".   The  implementation  possibly
+  still  needs  optimization  for  speed  and  memory consumption. The current
+  version  of  this  full  contracting homotopy is slower than the above local
+  homotopy  and runs out of memory in degree-[22X9[122X homology. Nevertheless, it is a
+  different homotopy and provides independent confirmation of the calculations
+  to degree [22X8[122X.[133X
+  
+  [33X[0;0YAs       a       third       example      we      use      the      function
+  [10XContractibleGcomplexWithHomotopy("SL(3,Z)")[110X   in   the  computation  of  the
+  integral  homology  homomorphisms induced by the homomorphism [22XΓ_0(7) → SL_3(
+  Z),  x  ↦  x^P[122X  where  [22XP=(  beginarraylll frac17 & 0 & 0 0 & 1 & 0 0 & 0 & 1
+  endarray ) ∈ GL_3( Q)[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XG:=SL(3,Integers);;[127X[104X
+    [4X[25Xgap>[125X [27XH:=CongruenceSubgroupGamma0(G,7);;[127X[104X
+    [4X[25Xgap>[125X [27X#Construct a resolution R for G and resolution S for H[127X[104X
+    [4X[25Xgap>[125X [27XK:=ContractibleGcomplexWithHomotopy("SL(3,Z)");;[127X[104X
+    [4X[25Xgap>[125X [27XR:=FreeZGResolution(K,4);;[127X[104X
+    [4X[25Xgap>[125X [27XR!.group:=G;;[127X[104X
+    [4X[25Xgap>[125X [27XS:=ResolutionFiniteSubgroup(R,H);;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27X#Construct a homomorphism H -->G[127X[104X
+    [4X[25Xgap>[125X [27XP:=[[7,0,0],[0,1,0],[0,0,1]]^-1;;[127X[104X
+    [4X[25Xgap>[125X [27Xf:=GroupHomomorphismByFunction(H,G,x->x^P);;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27X#Construct a "good" mapping f_0 : S_0 --> R_0 on free ZH-grenerators[127X[104X
+    [4X[25Xgap>[125X [27Xgens:=VoronoiGenerators(G);;[127X[104X
+    [4X[25Xgap>[125X [27Xgt:=List(S!.transversal,[127X[104X
+    [4X[25X>[125X [27X          t->MatrixFromWord(gens,VoronoiReduce(G,(P^-1*t)^-1)[2]));;[127X[104X
+    [4X[25Xgap>[125X [27Xf0:=function(k) local x,g;[127X[104X
+    [4X[25X>[125X [27X   x:=S!.Int2Pair(k);[127X[104X
+    [4X[25X>[125X [27X   g:=Position(R!.elts,gt[x[2]]);   [127X[104X
+    [4X[25X>[125X [27X   if g=fail then Add(R!.elts,gt[x[2]]); g:=Length(R!.elts); fi;[127X[104X
+    [4X[25X>[125X [27X   return [x[1],g];[127X[104X
+    [4X[25X>[125X [27X end;;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27X#Use the homotopy on R to induce a chain map F : S --> R[127X[104X
+    [4X[25Xgap>[125X [27XF:=EquivariantChainMap(S,R,f,f0);;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27X#Tensor with integers[127X[104X
+    [4X[25Xgap>[125X [27XT:=TensorWithIntegers(F);;[127X[104X
+    [4X[28X[128X[104X
+    [4X[25Xgap>[125X [27X#Finally, compute the induced integral homology homomorphisms[127X[104X
+    [4X[25Xgap>[125X [27XHomology(T,1);[127X[104X
+    [4X[28X[ f1 ] -> [ <identity> of ... ][128X[104X
+    [4X[25Xgap>[125X [27XHomology(T,2);[127X[104X
+    [4X[28X[ f1, f2, f3, f4 ] -> [ f1*f2, f2, f1*f2, f1 ][128X[104X
+    [4X[25Xgap>[125X [27XHomology(T,3);[127X[104X
+    [4X[28X[ f1, f3, f5, f8 ] -> [ f3^2*f5*f6, f2*f3^2*f5*f6, f1*f2*f3*f5*f6, f4*f5*f6^2 [128X[104X
+    [4X[28X ][128X[104X
+    [4X[28X[128X[104X
+  [4X[32X[104X
   
   
   [1X7.10  [33X[0;0YCohomology  as  a  functor  of  the second variable and the long exact[101X

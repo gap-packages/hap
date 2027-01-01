@@ -1955,7 +1955,51 @@ n= 9  Pcgs([ f1, f2, f3, f4, f5 ]) -&gt; [ f1, f2*f3*f5, f5, f4, f3 ]
 
 </pre></div>
 
-<p>The same calculations can be computed, in principle, using a full contracting homotopy obtained from the function <code class="code">ContractibleGcomplexWithHomotopy("SL(3,Z)")</code>. This uses Voronoi reduction, as described in <a href="chap13.html#X78312596793F09B2"><span class="RefLink">13.19-2</span></a>, to construct a full contracting homotopy on the complex for <span class="SimpleMath">G=SL_3( Z)</span> stored in the file "hap/lib/Perturbations/Gcomplexes/SL3Zc.gz". The implementation still needs optimization for speed and memory consumption. The current version of this full contracting homotopy is slower than the above local homotopy and runs out of memory in degree-<span class="SimpleMath">9</span> homology. Nevertheless, it is a different homotopy and provides independent confirmation of the calculations to degree <span class="SimpleMath">8</span>.</p>
+<p>The same calculations can be computed, in principle, using a full contracting homotopy obtained from the function <code class="code">ContractibleGcomplexWithHomotopy("SL(3,Z)")</code>. This uses Voronoi reduction, as described in <a href="chap13.html#X78312596793F09B2"><span class="RefLink">13.19-2</span></a>, to construct a full contracting homotopy on the complex for <span class="SimpleMath">G=SL_3( Z)</span> stored in the file "hap/lib/Perturbations/Gcomplexes/SL3Zc.gz". The implementation possibly still needs optimization for speed and memory consumption. The current version of this full contracting homotopy is slower than the above local homotopy and runs out of memory in degree-<span class="SimpleMath">9</span> homology. Nevertheless, it is a different homotopy and provides independent confirmation of the calculations to degree <span class="SimpleMath">8</span>.</p>
+
+<p>As a third example we use the function <code class="code">ContractibleGcomplexWithHomotopy("SL(3,Z)")</code> in the computation of the integral homology homomorphisms induced by the homomorphism <span class="SimpleMath">Γ_0(7) → SL_3( Z), x ↦ x^P</span> where <span class="SimpleMath">P=( beginarraylll frac17 &amp; 0 &amp; 0 0 &amp; 1 &amp; 0 0 &amp; 0 &amp; 1 endarray ) ∈ GL_3( Q)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SL(3,Integers);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H:=CongruenceSubgroupGamma0(G,7);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#Construct a resolution R for G and resolution S for H</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K:=ContractibleGcomplexWithHomotopy("SL(3,Z)");;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R:=FreeZGResolution(K,4);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R!.group:=G;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S:=ResolutionFiniteSubgroup(R,H);;</span>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#Construct a homomorphism H --&gt;G</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=[[7,0,0],[0,1,0],[0,0,1]]^-1;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f:=GroupHomomorphismByFunction(H,G,x-&gt;x^P);;</span>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#Construct a "good" mapping f_0 : S_0 --&gt; R_0 on free ZH-grenerators</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">gens:=VoronoiGenerators(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">gt:=List(S!.transversal,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">          t-&gt;MatrixFromWord(gens,VoronoiReduce(G,(P^-1*t)^-1)[2]));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f0:=function(k) local x,g;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">   x:=S!.Int2Pair(k);</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">   g:=Position(R!.elts,gt[x[2]]);   </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">   if g=fail then Add(R!.elts,gt[x[2]]); g:=Length(R!.elts); fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">   return [x[1],g];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput"> end;;</span>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#Use the homotopy on R to induce a chain map F : S --&gt; R</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F:=EquivariantChainMap(S,R,f,f0);;</span>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#Tensor with integers</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T:=TensorWithIntegers(F);;</span>
+
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#Finally, compute the induced integral homology homomorphisms</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(T,1);</span>
+[ f1 ] -&gt; [ &lt;identity&gt; of ... ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(T,2);</span>
+[ f1, f2, f3, f4 ] -&gt; [ f1*f2, f2, f1*f2, f1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Homology(T,3);</span>
+[ f1, f3, f5, f8 ] -&gt; [ f3^2*f5*f6, f2*f3^2*f5*f6, f1*f2*f3*f5*f6, f4*f5*f6^2 
+ ]
+
+</pre></div>
 
 <p><a id="X796731727A7EBE59" name="X796731727A7EBE59"></a></p>
 
