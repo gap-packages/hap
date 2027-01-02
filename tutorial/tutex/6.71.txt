@@ -1,0 +1,37 @@
+gap> G:=SL(3,Integers);;
+gap> H:=CongruenceSubgroupGamma0(G,7);;
+gap> #Construct a resolution R for G and resolution S for H
+gap> K:=ContractibleGcomplexWithHomotopy("SL(3,Z)");;
+gap> R:=FreeZGResolution(K,4);;
+gap> R!.group:=G;;
+gap> S:=ResolutionFiniteSubgroup(R,H);;
+
+gap> #Construct a homomorphism H -->G
+gap> P:=[[7,0,0],[0,1,0],[0,0,1]]^-1;;
+gap> f:=GroupHomomorphismByFunction(H,G,x->x^P);;
+
+gap> #Construct a "good" mapping f_0 : S_0 --> R_0 on free ZH-grenerators
+gap> gens:=VoronoiGenerators(G);;
+gap> gt:=List(S!.transversal,
+>           t->MatrixFromWord(gens,VoronoiReduce(G,(P^-1*t)^-1)[2]));;
+gap> f0:=function(k) local x,g;
+>    x:=S!.Int2Pair(k);
+>    g:=Position(R!.elts,gt[x[2]]);   
+>    if g=fail then Add(R!.elts,gt[x[2]]); g:=Length(R!.elts); fi;
+>    return [x[1],g];
+>  end;;
+
+gap> #Use the homotopy on R to induce a chain map F : S --> R
+gap> F:=EquivariantChainMap(S,R,f,f0);;
+
+gap> #Tensor with integers
+gap> T:=TensorWithIntegers(F);;
+
+gap> #Finally, compute the induced integral homology homomorphisms
+gap> Homology(T,1);
+[ f1 ] -> [ &lt;identity> of ... ]
+gap> Homology(T,2);
+[ f1, f2, f3, f4 ] -> [ f1*f2, f2, f1*f2, f1 ]
+gap> Homology(T,3);
+[ f1, f3, f5, f8 ] -> [ f3^2*f5*f6, f2*f3^2*f5*f6, f1*f2*f3*f5*f6, f4*f5*f6^2 
+ ]

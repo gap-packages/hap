@@ -95,91 +95,167 @@ local
     ############### end of ResolutionFG ###############################
 
 
-    if prime>0 then 
+#   if prime>0 then 
+#
+#       ###############################################################     
+#       #1
+#       #F  AlgRed
+#       ##
+#       ##  Algebraic reduction for list of words mod p
+#       ##
+#       ##  Input:  a list of words
+#       ##  Output: reduced list of words  
+#       ##
+#       AlgRed:= function(ww)
+#       local 
+#           w,x,v,pos,u;
 
-        ###############################################################     
-        #1
-        #F  AlgRed
-        ##
-        ##  Algebraic reduction for list of words mod p
-        ##
-        ##  Input:  a list of words
-        ##  Output: reduced list of words  
-        ##
-        AlgRed:= function(ww)
-        local 
-            w,x,v,pos,u;
+#           w:=StructuralCopy(ww);
 
-            w:=StructuralCopy(ww);
+#           v:=Collected(w);
+#           for x in v do
+#               if x[1][1]<0 then 
+#                   x[1][1]:=-x[1][1]; x[2]:=-x[2] mod prime; 
+#               fi;
+#               if x[1][2]<0 then 
+#                   x[1][2]:=-x[1][2]; x[2]:=-x[2] mod prime; 
+#               fi;
+#               x[2]:=x[2] mod prime;
+#           od;
 
-            v:=Collected(w);
-            for x in v do
-                if x[1][1]<0 then 
-                    x[1][1]:=-x[1][1]; x[2]:=-x[2] mod prime; 
-                fi;
-                if x[1][2]<0 then 
-                    x[1][2]:=-x[1][2]; x[2]:=-x[2] mod prime; 
-                fi;
-                x[2]:=x[2] mod prime;
-            od;
+#           u:=[];
+#           for x in v do
+#               Append(u,MultiplyWord(x[2],[x[1]]));
+#           od;
 
-            u:=[];
-            for x in v do
-                Append(u,MultiplyWord(x[2],[x[1]]));
-            od;
+#           v:=Collected(u);
+#           for x in v do
+#               x[2]:=x[2] mod prime;
+#           od;
 
-            v:=Collected(u);
-            for x in v do
-                x[2]:=x[2] mod prime;
-            od;
+#           u:=[];
+#           for x in v do
+#               Append(u,MultiplyWord(x[2],[x[1]]));
+#           od;
 
-            u:=[];
-            for x in v do
-                Append(u,MultiplyWord(x[2],[x[1]]));
-            od;
+#           return u;
+#       end;
+#       ######################## end of AlgRed ########################
 
-            return u;
-        end;
-        ######################## end of AlgRed ########################
-
-    else
+#   else
 
 
-        ###############################################################    
-        #1
-        #F  AlgRed
-        ##
-        ##  Algebraic reduction for list of words 
-        ##
-        ##  Input:  a list of words
-        ##  Output: reduced list of words  
-        ##
-        AlgRed:= function(ww)
-        local x,i,v,k,u,w;
-            w:=ww;#w:=StructuralCopy(ww);
+#       ###############################################################    
+#       #1
+#       #F  AlgRed
+#       ##
+#       ##  Algebraic reduction for list of words 
+#       ##
+#       ##  Input:  a list of words
+#       ##  Output: reduced list of words  
+#       ##
+#       AlgRed:= function(ww)
+#       local x,i,v,k,u,w;
+#           w:=ww;#w:=StructuralCopy(ww);
 
-            for x in w do
-                if x[2]<0 then 
-                    x[1]:=-x[1];x[2]:=-x[2];
-                fi;
-            od;
-            v:=Filtered(w,x->x[1]>0);
-            for x in w do
-                if x[1]<0 then
-                    k:=Position(v,[-x[1],x[2],x[3]]);  
-                    if (k=fail) then 
-                        Add(v,x); 
-                    else
-                        Unbind(v[k]);
-                    fi;
-                fi;
-            od;
-            v:=Filtered(v,x->IsBound(x));
+#           for x in w do
+#               if x[2]<0 then 
+#                   x[1]:=-x[1];x[2]:=-x[2];
+#               fi;
+#           od;
+#           v:=Filtered(w,x->x[1]>0);
+#           for x in w do
+#               if x[1]<0 then
+#                   k:=Position(v,[-x[1],x[2],x[3]]);  
+#                   if (k=fail) then 
+#                       Add(v,x); 
+#                   else
+#                       Unbind(v[k]);
+#                   fi;
+#               fi;
+#           od;
+#           v:=Filtered(v,x->IsBound(x));
 
-            return v;
-        end;
-        ###############################################################
-    fi;
+#           return v;
+#       end;
+#       ###############################################################
+#   fi;
+
+#Below copied from freeResAlt.gi , Dec 2026
+if prime>0 then
+##############################################
+AlgRed:= function(ww)
+local w,x,v,pos,u;
+#This changes ww in place.  !!!
+w:=StructuralCopy(ww);
+
+v:=Collected(w);
+for x in v do
+if x[1][1]<0 then x[1][1]:=-x[1][1]; x[2]:=-x[2] mod prime; fi;
+if x[1][2]<0 then x[1][2]:=-x[1][2]; x[2]:=-x[2] mod prime; fi;
+x[2]:=x[2] mod prime;
+od;
+
+u:=[];
+for x in v do
+Append(u,MultiplyWord(x[2],[x[1]]));
+od;
+
+v:=Collected(u);
+for x in v do
+x[2]:=x[2] mod prime;
+od;
+
+u:=[];
+for x in v do
+Append(u,MultiplyWord(x[2],[x[1]]));
+od;
+
+return u;
+
+end;
+##############################################
+
+else
+
+##############################################
+AlgRed:= function(www)
+local x,i,v,k,u,w,ww,s;
+
+if www=[] then return www; fi;
+w:=www;
+        for x in w do
+        if x[2]<0 then x[1]:=-x[1];x[2]:=-x[2];fi;
+        od;
+
+
+#######################################
+ww:=[];
+
+v:=Collected(w);
+#if Maximum(List(v,x->x[2]))<2 then return w; fi;
+Sort(v,HAPAlgRedSort);
+i:=1;
+while i <=Length(v) do
+  if i<Length(v) and v[i][1][1]=-v[i+1][1][1] and v[i][1][2]=v[i+1][1][2]
+  and v[i][1][3]=v[i+1][1][3]  then
+     s:=v[i][2]-v[i+1][2];
+  Append(ww,MultiplyWord(AbsInt(s), [ [SignInt(s)*v[i][1][1],v[i][1][2],v[i][1][3]] ]) );
+     i:=i+2;
+  else
+  Append(ww,MultiplyWord(v[i][2],[v[i][1]]));
+     i:=i+1;
+  fi;
+  #if i=Length(v) then
+  #Append(ww,MultiplyWord(v[i][2],[v[i][1]]));
+  #  i:=i+1;
+  #fi;
+od;
+return ww;
+end;
+#######################################
+
+fi;
 
 
 

@@ -1,0 +1,27 @@
+gap> G:=SL(3,Integers);;
+gap> f:=GroupHomomorphismByFunction(G,G,x->TransposedMat(x)^-1);;
+gap> K:=ContractibleGcomplex("SL(3,Z)c");;
+gap> BuildLocalHomotopy(K,4);;
+gap> R:=FreeZGResolution(K,10);;
+gap> 
+gap> #Look for good conjugate f_A of f
+gap> H:=K!.stabilizer(0,1);;
+gap> gens:=VoronoiGenerators(G);;
+gap> S0:=VoronoiBaseMatrix(G);;
+gap> ht:=g->Sum(VoronoiCoordinates(G,TransposedMat(g)*S0*g));;
+gap> fA:=NiceConjugate(f,gens,H,ht);;
+gap> 
+gap> F:=EquivariantChainMap(R,R,fA);;
+gap> T:=TensorWithIntegers(F);;
+gap> for n in [1..9] do
+> Print("n= ",n,"  ",Homology(T,n),"\n");
+> od;
+n= 1  Pcgs([  ]) -> [  ]
+n= 2  Pcgs([ f1, f2 ]) -> [ f1, f2 ]
+n= 3  Pcgs([ f1, f2, f3, f4, f5, f6 ]) -> [ f1, f2, f3, f4, f5, f6 ]
+n= 4  Pcgs([ f1 ]) -> [ f1 ]
+n= 5  Pcgs([ f1, f2, f3, f4 ]) -> [ f1*f3, f2*f3, f3, f3*f4 ]
+n= 6  Pcgs([ f1, f2, f3 ]) -> [ f1, f2, f3 ]
+n= 7  Pcgs([ f1, f2, f3, f4, f5, f6, f7 ]) -> [ f1, f2, f3, f4, f5, f6, f7 ]
+n= 8  Pcgs([ f1, f2, f3, f4, f5 ]) -> [ f1, f2, f3, f2*f4, f5 ]
+n= 9  Pcgs([ f1, f2, f3, f4, f5 ]) -> [ f1, f2*f3*f5, f5, f4, f3 ]

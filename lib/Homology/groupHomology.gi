@@ -355,7 +355,7 @@ if Order(Centralizer(G,S))=Order(Center(S))*Order(G)/Order(S) or Length(H)=0 the
    #fi;
    Append(TorsionCoeffs,H);
 else
-   if (not IsAbelian(S)) and Index(G,Normalizer(G,S))> 5000  
+   if (not IsAbelian(S)) and Index(G,Normalizer(G,S))> 5  
                                                       #Dec 2026: need to figure 
    then                                               #if 5000 is the optimal 
                                                       #setting 

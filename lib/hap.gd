@@ -194,6 +194,8 @@ DeclareGlobalFunction("TestHapQuick");
 #DeclareGlobalFunction("EvaluateProperty");
 DeclareGlobalFunction("EvenSubgroup");
 DeclareGlobalFunction("EquivariantChainMap");
+DeclareGlobalFunction("HAP_EquivariantChainMapByHomotopy");
+DeclareGlobalFunction("HAP_EquivariantChainMapTargetData");
 DeclareGlobalFunction("ModularEquivariantChainMap");
 DeclareGlobalFunction("TensorWithIntegers");
 DeclareGlobalFunction("TensorWithIntegersSparse");
@@ -277,6 +279,7 @@ DeclareGlobalFunction("HAPPcgs");
 DeclareGlobalFunction("HAPPcgsThroughSeries");
 DeclareGlobalFunction("HAPBestPcgs");
 DeclareGlobalFunction("HAPRandomPcgs");
+DeclareOperation("NiceConjugate",[IsGroupHomomorphism,IsList, IsGroup, IsFunction]);
 
 
 ## PERTURBATIONS ####################################################
@@ -314,7 +317,7 @@ DeclareGlobalFunction("HAP_ElementsSL2Zfn");
 DeclareGlobalFunction("ElementsLazy");
 DeclareGlobalFunction("NonFreeResolutionFiniteSubgroup");
 DeclareGlobalFunction("HAP_CellTools");
-DeclareGlobalFunction("InstallContractingHomotopy");
+DeclareGlobalFunction("HAP_InstallContractingHomotopy");
 DeclareGlobalFunction("HAP_CheckContractingHomotopy");
 DeclareGlobalFunction("HAP_HomotopySL3Zc");
 DeclareGlobalFunction("ContractibleGcomplexWithHomotopy");

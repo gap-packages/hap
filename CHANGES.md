@@ -55,6 +55,8 @@ commit history for details.
   wrong for some groups, such as the plane group p2mg. (Adjusted coset to reps
   agree with Extend scalars.)
 - Let `MultiplyWord(n,w)` accept words `w` that contain group elements
+- EquivariantChainMap now translates a kernel element to near the origin, 
+  lifts it, then translates it back. 
 
 ### AI-assisted changes to core code
 

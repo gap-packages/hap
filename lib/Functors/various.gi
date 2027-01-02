@@ -1032,3 +1032,37 @@ function(G, p, N)   # resolution of a Sylow p-subgroup
 end);
 ###############################################
 ###############################################
+
+##################################################################
+##################################################################
+InstallMethod(NiceConjugate,
+"A conjugate of a group homomorphism that reduces 'distortion' ",
+[IsGroupHomomorphism,IsList, IsGroup, IsFunction],
+function(f,gens,H,ht)
+local best,improved,B,t,m,score,moves,A;
+A:=One(gens[1]);
+moves:=Concatenation(gens,List(gens,x->x^-1)) ;
+score:=function(A,H) return List(H,x->ht(A*Image(f,x)*A^-1)); end;;
+  best:=Sum(score(A,H));
+  repeat
+    improved:=false;
+    for m in moves do
+      B:=m*A; t:=Sum(score(B,H));
+      if t<best then best:=t; A:=B; improved:=true; fi;
+    od;
+  until not improved;
+return GroupHomomorphismByFunction(Source(f),Target(f),x->A*f!.fun(x)*A^-1);
+end);;
+##################################################################
+##################################################################
+## Example
+#  G:=SL(3,Integers);;
+#  f:=GroupHomomorphismByFunction(G,G,x->TransposedMat(x)^-1);;
+#  gens:=VoronoiGenerators(G);;
+#  K:=ContractibleGcomplex("SL(3,Z)c");;
+#  H:=AsList(K!.stabilizer(0,1));;
+#  S0:=VoronoiBaseMatrix(G);;
+#  ht:=g->Sum(VoronoiCoordinates(G,TransposedMat(g)*S0*g));;  
+#  A:=NiceConjugate(f,gens,H,ht);;       
+#  Print("A from the stabilizer:    ",A,"\n");
+

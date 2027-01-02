@@ -1083,7 +1083,7 @@ The following approximates <M>\lambda/18\pi = 0.0161957</M> and
 
 </Subsection>
 
-<Subsection><Heading>Recap on Voronoi reduction</Heading>
+<Subsection Label="sectVoronoiReduction"><Heading>Recap on Voronoi reduction</Heading>
 	Up to <M>GL_3(\mathbb Z)</M>-equivalence there is just one perfect form in dimension <M>3</M>, namely <M>v^tP_0v</M> represented by 
 
 		<P/>	<M>
@@ -1224,37 +1224,42 @@ can be used to find a pair of quasi-isomorphism chain maps
 
 		</Subsection>
 
-<Subsection Label="implementablehomotopies"><Heading>Some implementable contracting homotopies</Heading>
+<Subsection Label="implementablehomotopies"><Heading>Details
+on a possible contracting homotopy for <M>SL_3(\mathbb Z)</M></Heading>
 
-		Suppose that our resolution <M>K_\ast</M> is the cellular chain complex of some regular CW-complex that we  denote by <M>K</M>. The additive map <M>h_0\colon K_0 \rightarrow K_1</M> can be viewed as a maximal tree in the <M>1</M>-skeleton of <M>K</M>. It could be represented as a function <Code>K!.homotopy(0,[k,i])</Code> that returns the sum of those edges in the tree connecting the vertex <M>g_i.e^0_k</M> to the base-point of the tree.
+The command <Code>K:=ContractibleGcomplex("SL(3,Z)c")</Code> loads a contractible complex on which <M>G=SL_3(\mathbb Z)</M> acts by permuting cells with finite stabilizers. There is one orbit of <M>0</M>-cells <M>g\cdot e^0</M> with <M>e^0</M> corresponding to the 'barycentre' of the Voronoi cone in Section <Ref Sect="sectVoronoiReduction "/>. 
 
-		<P/>Consider the case where <M>K</M> is the <M>3</M>-dimensional well-rounded retract for <M>G=SL_3(\mathbb Z)</M>. There is just one <M>G</M>-orbit of <M>0</M>-cells represented by <M>e^0</M>
-			and one orbit of <M>1</M>-cells represented by <M>e^1</M> say. The vertices connected to <M>e^0</M> by a single edge are precisely 
-			<M>g_1.e^0, g_2.e^0, \ldots, g_6.e^0</M> where the <M>g_i</M> are the generators for <M>SL_3(\mathbb Z)</M> introduced above in <Ref Sect="sectExpressing"/>.
-				The function <Code>VoronoiFactorize(SL(3,Integers),g)</Code> can be viewed as determining the path in a maximal tree from <M>g.e^0</M> to the base-point in the tree. Assuming that <M>g=g_m</M> is the <M>m</M>-th element in our listing of group elements, then <Code>K!.homotopy(0,[1,m])</Code> should return the sum of these edges.
+<P/><B>Claim 1:</B> Every vertex <M>v</M>
+	in <M>K</M> has the same link.  Six edges are incident with <M>v</M>. Any two edges at <M>v</M> span precisely one <M>2</M>-cell. Each <M>3</M>-cell at <M>v</M> is incident with precisely three edges at <M>v</M> and determined by these three edges. There are sixteen <M>3</M>-cells at <M>v</M>.    
 
-				<P/> Consider the case where 
-				<M>V_\ast = {\rm Hom}^c_{\mathbb Z}(C_\ast(K),\mathbb Z)</M> is the dual of the well-rounded retract for <M>SL_3(\mathbb Z)</M> (see 
-					<Ref Sect="sectRationalCohomology"/>).
-						An explicit chain homotopy equivalence 
-					<M>C_\ast (K) \stackrel{\simeq}{\longrightarrow} \mathbb Z</M> should give us an explicit equivalence <M>V_\ast \stackrel{\simeq}{\longrightarrow} St_3(\mathbb Q)</M>.
-						In particular, the additive map
-					<M>h_2\colon K_2 \rightarrow K_3</M> of a contracting homotopy should induce an
-						additive map <M>h_0\colon V_0 \rightarrow V_1</M> which could be used to construct Hecke operators on <M>H_1(V_\ast \otimes_{\mathbb ZG} \mathbb Q) \cong H^2(SL(3,\mathbb Z),\mathbb Q)</M>.
-							To this end, consider the graph
-<M>{\mathcal G}(K)</M> with one vertex for every <M>3</M>-cell in <M>K</M>
-	and an edge whenever two <M>3</M>-cells of <M>K</M> have a common <M>2</M>-cell in their boundaries. 
-		From the description of the cellular structure of <M>K</M> given in <Ref Sect="sectArithGroups"/> we see that each vertex in the graph <M>{\mathcal G}(K)</M> has degree <M>24</M>. Moreover, <M>{\mathcal G}(K)</M> can be viewed as the Cayley graph on <M>24</M> generators <M>h_1, h_2, \ldots h_{24}</M> for <M>SL_3(\mathbb Z)</M>. These generators are stored in the variable
-		<Code>NeighbourGens</Code> in the function <Code>GComplexToFiniteRegularCWRegion(K,N)</Code> available <URL><Link>https://github.com/gap-packages/hap/blob/master/lib/RegularCWComplexes/bruteforce.gi</Link><LinkText>here</LinkText></URL>. A maximal tree in <M>{\mathcal G}(K)</M>
-			is essentially a way of factorizing an element of <M>SL_3(\mathbb Z)</M> as a product of the <M>24</M> generators <M>h_i</M> and can be obtained from the factorization in terms of the six generators <M>g_i</M> given by <Code>VoronoiFactorize(G,g)</Code> in <Ref Sect="sectExpressing"/>. Experimentation suggests the following holds:
-			<P/><E>Conjecture:</E> This spanning tree is leafless.
-			<P/>
-				Let us direct the edges of the spanning tree towards the root. Thus every vertex of the 
-				spanning tree other than the root has precisely one outgoing edge. All other edges incident with the vertex are incoming. The conjecture says that every vertex has at least one incoming edge. Every edge in the spanning tree is labelled by a generator <M>h_i</M>.
-					Let's deem the preferred incoming edge to a vertex to be that incoming edge whose label <M>h_i</M> has lowest value of <M>i</M>. The preferred edges in the spanning tree provide a matching between the <M>3</M>-cells of <M>K</M> and a subset of the <M>2</M>-cells.
-						Let <M>L</M> denote the subcomplex of the <M>2</M>-skeleton <M>K^2</M> with all matched <M>2</M>-cells removed. Then, assuming the conjecture, the matching determines a chain homotopy equivalence <M>C_\ast(K) \rightarrow C_\ast(L)</M> and a
-							homomorphism
-				<M>h_2\colon C_2(K) \rightarrow C_3(K)</M> which can be used to lift elements of <M>d_3(C_3(K))</M> to <M>C_3(K)</M>. If the conjecture is false then the lift will fail in some instances. But it is easy to test in any given instance if the lift is correct. If all instances of the lift are correct in a computation then the resulting computation is guaranteed correct.
+<P/><B>Claim 2:</B>	The 'height' function <M>ht(v)</M> of Section <Ref Sect="sectVoronoiReduction "/> associates a positive integer <M>ht(v)</M> to each vertex in <M>K</M> and only finitely many vertices have height at most any given <M>N</M>.
+
+<P/><B>Claim 3:</B> Every vertex <M>v</M> except for the base vertex <M>e^0</M> is connected by
+an edge to at least one vertex of strictly lower height. 
+
+<P/><B>Claim 4:</B> The matrix <M>Y_v=g P_0^{-1} g^t</M> depends only on the coset <M>gH</M> where <Code>H:=K!.stabilizer(0,1)</Code> is the full stabilizer of <M>P_0</M> in <M>SL_3(\mathbb Z)</M>.
+
+<P/>Some edges are incident with two vertices of equal height. To avoid the issue of tied heights we  define the <E>refined height</E> of a vertex <M>v=g\cdot e^0</M> to be the vector <M>\widetilde{ht}(v)=(ht(v),Y_{11},Y_{22},Y_{33},Y_{12},Y_{13},Y_{23})</M> where <M>Y_{ij}</M> is the <M>ij</M>-entry of the matrix <M>Y_v=g P_0^{-1} g^t</M>. 
+
+<P/><B>Claim 5:</B> The refined height vector determines <M>v</M> and thus distinct vertices have different refined heights. 
+
+<P/>Refined heights are compared lexicographically.
+
+					
+	<P/><B>Claim 6:</B> Let <M>v\ne e^0</M> and let <M>e_v</M> be the edge joining <M>v</M>
+to its neighbour of least refined height. Consider the cells whose refined highest vertex
+is <M>v</M>. Every such edge other than <M>e_v</M> spans a <M>2</M>-cell with <M>e_v</M>,
+every such <M>2</M>-cell not containing <M>e_v</M> spans a <M>3</M>-cell with <M>e_v</M>,
+and these spanned cells again have refined highest vertex <M>v</M>; moreover every such
+<M>3</M>-cell contains <M>e_v</M>. That is, the descending link of <M>v</M> is a cone
+with apex <M>e_v</M>.
+
+<P/><B>Claim 7:</B> Pair each vertex <M>v\ne e^0</M> with <M>e_v</M>, and each cell
+<M>\sigma\ne e_v</M> of positive dimension with refined highest vertex <M>v</M> that does not contain <M>e_v</M>
+with the cell spanned by <M>\sigma</M> and <M>e_v</M>. This is an acyclic discrete vector field
+on <M>K</M> with no infinite V-paths from any given cell and  whose only critical cell is <M>e^0</M>.
+
+
 </Subsection>
 </Section>
 

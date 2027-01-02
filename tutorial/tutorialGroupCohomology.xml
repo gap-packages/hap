@@ -146,11 +146,13 @@ most-recently-found strategy to choosing where to 'place' a new generator in the
 
 		It computes the seventh integral homology 
 <P/><M>H_7(M_{23},\mathbb Z) = \mathbb Z_{16}\oplus\mathbb Z_{15}</M>
+<P/>and eighth integral homology
+<P/><M>H_8(M_{23},\mathbb Z) = \mathbb Z_{2}</M>
 <P/>and fourth integral cohomology 
 <P/><M>H^4(M_{24},\mathbb Z) = \mathbb Z_{12}</M>
 <P/>and fifth integral homology
 <P/><M>H_5(M_{24},\mathbb Z) =\mathbb Z_{14}</M>
-<P/>of the Mathieu groups <M>M_{23}</M> and <M>M_{24}</M>. (Warning: the computation of <M>H_7(M_{23},\mathbb Z)</M> and the computation of <M>H_5(M_{24},\mathbb Z)</M> take many minutes to run.)
+<P/>of the Mathieu groups <M>M_{23}</M> and <M>M_{24}</M>. (Warning: the computation of <M>H_8(M_{23},\mathbb Z)</M> and the computation of <M>H_5(M_{24},\mathbb Z)</M> take many minutes to run.)
 
 <Example>
 <#Include SYSTEM "tutex/6.1.txt">
@@ -876,6 +878,7 @@ Similar commands compute
 <Example>
 <#Include SYSTEM "tutex/6.16E.txt">
 </Example>
+
 </Section>
  
 <Section><Heading>Cohomology as a functor of the first variable</Heading>
@@ -922,6 +925,33 @@ The final commands determine that the kernel of the homomorphism <M>H^6(f,A)</M>
 <#Include SYSTEM "tutex/6.52.txt">
 </Example>
 
+<P/>	 As a second example of the use of contracting homotopies we consider the outer automorphism <M>f\colon SL_3(\mathbb Z) \rightarrow SL_3(\mathbb Z), x \mapsto (x^t)^{-1}</M>.  
+	For any matrix <M>A\in SL_3(\mathbb Z)</M> the outer automomorphism
+	<M>f_A\colon SL_3(\mathbb Z) \rightarrow SL_3(\mathbb Z), x \mapsto A(x^t)^{-1}A^{-1}</M> induces the same homology homomorphism as <M>f</M>. So we first look for a matrix <M>A</M> for which the chain mapping induced by <M>f_A</M>
+		might send free generators to smaller expressions than the chain mapping induced by <M>f</M>. Such an <M>f_A</M> should speed up computations
+			and might
+	possibly require a smaller value of <M>r</M> in the local contracting homotopy <Code>BuildLocalHomotopy(K,r)</Code>.
+
+	<P/>The following commands show that the outer automorphism <M>f</M> acts non trivially on the integral homology of <M>SL_3(\mathbb Z)</M> in degrees <M>5</M>, <M>8</M> and <M>9</M>.
+
+<Example>
+<#Include SYSTEM "tutex/6.70.txt">
+</Example>
+
+	The same calculations can be computed, in principle, using a full contracting homotopy 
+	obtained from the function <Code>ContractibleGcomplexWithHomotopy("SL(3,Z)")</Code>. This uses Voronoi reduction, as described in <Ref Sect="implementablehomotopies"/>, to construct a full contracting homotopy on the complex for <M>G=SL_3(\mathbb Z)</M> stored in the file "hap/lib/Perturbations/Gcomplexes/SL3Zc.gz".  The implementation possibly still needs optimization for speed and memory consumption. The current version of this  full contracting homotopy is slower than the above local homotopy and runs out of memory in degree-<M>9</M> homology. Nevertheless, it is a different homotopy and  provides independent confirmation of the calculations to degree <M>8</M>. 
+
+	<P/> As a third example we use the function <Code>ContractibleGcomplexWithHomotopy("SL(3,Z)")</Code> in the computation of the integral homology 
+		homomorphisms induced by the homomorphism <M>\Gamma_0(7) \rightarrow SL_3(\mathbb Z), x \mapsto x^P</M> where 
+		 <M>P=\left( \begin{array}{lll} 
+			 \frac{1}{7} &amp; 0 &amp; 0\\ 
+	0 &amp; 1 &amp; 0\\ 
+	0 &amp; 0 &amp; 1
+			\end{array} \right) \in GL_3(\mathbb Q)</M>. 
+
+<Example>
+<#Include SYSTEM "tutex/6.71.txt">
+</Example>
 
 </Subsection>
 </Section>
