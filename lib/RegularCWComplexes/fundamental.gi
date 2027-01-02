@@ -35,7 +35,6 @@ else
       cells:=CocriticalCellsOfRegularCWComplex(Y,3);
    fi;
 fi;
-Y!.criticalCells:=cells;
 
 ###########################################################
 P:=SSortedList(List(Y!.orientation[2],Sum)); # changed 1 to 2 (Nov 2019)
@@ -107,7 +106,8 @@ Apply(2boundaries,x->List([1..Length(x[1])],i->x[1][i]*x[2][i]));
 
 
 
-deform:=ChainComplex(Y)!.homotopicalDeform;
+#The cells of dimension up to 2 are enough here, so do not use ChainComplex(Y).
+deform:=ChainComplexOfRegularCWComplexWithVectorField(Y)!.homotopicalDeform;
 
 Apply(2boundaries,x->Flat(List(x,a->deform(1,a))));
 
@@ -492,6 +492,7 @@ local C, Deform, B, BB, j;
 
 if n<=0 then return []; fi;
 
+CriticalCells(Y);
 C:=ChainComplexOfRegularCWComplexWithVectorField(Y);
 Deform:=C!.deform;
 

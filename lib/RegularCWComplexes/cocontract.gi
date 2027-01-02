@@ -135,6 +135,31 @@ end);
 
 ##########################################################
 ##########################################################
+# Is every cell of Y of dimension at most k critical, or paired with another
+# cell by the vector field? CocriticalCellsOfRegularCWComplex(Y,k) leaves the
+# cells of higher dimension out.
+InstallGlobalFunction(HAP_IsCompleteVectorField,
+function(Y,k)
+local n, nr;
+
+if Y!.criticalCells=fail then return false; fi;
+if Dimension(Y)=0 then return true; fi;
+if Y!.vectorField=fail then return false; fi;
+
+for n in [0..Minimum(k,Dimension(Y))] do
+nr:=Number(Y!.criticalCells,x->x[1]=n);
+if n>0 then nr:=nr+Number(Y!.vectorField[n]); fi;
+if n<Dimension(Y) then nr:=nr+Number(Y!.vectorField[n+1]); fi;
+if nr<Number(Y!.boundaries[n+1],x->not x[1]=0) then return false; fi;
+od;
+
+return true;
+end);
+##########################################################
+##########################################################
+
+##########################################################
+##########################################################
 InstallGlobalFunction(CocriticalCellsOfRegularCWComplex,
 function(arg)
 local Y,SK,ContractSpace,cells,dim,c,cpos,pos,ppos;
@@ -145,9 +170,14 @@ if Dimension(Y)=0 then                        #
 return List([1..Y!.nrCells(0)],i->[0,i]); fi; #ADDED APRIL 2024
 
 SK:=1+Minimum(arg[2],EvaluateProperty(Y,"dimension")); 
-if (not Y!.criticalCells=fail) and
-EvaluateProperty(Y,"codim")>=SK-1 then
+if HAP_IsCompleteVectorField(Y,SK-1) then
 return Filtered(Y!.criticalCells,x->x[1]<SK);
+fi;
+
+#An incomplete vector field is extended below. This needs its critical cells,
+#and the cells that are left in Y!.bnd.
+if Y!.criticalCells=fail or not IsBound(Y!.bnd) then
+HAPRemoveVectorField(Y);
 fi;
 
    ContractSpace:=HAPCocontractRegularCWComplex;
@@ -170,6 +200,13 @@ else
 cells:=[];
 fi;
 ContractSpace(Y);
+
+#Count the cells that are left. ContractSpace sets this only if it removes a
+#cell, which it may not do for a vector field that is being extended.
+Y!.nrCells:=function(k)
+            if k>EvaluateProperty(Y,"dimension") or k<0 then return 0; fi;
+            return Length(Filtered(Y!.bnd[k+1],x->not x[1]=0));
+            end;
 
 #dim:=0;
 while true do
@@ -265,6 +302,7 @@ end);
 ##########################################################
 InstallGlobalFunction(HAPRemoveVectorField,
 function(Y)
+Y!.properties:=Filtered(Y!.properties,x->not x[1]="codim");
 if Y!.vectorField=fail then return true; fi;
 
 Y!.vectorField:=fail;
