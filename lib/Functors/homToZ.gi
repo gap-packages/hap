@@ -89,7 +89,9 @@ homToIntRec:= Objectify(HapCochainComplex,
 		["type", "cochainComplex"],
 		["characteristic", 
 		EvaluateProperty(R,"characteristic")] ]));
-if CanComputeSize(R!.group) and IsFinite(R!.group) then
+# |G| annihilates homology only if R is exact, as a contracting homotopy proves.
+if IsBound(R!.homotopy) and R!.homotopy<>fail
+   and CanComputeSize(R!.group) and IsFinite(R!.group) then
 homToIntRec!.homologyExponent:=Size(R!.group);
 fi;
 R!.homToIntRec:=homToIntRec;

@@ -72,7 +72,9 @@ tensorWithIntRec:= Objectify(HapChainComplex,
 		["type", "chainComplex"],
 		["characteristic", 
 		EvaluateProperty(R,"characteristic")] ]));
-if CanComputeSize(R!.group) and IsFinite(R!.group) then
+# |G| annihilates homology only if R is exact, as a contracting homotopy proves.
+if IsBound(R!.homotopy) and R!.homotopy<>fail
+   and CanComputeSize(R!.group) and IsFinite(R!.group) then
 tensorWithIntRec!.homologyExponent:=Size(R!.group);
 fi;
 R!.tensorWithIntRec:=tensorWithIntRec;
